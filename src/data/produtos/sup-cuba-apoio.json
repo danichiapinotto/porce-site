@@ -1,0 +1,24 @@
+{
+  "nome": "Cuba de apoio",
+  "linha": "supremus",
+  "ambiente": "banheiro",
+  "imagens": [
+    {
+      "acabamento": "cromado",
+      "imagem": "/img/produtos/sup-cuba-apoio/cromado.webp"
+    }
+  ],
+  "marketplaces": [
+    {
+      "loja": "mercado-livre"
+    },
+    {
+      "loja": "magalu"
+    },
+    {
+      "loja": "madeiramadeira"
+    }
+  ],
+  "provisorio": true,
+  "ordem": 110
+}

@@ -1,0 +1,34 @@
+---
+// Uso no MDX: <ProdutoCitado id="imp-misturador-bica-alta" />
+import CtaCompra from './CtaCompra.astro';
+import { getProduto, getLinha, imagemProduto } from '../lib/dados';
+
+interface Props { id: string; pagina?: string }
+const { id, pagina } = Astro.props;
+const produto = getProduto(id);
+if (!produto) throw new Error(`<ProdutoCitado>: produto "${id}" não existe em src/data/produtos/`);
+const linha = getLinha(produto.linha);
+const campanha = pagina ?? `blog-${Astro.url.pathname.split('/').filter(Boolean).pop()}`;
+---
+<aside class="citado" aria-label="Produto citado">
+  <img src={imagemProduto(produto)} alt={produto.nome} width="88" height="88" loading="lazy" decoding="async" />
+  <div class="citado__corpo">
+    <span class="categoria">Produto citado</span>
+    <span class="citado__nome">
+      {produto.nome} · <a href={`/linhas/${produto.linha}/`}>Linha {linha?.nome}</a>
+    </span>
+    <CtaCompra produto={produto} pagina={campanha} variante="citado" />
+  </div>
+</aside>
+
+<style>
+  .citado {
+    border-radius: var(--raio-2xl); border: 1px solid var(--borda-forte); background: var(--superficie);
+    padding: 20px; display: flex; gap: 18px; align-items: center; flex-wrap: wrap; line-height: 1.4;
+  }
+  .citado img { width: 88px; height: 88px; object-fit: cover; border-radius: var(--raio-lg); background: var(--placeholder); }
+  .citado__corpo { flex: 1; min-width: 200px; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+  .citado__nome { font-size: 17px; font-weight: 700; color: var(--texto); line-height: 1.3; }
+  .citado__nome a { color: var(--texto); }
+  .citado__nome a:hover { color: var(--azul); }
+</style>

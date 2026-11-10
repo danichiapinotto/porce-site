@@ -1,0 +1,27 @@
+---
+import type { Linha } from '../lib/dados';
+interface Props { linha: Linha }
+const { linha } = Astro.props;
+---
+<a class="linha-card" href={`/linhas/${linha.slug}/`}>
+  <div class="midia r-3xl linha-card__img">
+    <img src={linha.imagem} alt={`Linha ${linha.nome}`} width="300" height="400" loading="lazy" decoding="async" />
+  </div>
+  <div class="linha-card__rodape">
+    <span class="linha-card__nome">{linha.nome}</span>
+    <span class="linha-card__ver" aria-hidden="true">Ver linha →</span>
+  </div>
+</a>
+
+<style>
+  .linha-card { display: flex; flex-direction: column; gap: 14px; color: var(--azul); }
+  .linha-card:hover { color: var(--azul); }
+  .linha-card__img { aspect-ratio: 3 / 4; }
+  .linha-card__img img { transition: transform .5s var(--ease-out); }
+  .linha-card:hover img { transform: scale(1.04); }
+  .linha-card__rodape { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 12px; }
+  .linha-card__nome { font-size: 20px; font-weight: 700; letter-spacing: -.02em; }
+  .linha-card__ver { font-size: 13px; font-weight: 600; white-space: nowrap; }
+  @media (max-width: 560px) { .linha-card__nome { font-size: 18px; } }
+  @media (prefers-reduced-motion: reduce) { .linha-card__img img { transition: none; } }
+</style>

@@ -1,0 +1,114 @@
+---
+import Base from '../layouts/Base.astro';
+import Cabecalho from '../components/Cabecalho.astro';
+import ProdutoLinha from '../components/ProdutoLinha.astro';
+import LojasGrid from '../components/LojasGrid.astro';
+import { produtos, ambientes, linhas } from '../lib/dados';
+
+const grupos = [
+  { nome: 'ambiente', rotulo: 'Ambiente', todos: 'Todos', opcoes: ambientes.map((a) => ({ slug: a.slug, nome: a.nome })) },
+  { nome: 'linha', rotulo: 'Linha', todos: 'Todas', opcoes: linhas.map((l) => ({ slug: l.slug, nome: l.nome })) },
+];
+const total = produtos.length;
+const provisorio = produtos.some((p) => p.provisorio);
+---
+<Base title="Onde comprar" description="Navegue por ambiente ou linha. Cada produto leva direto à página dele na Webcontinental e mostra em quais marketplaces também está à venda.">
+  <div class="container compra">
+    <Cabecalho
+      eyebrow="Onde comprar"
+      titulo="Encontre a peça e escolha a loja"
+      texto="Navegue por ambiente ou linha. Cada produto leva direto à página dele na Webcontinental e mostra em quais marketplaces também está à venda."
+    />
+
+    <form class="filtros" data-filtros aria-label="Filtrar produtos" onsubmit="return false">
+      {grupos.map((g) => (
+        <fieldset class="filtros__grupo">
+          <legend class="filtros__rotulo">{g.rotulo}</legend>
+          <div class="filtros__opcoes">
+            <label><input type="radio" class="sr-only" name={g.nome} value="" checked /><span class="chip">{g.todos}</span></label>
+            {g.opcoes.map((o) => (
+              <label><input type="radio" class="sr-only" name={g.nome} value={o.slug} /><span class="chip">{o.nome}</span></label>
+            ))}
+          </div>
+        </fieldset>
+      ))}
+    </form>
+
+    <p class="compra__contagem" data-contagem role="status" aria-live="polite">
+      {total} produtos{provisorio ? ' · lista provisória' : ''}
+    </p>
+
+    <ul class="compra__lista" data-lista data-provisorio={provisorio ? '' : undefined}>
+      {produtos.map((p) => <ProdutoLinha produto={p} pagina="onde-comprar" />)}
+    </ul>
+    <p class="compra__vazio" data-vazio hidden>Nenhum produto com esses filtros. <a href="/onde-comprar/">Ver todos</a></p>
+
+    <div class="compra__lojas">
+      <h2 class="compra__lojas-titulo">Prefere ver toda a vitrine Porcê em uma loja?</h2>
+      <LojasGrid pagina="onde-comprar" compacto />
+    </div>
+  </div>
+</Base>
+
+<style>
+  .compra { padding-top: 64px; padding-bottom: 96px; display: flex; flex-direction: column; gap: 36px; }
+  .filtros {
+    display: flex; flex-direction: column; gap: 14px; padding: 20px;
+    background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--raio-2xl);
+  }
+  .filtros__grupo { border: 0; margin: 0; padding: 0; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .filtros__rotulo { float: left; font-size: 12px; font-weight: 600; color: var(--texto-suave); width: 76px; padding: 0; margin-right: 8px; }
+  .filtros__opcoes { display: flex; flex-wrap: wrap; gap: 8px; }
+  @media (max-width: 560px) {
+    .filtros__rotulo { float: none; width: 100%; margin-bottom: 8px; }
+  }
+  .compra__contagem { font-size: 13px; color: var(--texto-suave); margin-bottom: -12px; }
+  .compra__lista { display: flex; flex-direction: column; gap: 12px; }
+  .compra__vazio { color: var(--texto-suave); font-size: 15px; }
+  .compra__lojas { display: flex; flex-direction: column; gap: 16px; padding-top: 24px; border-top: 1px solid var(--borda); }
+  .compra__lojas-titulo { font-size: 14px; font-weight: 600; }
+</style>
+
+<script>
+  // Filtros de ambiente e linha sincronizados com a URL (?ambiente=cozinha&linha=imperius).
+  const form = document.querySelector<HTMLFormElement>('[data-filtros]')!;
+  const itens = document.querySelectorAll<HTMLElement>('[data-lista] > li');
+  const contagem = document.querySelector<HTMLElement>('[data-contagem]')!;
+  const vazio = document.querySelector<HTMLElement>('[data-vazio]')!;
+  const sufixo = document.querySelector('[data-lista]')!.hasAttribute('data-provisorio') ? ' · lista provisória' : '';
+
+  function aplicar(atualizarUrl: boolean) {
+    const dados = new FormData(form);
+    const ambiente = String(dados.get('ambiente') || '');
+    const linha = String(dados.get('linha') || '');
+    let n = 0;
+    itens.forEach((li) => {
+      const ok = (!ambiente || li.dataset.ambiente === ambiente) && (!linha || li.dataset.linha === linha);
+      li.hidden = !ok;
+      if (ok) n++;
+    });
+    contagem.textContent = `${n} ${n === 1 ? 'produto' : 'produtos'}${sufixo}`;
+    vazio.hidden = n > 0;
+    if (atualizarUrl) {
+      const url = new URL(location.href);
+      ambiente ? url.searchParams.set('ambiente', ambiente) : url.searchParams.delete('ambiente');
+      linha ? url.searchParams.set('linha', linha) : url.searchParams.delete('linha');
+      history.replaceState(null, '', url);
+    }
+  }
+
+  function lerUrl() {
+    const params = new URLSearchParams(location.search);
+    for (const nome of ['ambiente', 'linha']) {
+      const valor = params.get(nome) || '';
+      const input = form.querySelector<HTMLInputElement>(`input[name="${nome}"][value="${CSS.escape(valor)}"]`)
+        ?? form.querySelector<HTMLInputElement>(`input[name="${nome}"][value=""]`);
+      if (input) input.checked = true;
+    }
+    aplicar(false);
+  }
+
+  form.addEventListener('change', () => aplicar(true));
+  window.addEventListener('popstate', lerUrl);
+  lerUrl();
+</script>

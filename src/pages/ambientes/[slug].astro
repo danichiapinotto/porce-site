@@ -1,0 +1,86 @@
+---
+import Base from '../../layouts/Base.astro';
+import Cabecalho from '../../components/Cabecalho.astro';
+import ProdutoCard from '../../components/ProdutoCard.astro';
+import SeloProvisorio from '../../components/SeloProvisorio.astro';
+import OutrasLinhas from '../../components/OutrasLinhas.astro';
+import { ambientes, produtos, getLinha, type Ambiente } from '../../lib/dados';
+import { produtoSchema, breadcrumbSchema } from '../../lib/seo';
+
+export function getStaticPaths() {
+  return ambientes.map((ambiente) => ({ params: { slug: ambiente.slug }, props: { ambiente } }));
+}
+
+const { ambiente } = Astro.props as { ambiente: Ambiente };
+const pecas = produtos.filter((p) => p.ambiente === ambiente.slug);
+const outros = ambientes.filter((a) => a.slug !== ambiente.slug);
+const pagina = `ambiente-${ambiente.slug}`;
+const schemas = [
+  breadcrumbSchema([{ nome: 'Início', url: '/' }, { nome: ambiente.nome, url: `/ambientes/${ambiente.slug}/` }]),
+  ...pecas.map(produtoSchema),
+];
+---
+<Base title={ambiente.nome} description={`${ambiente.nome}: ${ambiente.descricao}. Peças Porcê com design, qualidade e funcionalidade.`} jsonLd={schemas}>
+  <div class="container ambiente">
+    <nav class="breadcrumb" aria-label="Você está em">
+      <ol>
+        <li><a href="/">Início</a></li>
+        <li>Ambientes</li>
+        <li aria-current="page">{ambiente.nome}</li>
+      </ol>
+    </nav>
+
+    <Cabecalho eyebrow="Ambientes" titulo={ambiente.nome} texto={ambiente.descricao}>
+      <SeloProvisorio slot="antes" ativo={ambiente.provisorio} />
+    </Cabecalho>
+
+    <div class="ambiente__topo">
+      <span class="ambiente__contagem">{pecas.length} {pecas.length === 1 ? 'produto' : 'produtos'}</span>
+      <a class="btn btn--outline btn--sm" href={`/onde-comprar/?ambiente=${ambiente.slug}`}>Ver em Onde comprar</a>
+    </div>
+
+    <div class="ambiente__grid">
+      {pecas.map((p) => <ProdutoCard produto={p} pagina={pagina} mostrarLinha={getLinha(p.linha)?.nome} />)}
+    </div>
+  </div>
+
+  <section class="superficie outros">
+    <div class="container pilha outros__inner">
+      <h2 class="titulo-3">Outros ambientes</h2>
+      <ul class="outros__grid">
+        {outros.map((a) => (
+          <li>
+            <a class="ambiente-link" href={`/ambientes/${a.slug}/`}>
+              <span class="pilha" style="gap:4px">
+                <span class="ambiente-link__nome">{a.nome}</span>
+                <span class="ambiente-link__desc">{a.descricao}</span>
+              </span>
+              <span class="ambiente-link__seta" aria-hidden="true">→</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <OutrasLinhas titulo="Linhas Porcê" />
+</Base>
+
+<style>
+  .ambiente { padding-top: 48px; padding-bottom: 72px; display: flex; flex-direction: column; gap: 32px; }
+  .ambiente__topo { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; }
+  .ambiente__contagem { font-size: 13px; color: var(--texto-suave); }
+  .ambiente__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 20px; }
+
+  .outros { border-top: 1px solid var(--borda); }
+  .outros__inner { padding-top: 72px; padding-bottom: 72px; gap: 28px; }
+  .outros__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+  .ambiente-link {
+    padding: 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    border: 1px solid var(--borda); border-radius: var(--raio-2xl); transition: border-color .2s var(--ease-out);
+  }
+  .ambiente-link:hover { border-color: var(--azul); }
+  .ambiente-link__nome { font-size: 20px; font-weight: 700; letter-spacing: -.02em; color: var(--azul); }
+  .ambiente-link__desc { font-size: 13px; color: var(--texto-suave); }
+  .ambiente-link__seta { color: var(--magenta); font-size: 20px; }
+</style>

@@ -1,0 +1,16 @@
+---
+// Cabeçalho padrão de página clara: eyebrow, H1 e texto de apoio.
+interface Props { eyebrow?: string; titulo: string; texto?: string; largura?: number }
+const { eyebrow, titulo, texto, largura = 720 } = Astro.props;
+---
+<div class="cabecalho-pagina" style={`max-width:${largura}px`}>
+  <slot name="antes" />
+  {eyebrow && <span class="eyebrow">{eyebrow}</span>}
+  <h1 class="titulo-1">{titulo}</h1>
+  {texto && <p class="texto texto-lg suave">{texto}</p>}
+  <slot />
+</div>
+
+<style>
+  .cabecalho-pagina { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+</style>

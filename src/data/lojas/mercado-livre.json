@@ -1,0 +1,11 @@
+{
+  "nome": "Mercado Livre",
+  "preposicao": "no",
+  "logo": "/img/lojas/mercado-livre/logo.png",
+  "largura": 118,
+  "altura": 99,
+  "url": "https://www.webcontinental.com.br/porce/porc%C3%AA?_q=porc%C3%AA&fuzzy=0&initialMap=ft&initialQuery=porc%C3%AA&map=brand,ft&operator=and",
+  "lojaDoGrupo": false,
+  "provisorio": true,
+  "ordem": 2
+}

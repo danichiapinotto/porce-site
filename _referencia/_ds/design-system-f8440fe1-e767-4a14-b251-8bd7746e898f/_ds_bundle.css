@@ -1,0 +1,197 @@
+/*
+  Aplicação Certa UI — tokens + component styles.
+  Tokens extracted from aplicacaocerta.com.br (Tailwind v4 build).
+*/
+
+:root {
+  --ac-preto-carbono: #121212;
+  --ac-footer: #0a0a0a;
+  --ac-cinza-escuro: #1a1a1a;
+  --ac-borda: #2a2a2a;
+  --ac-cinza-medio: #8a8a8a;
+  --ac-cinza-claro: #ededed;
+
+  --ac-dourado-terroso: #c29b62;
+  --ac-ouro-envelhecido: #9a7644;
+  --ac-dourado-claro: #d4af7a;
+
+  --ac-sucesso: #10b981;
+  --ac-erro: #ef4444;
+
+  --ac-background: var(--ac-preto-carbono);
+  --ac-foreground: var(--ac-cinza-claro);
+  --ac-card: var(--ac-cinza-escuro);
+  --ac-border: var(--ac-borda);
+  --ac-muted-foreground: var(--ac-cinza-medio);
+  --ac-primary: var(--ac-dourado-terroso);
+
+  --ac-gradient-gold: linear-gradient(to right, var(--ac-dourado-terroso), var(--ac-dourado-claro));
+  --ac-gradient-gold-deep: linear-gradient(to right, var(--ac-ouro-envelhecido), var(--ac-dourado-claro));
+
+  --ac-font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --ac-font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --ac-radius-lg: 0.75rem;
+  --ac-radius-2xl: 1rem;
+  --ac-radius-3xl: 1.5rem;
+  --ac-radius-full: 9999px;
+
+  --ac-shadow-card: 0 18px 45px rgba(0, 0, 0, 0.8);
+  --ac-ease-out: cubic-bezier(0, 0, 0.2, 1);
+}
+
+/* ---------- Heading / Text ---------- */
+.ac-heading {
+  margin: 0;
+  font-family: var(--ac-font-sans);
+  color: var(--ac-foreground);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+}
+.ac-heading--1 { font-size: 3rem; }
+.ac-heading--2 { font-size: 2.25rem; }
+.ac-heading--3 { font-size: 1.5rem; font-weight: 700; }
+.ac-heading--4 { font-size: 1.125rem; font-weight: 600; }
+.ac-heading--gradient {
+  background: var(--ac-gradient-gold-deep);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.ac-text {
+  margin: 0;
+  font-family: var(--ac-font-sans);
+  color: var(--ac-foreground);
+  line-height: 1.6;
+}
+.ac-text--xs { font-size: 0.75rem; }
+.ac-text--sm { font-size: 0.875rem; }
+.ac-text--base { font-size: 1rem; }
+.ac-text--lg { font-size: 1.125rem; }
+.ac-text--muted { color: var(--ac-muted-foreground); }
+.ac-text--eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--ac-primary);
+}
+
+/* ---------- Button ---------- */
+.ac-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--ac-font-sans);
+  font-weight: 700;
+  border-radius: var(--ac-radius-lg);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all 0.2s var(--ac-ease-out);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.ac-button:disabled { opacity: 0.5; cursor: not-allowed; }
+.ac-button:active:not(:disabled) { transform: scale(0.96); }
+
+.ac-button--sm { height: 36px; padding: 0 16px; font-size: 0.8rem; }
+.ac-button--md { height: 44px; padding: 0 20px; font-size: 0.85rem; }
+.ac-button--lg { height: 52px; padding: 0 28px; font-size: 0.95rem; }
+
+.ac-button--primary { background: var(--ac-gradient-gold); color: var(--ac-preto-carbono); }
+.ac-button--primary:hover:not(:disabled) { background: var(--ac-gradient-gold-deep); }
+
+.ac-button--outline { background: transparent; border-color: rgba(194, 155, 98, 0.4); color: var(--ac-primary); }
+.ac-button--outline:hover:not(:disabled) { background: rgba(194, 155, 98, 0.1); }
+
+.ac-button--ghost { background: transparent; color: rgba(237, 237, 237, 0.8); }
+.ac-button--ghost:hover:not(:disabled) { background: var(--ac-card); color: var(--ac-primary); }
+
+.ac-button--icon {
+  width: 44px; height: 44px; padding: 0;
+  border-radius: var(--ac-radius-full);
+  background: rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+.ac-button--icon:hover:not(:disabled) { background: var(--ac-primary); border-color: var(--ac-primary); color: #000; }
+
+/* ---------- Card ---------- */
+.ac-card {
+  background: var(--ac-card);
+  border: 1px solid var(--ac-border);
+  border-radius: var(--ac-radius-3xl);
+  padding: 24px;
+  font-family: var(--ac-font-sans);
+  color: var(--ac-foreground);
+}
+.ac-card--glow {
+  background: linear-gradient(to bottom right, rgba(194, 155, 98, 0.1), rgba(0, 0, 0, 0.4));
+  border-color: rgba(194, 155, 98, 0.2);
+  box-shadow: var(--ac-shadow-card);
+}
+.ac-card__title { margin: 0 0 6px; font-size: 1.02rem; font-weight: 600; }
+.ac-card__body { margin: 0; font-size: 0.85rem; color: var(--ac-muted-foreground); }
+
+/* ---------- IconTile ---------- */
+.ac-icon-tile {
+  width: 48px; height: 48px;
+  border-radius: var(--ac-radius-2xl);
+  display: flex; align-items: center; justify-content: center;
+  background: var(--ac-cinza-escuro);
+  color: var(--ac-primary);
+  border: 1px solid rgba(194, 155, 98, 0.2);
+  font-size: 19px;
+  flex-shrink: 0;
+}
+
+/* ---------- Badge ---------- */
+.ac-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: var(--ac-radius-full);
+  font-family: var(--ac-font-sans);
+  font-size: 11.5px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.ac-badge--gold { background: rgba(194, 155, 98, 0.15); color: var(--ac-primary); border: 1px solid rgba(194, 155, 98, 0.3); }
+.ac-badge--success { background: rgba(16, 185, 129, 0.15); color: var(--ac-sucesso); border: 1px solid rgba(16, 185, 129, 0.3); }
+.ac-badge--error { background: rgba(239, 68, 68, 0.15); color: var(--ac-erro); border: 1px solid rgba(239, 68, 68, 0.3); }
+.ac-badge--outline { background: transparent; color: var(--ac-muted-foreground); border: 1px solid var(--ac-border); }
+
+/* ---------- Input ---------- */
+.ac-field { display: flex; flex-direction: column; gap: 8px; max-width: 340px; font-family: var(--ac-font-sans); }
+.ac-field__label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ac-muted-foreground);
+}
+.ac-field__input {
+  height: 44px;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  color: var(--ac-foreground);
+  font-size: 0.85rem;
+  font-family: var(--ac-font-sans);
+  padding: 0;
+  outline: none;
+  transition: border-color 0.2s var(--ac-ease-out);
+}
+.ac-field__input::placeholder { color: rgba(237, 237, 237, 0.35); }
+.ac-field__input:focus { border-color: var(--ac-primary); }
+
+/* ---------- Divider ---------- */
+.ac-divider {
+  border: none;
+  border-top: 1px solid var(--ac-border);
+  margin: 0;
+  width: 100%;
+}

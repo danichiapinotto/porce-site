@@ -1,0 +1,30 @@
+# Porcê: site estático (Astro) servido pelo Cloudflare Workers Static Assets.
+# Staging (padrão): npm run deploy:staging  -> porce-staging.<conta>.workers.dev
+# Produção:         npm run deploy:production
+name = "porce-staging"
+main = "worker/index.ts"
+compatibility_date = "2026-10-01"
+workers_dev = true
+
+[assets]
+directory = "./dist/client"
+binding = "ASSETS"
+not_found_handling = "404-page"
+html_handling = "auto-trailing-slash"
+# O Worker roda antes dos arquivos: aplica a senha (Basic Auth), o X-Robots-Tag e o endpoint /api/contato.
+run_worker_first = true
+
+[vars]
+SITE_ENV = "staging"
+
+[observability]
+enabled = true
+
+# Produção: worker separado, sem noindex. Configure a rota/domínio porce.com.br aqui no lançamento.
+[env.production]
+name = "porce"
+workers_dev = false
+# routes = [{ pattern = "www.porce.com.br", custom_domain = true }]
+
+[env.production.vars]
+SITE_ENV = "production"

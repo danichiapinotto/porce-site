@@ -1,0 +1,30 @@
+---
+import CtaCompra from './CtaCompra.astro';
+import { getAmbiente, getLinha, imagemProduto, type Produto } from '../lib/dados';
+interface Props { produto: Produto; pagina: string }
+const { produto, pagina } = Astro.props;
+const linha = getLinha(produto.linha);
+const ambiente = getAmbiente(produto.ambiente);
+---
+<li class="produto-linha" data-ambiente={produto.ambiente} data-linha={produto.linha}>
+  <img src={imagemProduto(produto)} alt={produto.nome} width="84" height="84" loading="lazy" decoding="async" class="produto-linha__img" />
+  <div class="produto-linha__info">
+    <h2 class="produto-linha__nome">{produto.nome}</h2>
+    <span class="produto-linha__meta"><a href={`/linhas/${produto.linha}/`}>Linha {linha?.nome}</a> · {ambiente?.nome}</span>
+  </div>
+  <CtaCompra produto={produto} pagina={pagina} variante="linha" />
+</li>
+
+<style>
+  .produto-linha {
+    background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--raio-2xl);
+    padding: 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 20px;
+  }
+  .produto-linha[hidden] { display: none; }
+  .produto-linha__img { width: 84px; height: 84px; border-radius: var(--raio-lg); object-fit: cover; flex-shrink: 0; background: var(--placeholder); }
+  .produto-linha__info { flex: 1; min-width: 180px; display: flex; flex-direction: column; gap: 4px; }
+  .produto-linha__nome { font-size: 16px; font-weight: 700; line-height: 1.35; }
+  .produto-linha__meta { font-size: 13px; color: var(--texto-suave); }
+  .produto-linha__meta a { color: var(--texto-suave); text-decoration: underline; text-decoration-color: var(--borda-forte); text-underline-offset: 3px; }
+  .produto-linha__meta a:hover { color: var(--azul); }
+</style>

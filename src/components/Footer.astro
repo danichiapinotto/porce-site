@@ -1,0 +1,47 @@
+---
+import { linhas, ambientes } from '../lib/dados';
+import { BLOG_LABEL, LOGO } from '../lib/site';
+const ano = new Date().getFullYear();
+---
+<footer class="footer secao-azul">
+  <div class="container footer__inner">
+    <div class="footer__grid">
+      <div class="pilha" style="gap:12px">
+        <img src={LOGO.src} alt="Porcê" width="101" height="52" class="footer__logo" loading="lazy" />
+        <span class="footer__tagline">Seja qual for o seu ambiente, criamos para você!</span>
+      </div>
+      <nav class="footer__col" aria-label="Linhas">
+        <span class="rotulo">Linhas</span>
+        {linhas.map((l) => <a href={`/linhas/${l.slug}/`}>{l.nome}</a>)}
+      </nav>
+      <nav class="footer__col" aria-label="Ambientes">
+        <span class="rotulo">Ambientes</span>
+        {ambientes.map((a) => <a href={`/ambientes/${a.slug}/`}>{a.nome}</a>)}
+      </nav>
+      <nav class="footer__col" aria-label="Porcê">
+        <span class="rotulo">Porcê</span>
+        <a href="/blog/">{BLOG_LABEL}</a>
+        <a href="/onde-comprar/">Onde comprar</a>
+        <a href="/arquitetos/">Para arquitetos</a>
+        <a href="/#contato">Fale conosco</a>
+        <a href="/politica-de-privacidade/">Política de Privacidade</a>
+      </nav>
+    </div>
+    <div class="footer__divisor"></div>
+    <div class="footer__base">
+      <span>Copyright {ano} | Porcê – Todos os direitos reservados</span>
+      <span>Uma marca Grupo Webcontinental</span>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer__inner { padding-top: 56px; padding-bottom: 32px; display: flex; flex-direction: column; gap: 40px; }
+  .footer__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 32px; }
+  .footer__logo { height: 52px; width: auto; align-self: flex-start; margin-left: -10px; }
+  .footer__tagline { font-size: 13px; line-height: 1.6; color: var(--texto-suave-sobre-azul); }
+  .footer__col { display: flex; flex-direction: column; gap: 10px; font-size: 14px; line-height: 1.3; }
+  .footer__col a { align-self: flex-start; }
+  .footer__divisor { height: 1px; background: var(--azul-borda); }
+  .footer__base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 12px; color: var(--texto-suave-sobre-azul); }
+</style>

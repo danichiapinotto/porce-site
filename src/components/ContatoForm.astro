@@ -1,0 +1,36 @@
+---
+---
+<form class="form-contato" action="/api/contato/" method="post" data-form-api data-sucesso="Mensagem enviada. Retornaremos em breve.">
+  <input type="hidden" name="tipo" value="contato" />
+  <div class="hp" aria-hidden="true"><label>Não preencha <input type="text" name="site" tabindex="-1" autocomplete="off" /></label></div>
+  <div class="form-contato__linha">
+    <div class="campo">
+      <label for="ct-nome">Nome</label>
+      <input id="ct-nome" name="nome" type="text" placeholder="Seu nome" autocomplete="name" required />
+    </div>
+    <div class="campo">
+      <label for="ct-telefone">Telefone</label>
+      <input id="ct-telefone" name="telefone" type="tel" placeholder="(00) 00000-0000" autocomplete="tel" inputmode="tel" />
+    </div>
+  </div>
+  <div class="campo">
+    <label for="ct-email">E-mail</label>
+    <input id="ct-email" name="email" type="email" placeholder="voce@email.com" autocomplete="email" required />
+  </div>
+  <div class="campo">
+    <label for="ct-mensagem">Mensagem</label>
+    <textarea id="ct-mensagem" name="mensagem" rows="2" placeholder="Como podemos ajudar?" required></textarea>
+  </div>
+  <div class="form-contato__acoes">
+    <button type="submit" class="btn btn--primario btn--lg">Enviar</button>
+    <p class="form-status" data-form-status role="status" aria-live="polite"></p>
+  </div>
+</form>
+
+<style>
+  .form-contato { display: flex; flex-direction: column; gap: 22px; }
+  .form-contato__linha { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 22px; }
+  .form-contato__acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+</style>
+
+<script>import '../scripts/formularios.ts';</script>

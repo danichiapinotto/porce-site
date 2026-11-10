@@ -1,0 +1,200 @@
+---
+import Base from '../layouts/Base.astro';
+import LinhaCard from '../components/LinhaCard.astro';
+import PostCard from '../components/PostCard.astro';
+import LojasGrid from '../components/LojasGrid.astro';
+import ContatoForm from '../components/ContatoForm.astro';
+import { linhas, ambientes } from '../lib/dados';
+import { getPosts } from '../lib/blog';
+import { BLOG_LABEL, CONTATO, SITE_URL, LOGO } from '../lib/site';
+
+const ultimosPosts = (await getPosts()).slice(0, 3);
+const orgSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'Porcê',
+  url: SITE_URL,
+  logo: `${SITE_URL}${LOGO.src}`,
+  email: CONTATO.email,
+  parentOrganization: { '@type': 'Organization', name: 'Grupo Webcontinental' },
+};
+---
+<Base jsonLd={orgSchema}>
+  <!-- Hero -->
+  <section class="container hero">
+    <div class="hero__texto">
+      <span class="eyebrow">Design + Usabilidade</span>
+      <h1 class="hero__titulo">Aqui, nós criamos <span class="hero__destaque">para você.</span></h1>
+      <p class="texto texto-lg suave">Uma marca pensada para tornar a sua rotina mais prática. Produtos que entregam design, qualidade e funcionalidade.</p>
+      <div class="acoes">
+        <a class="btn btn--primario btn--lg" href="#linhas">Explorar linhas</a>
+        <a class="btn btn--outline btn--lg" href="/onde-comprar/">Onde comprar</a>
+      </div>
+    </div>
+    <div class="midia r-3xl hero__img">
+      <img src="/img/marca/produto-ambientado.webp" alt="Porcê - Produtos ambientados" width="775" height="718" fetchpriority="high" decoding="async" />
+    </div>
+  </section>
+
+  <!-- Ambientes -->
+  <section class="superficie faixa-ambientes" aria-label="Ambientes">
+    <ul class="container faixa-ambientes__grid">
+      {ambientes.map((a) => (
+        <li>
+          <a class="ambiente-link" href={`/ambientes/${a.slug}/`}>
+            <span class="pilha" style="gap:4px">
+              <span class="ambiente-link__nome">{a.nome}</span>
+              <span class="ambiente-link__desc">{a.descricao}</span>
+            </span>
+            <span class="ambiente-link__seta" aria-hidden="true">→</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <!-- Linhas -->
+  <section class="container secao pilha" style="gap:40px" id="linhas">
+    <div class="pilha cabecalho" style="max-width:620px">
+      <span class="eyebrow">Linhas</span>
+      <h2 class="titulo-2">Design + Praticidade = Porcê</h2>
+      <p class="texto suave">Nossas peças celebram a união entre praticidade e design. Encontre aqui um mix de produtos com detalhes que se complementam, todos desenvolvidos especialmente para o seu espaço.</p>
+    </div>
+    <ul class="grid-linhas">
+      {linhas.map((l) => <li><LinhaCard linha={l} /></li>)}
+    </ul>
+  </section>
+
+  <!-- Manifesto -->
+  <section class="secao-azul">
+    <div class="container secao manifesto">
+      <div class="r-3xl manifesto__img">
+        <img src="/img/marca/criamos-para-voce.webp" alt="Porcê - Criamos para você" width="629" height="560" loading="lazy" decoding="async" />
+      </div>
+      <div class="pilha" style="gap:20px;max-width:520px">
+        <span class="eyebrow">A marca</span>
+        <h2 class="titulo-2">Detalhes que fazem toda a diferença.</h2>
+        <p class="texto suave">Na Porcê, acreditamos que são os detalhes que dão vida aos espaços. Somos uma marca voltada aos ambientes que acompanham sua rotina de perto, como banheiros, cozinhas e lavanderias.</p>
+        <p class="texto suave">Criamos para tornar seus ambientes mais fluídos, mais leves e, acima de tudo, mais seus.</p>
+        <span class="manifesto__assinatura">Para você e por você.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Blog -->
+  <section class="superficie">
+    <div class="container secao pilha" style="gap:40px">
+      <div class="cabecalho-linha">
+        <div class="pilha cabecalho">
+          <span class="eyebrow">{BLOG_LABEL}</span>
+          <h2 class="titulo-2">Ideias para banheiros e cozinhas</h2>
+        </div>
+        <a class="btn btn--outline" href="/blog/">Ver todos os artigos</a>
+      </div>
+      <div class="grid-posts">
+        {ultimosPosts.map((p) => <PostCard post={p} />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- Onde comprar -->
+  <section class="container secao pilha" style="gap:32px">
+    <div class="pilha cabecalho" style="max-width:640px">
+      <span class="eyebrow">Onde comprar</span>
+      <h2 class="titulo-2">Escolha a peça, a gente mostra onde ela está.</h2>
+      <p class="texto suave">Cada produto leva direto à página dele na Webcontinental, loja do grupo Porcê, e também está nos principais marketplaces.</p>
+    </div>
+    <LojasGrid pagina="home" />
+    <div><a class="btn btn--primario btn--lg" href="/onde-comprar/">Encontrar um produto</a></div>
+  </section>
+
+  <!-- Para arquitetos -->
+  <section class="container b2b-wrap">
+    <div class="b2b">
+      <div class="pilha" style="gap:6px;max-width:620px">
+        <span class="rotulo">Para arquitetos e designers</span>
+        <p class="b2b__texto">Fichas técnicas e blocos CAD de cada peça para especificar Porcê nos seus projetos.</p>
+      </div>
+      <div class="acoes" style="gap:10px">
+        <a class="btn btn--outline" href="/arquitetos/#downloads">Downloads técnicos</a>
+        <a class="btn btn--ghost" href="/arquitetos/#cadastro">Cadastre-se</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contato -->
+  <section class="superficie contato" id="contato">
+    <div class="container contato__grid">
+      <div class="pilha" style="gap:18px">
+        <span class="eyebrow">Fale conosco</span>
+        <h2 class="titulo-2">Tem alguma dúvida ou quer saber mais sobre a Porcê?</h2>
+        <div class="pilha contato__canais">
+          <a href={`mailto:${CONTATO.email}`}>{CONTATO.email}</a>
+          <a href={CONTATO.whatsappUrl} target="_blank" rel="noopener">{CONTATO.whatsappLabel}</a>
+        </div>
+      </div>
+      <ContatoForm />
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero {
+    padding-top: 56px; padding-bottom: 72px;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 48px; align-items: center;
+  }
+  .hero__texto { display: flex; flex-direction: column; gap: 24px; max-width: 540px; }
+  .hero__titulo {
+    font-size: clamp(40px, 6vw, 72px); line-height: 1.02; font-weight: 800; letter-spacing: -.035em;
+    color: var(--azul); text-wrap: balance;
+  }
+  .hero__destaque { color: var(--magenta); }
+  .hero__img { aspect-ratio: 4 / 3.4; }
+  .acoes { display: flex; flex-wrap: wrap; gap: 12px; }
+  .cabecalho { gap: 14px; }
+  .cabecalho-linha { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 24px; }
+
+  .faixa-ambientes { border-top: 1px solid var(--borda); border-bottom: 1px solid var(--borda); }
+  .faixa-ambientes__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  .faixa-ambientes__grid li + li { border-left: 1px solid var(--borda); }
+  .ambiente-link {
+    padding: 28px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 100%;
+    transition: background-color .2s var(--ease-out);
+  }
+  .ambiente-link:hover { background: var(--fundo); }
+  .ambiente-link__nome { font-size: 20px; font-weight: 700; letter-spacing: -.02em; color: var(--azul); }
+  .ambiente-link__desc { font-size: 13px; color: var(--texto-suave); }
+  .ambiente-link__seta { color: var(--magenta); font-size: 20px; }
+  @media (max-width: 720px) {
+    .faixa-ambientes__grid { padding: 0; }
+    .faixa-ambientes__grid li + li { border-left: 0; border-top: 1px solid var(--borda); }
+    .ambiente-link { padding: 22px var(--gutter); }
+  }
+
+  .grid-linhas { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+  @media (max-width: 560px) { .grid-linhas { grid-template-columns: repeat(2, 1fr); gap: 16px; } }
+
+  .manifesto { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap: 56px; align-items: center; }
+  .manifesto__img { aspect-ratio: 1 / 1; overflow: hidden; }
+  .manifesto__img img { width: 100%; height: 100%; object-fit: cover; }
+  .manifesto__assinatura { font-size: 18px; font-weight: 700; }
+
+  .grid-posts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 24px; }
+
+  .b2b-wrap { padding-bottom: 96px; }
+  .b2b {
+    background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--raio-3xl);
+    padding: 28px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px;
+  }
+  .b2b__texto { font-size: 17px; font-weight: 700; line-height: 1.4; }
+  @media (max-width: 480px) { .b2b { padding: 24px 20px; } }
+
+  .contato { border-top: 1px solid var(--borda); }
+  .contato__grid {
+    padding-top: 88px; padding-bottom: 88px;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 56px;
+  }
+  .contato__canais { gap: 8px; font-size: 15px; font-weight: 500; }
+  .contato__canais a { align-self: flex-start; }
+  @media (max-width: 720px) { .contato__grid { padding-top: 64px; padding-bottom: 64px; gap: 40px; } }
+</style>

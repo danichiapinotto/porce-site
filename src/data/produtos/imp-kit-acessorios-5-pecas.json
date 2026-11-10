@@ -1,0 +1,24 @@
+{
+  "nome": "Kit de acessórios 5 peças",
+  "linha": "imperius",
+  "ambiente": "banheiro",
+  "imagens": [
+    {
+      "acabamento": "cromado",
+      "imagem": "/img/produtos/imp-kit-acessorios-5-pecas/cromado.webp"
+    }
+  ],
+  "marketplaces": [
+    {
+      "loja": "madeiramadeira"
+    },
+    {
+      "loja": "leroy-merlin"
+    },
+    {
+      "loja": "quero-quero"
+    }
+  ],
+  "provisorio": true,
+  "ordem": 90
+}

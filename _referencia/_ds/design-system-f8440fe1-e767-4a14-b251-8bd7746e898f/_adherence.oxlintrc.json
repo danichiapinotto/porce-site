@@ -1,0 +1,234 @@
+{
+  "plugins": [
+    "react",
+    "import"
+  ],
+  "rules": {
+    "react/forbid-elements": [
+      "warn",
+      {
+        "forbid": [
+          {
+            "element": "button",
+            "message": "Use <Button> from the design system instead of <button>."
+          },
+          {
+            "element": "input",
+            "message": "Use <Input> from the design system instead of <input>."
+          }
+        ]
+      }
+    ],
+    "no-restricted-imports": [
+      "warn",
+      {
+        "patterns": [
+          {
+            "group": [
+              "components/general/Badge/**",
+              "components/general/Button/**",
+              "components/general/Card/**",
+              "components/general/CardBody/**",
+              "components/general/CardTitle/**",
+              "components/general/Divider/**",
+              "components/general/Heading/**",
+              "components/general/IconTile/**",
+              "components/general/Input/**",
+              "components/general/Text/**"
+            ],
+            "message": "Import design-system components from 'index.js', not component internals."
+          }
+        ]
+      }
+    ],
+    "no-restricted-syntax": [
+      "warn",
+      {
+        "selector": "Literal[value=/#[0-9a-fA-F]{3,8}\\b/]",
+        "message": "Raw hex color — use a design-system color token via var()."
+      },
+      {
+        "selector": "Literal[value=/font-family\\s*:\\s*(?!['\\\"]?(?:Inter|Geist Mono))/i]",
+        "message": "Font not provided by the design system. Available: Inter, Geist Mono."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Badge'] > JSXAttribute > JSXIdentifier[name!=/^(?:variant|className|id|style|children|key|ref|className|style|children)$/]",
+        "message": "<Badge> doesn't accept that prop. Declared props: variant, className, id, style, children."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Badge'] > JSXAttribute[name.name='variant'] > Literal[value!=/^(?:gold|success|error|outline)$/]",
+        "message": "<Badge> variant must be one of 'gold' | 'success' | 'error' | 'outline'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Button'] > JSXAttribute > JSXIdentifier[name!=/^(?:variant|size|className|id|style|children|key|ref|className|style|children)$/]",
+        "message": "<Button> doesn't accept that prop. Declared props: variant, size, className, id, style, children."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Button'] > JSXAttribute[name.name='variant'] > Literal[value!=/^(?:outline|primary|ghost|icon)$/]",
+        "message": "<Button> variant must be one of 'outline' | 'primary' | 'ghost' | 'icon'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Button'] > JSXAttribute[name.name='size'] > Literal[value!=/^(?:sm|md|lg)$/]",
+        "message": "<Button> size must be one of 'sm' | 'md' | 'lg'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Card'] > JSXAttribute > JSXIdentifier[name!=/^(?:variant|className|id|style|children|key|ref|className|style|children)$/]",
+        "message": "<Card> doesn't accept that prop. Declared props: variant, className, id, style, children."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Card'] > JSXAttribute[name.name='variant'] > Literal[value!=/^(?:default|glow)$/]",
+        "message": "<Card> variant must be one of 'default' | 'glow'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='CardBody'] > JSXAttribute > JSXIdentifier[name!=/^(?:className|id|style|children|key|ref|className|style|children)$/]",
+        "message": "<CardBody> doesn't accept that prop. Declared props: className, id, style, children."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='CardTitle'] > JSXAttribute > JSXIdentifier[name!=/^(?:className|id|style|children|key|ref|className|style|children)$/]",
+        "message": "<CardTitle> doesn't accept that prop. Declared props: className, id, style, children."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Divider'] > JSXAttribute > JSXIdentifier[name!=/^(?:className|id|style|children|key|ref|className|style|children)$/]",
+        "message": "<Divider> doesn't accept that prop. Declared props: className, id, style, children."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Heading'] > JSXAttribute > JSXIdentifier[name!=/^(?:level|as|gradient|className|id|style|children|key|ref|className|style|children)$/]",
+        "message": "<Heading> doesn't accept that prop. Declared props: level, as, gradient, className, id, style, children."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Heading'] > JSXAttribute[name.name='as'] > Literal[value!=/^(?:h1|h2|h3|h4)$/]",
+        "message": "<Heading> as must be one of 'h1' | 'h2' | 'h3' | 'h4'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='IconTile'] > JSXAttribute > JSXIdentifier[name!=/^(?:icon|className|id|style|children|key|ref|className|style|children)$/]",
+        "message": "<IconTile> doesn't accept that prop. Declared props: icon, className, id, style, children."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Input'] > JSXAttribute > JSXIdentifier[name!=/^(?:label|wrapperClassName|className|id|style|children|key|ref|className|style|children)$/]",
+        "message": "<Input> doesn't accept that prop. Declared props: label, wrapperClassName, className, id, style, children."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Text'] > JSXAttribute > JSXIdentifier[name!=/^(?:size|muted|eyebrow|as|className|id|style|children|key|ref|className|style|children)$/]",
+        "message": "<Text> doesn't accept that prop. Declared props: size, muted, eyebrow, as, className, id, style, children."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Text'] > JSXAttribute[name.name='size'] > Literal[value!=/^(?:sm|lg|xs|base)$/]",
+        "message": "<Text> size must be one of 'sm' | 'lg' | 'xs' | 'base'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Text'] > JSXAttribute[name.name='as'] > Literal[value!=/^(?:p|span|div)$/]",
+        "message": "<Text> as must be one of 'p' | 'span' | 'div'."
+      }
+    ]
+  },
+  "overrides": [
+    {
+      "files": [
+        "**/index.js"
+      ],
+      "rules": {
+        "no-restricted-imports": "off"
+      }
+    }
+  ],
+  "x-omelette": {
+    "components": {
+      "Badge": {
+        "replaces": []
+      },
+      "Button": {
+        "replaces": [
+          "button"
+        ]
+      },
+      "Card": {
+        "replaces": []
+      },
+      "CardBody": {
+        "replaces": []
+      },
+      "CardTitle": {
+        "replaces": []
+      },
+      "Divider": {
+        "replaces": []
+      },
+      "Heading": {
+        "replaces": []
+      },
+      "IconTile": {
+        "replaces": []
+      },
+      "Input": {
+        "replaces": [
+          "input"
+        ]
+      },
+      "Text": {
+        "replaces": []
+      }
+    },
+    "tokens": [
+      "--ac-background",
+      "--ac-borda",
+      "--ac-border",
+      "--ac-card",
+      "--ac-cinza-claro",
+      "--ac-cinza-escuro",
+      "--ac-cinza-medio",
+      "--ac-dourado-claro",
+      "--ac-dourado-terroso",
+      "--ac-ease-out",
+      "--ac-erro",
+      "--ac-font-mono",
+      "--ac-font-sans",
+      "--ac-footer",
+      "--ac-foreground",
+      "--ac-gradient-gold",
+      "--ac-gradient-gold-deep",
+      "--ac-muted-foreground",
+      "--ac-ouro-envelhecido",
+      "--ac-preto-carbono",
+      "--ac-primary",
+      "--ac-radius-2xl",
+      "--ac-radius-3xl",
+      "--ac-radius-full",
+      "--ac-radius-lg",
+      "--ac-shadow-card",
+      "--ac-sucesso"
+    ],
+    "tokenKinds": {
+      "--ac-preto-carbono": "color",
+      "--ac-footer": "color",
+      "--ac-cinza-escuro": "color",
+      "--ac-borda": "color",
+      "--ac-cinza-medio": "color",
+      "--ac-cinza-claro": "color",
+      "--ac-dourado-terroso": "color",
+      "--ac-ouro-envelhecido": "color",
+      "--ac-dourado-claro": "color",
+      "--ac-sucesso": "color",
+      "--ac-erro": "color",
+      "--ac-background": "color",
+      "--ac-foreground": "color",
+      "--ac-card": "color",
+      "--ac-border": "color",
+      "--ac-muted-foreground": "color",
+      "--ac-primary": "color",
+      "--ac-gradient-gold": "color",
+      "--ac-gradient-gold-deep": "color",
+      "--ac-font-sans": "font",
+      "--ac-font-mono": "font",
+      "--ac-radius-lg": "radius",
+      "--ac-radius-2xl": "radius",
+      "--ac-radius-3xl": "radius",
+      "--ac-radius-full": "radius",
+      "--ac-shadow-card": "shadow",
+      "--ac-ease-out": "other"
+    },
+    "fontFamilies": [
+      "Geist Mono",
+      "Inter"
+    ]
+  }
+}

@@ -1,0 +1,176 @@
+---
+import { linhas, ambientes } from '../lib/dados';
+import { BLOG_LABEL, LOGO } from '../lib/site';
+
+const path = Astro.url.pathname;
+const ativo = (prefixo: string) => path.startsWith(prefixo);
+const menus = [
+  { id: 'linhas', rotulo: 'Linhas', prefixo: '/linhas/', itens: linhas.map((l) => ({ nome: l.nome, href: `/linhas/${l.slug}/` })) },
+  { id: 'ambientes', rotulo: 'Ambientes', prefixo: '/ambientes/', itens: ambientes.map((a) => ({ nome: a.nome, href: `/ambientes/${a.slug}/` })) },
+];
+const links = [
+  { rotulo: BLOG_LABEL, href: '/blog/' },
+  { rotulo: 'Para arquitetos', href: '/arquitetos/' },
+];
+---
+<header class="header secao-azul">
+  <div class="container header__inner">
+    <a href="/" class="header__logo">
+      <img src={LOGO.src} alt="Porcê, página inicial" width="89" height="46" />
+    </a>
+
+    <nav class="header__nav" aria-label="Principal">
+      <ul class="header__lista">
+        {menus.map((m) => (
+          <li class="header__item" data-submenu>
+            <button type="button" class="header__link" aria-expanded="false" aria-controls={`sub-${m.id}`} data-ativo={ativo(m.prefixo) ? '' : undefined}>
+              {m.rotulo}
+              <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </button>
+            <ul class="submenu" id={`sub-${m.id}`} hidden>
+              {m.itens.map((i) => (
+                <li><a href={i.href} aria-current={path === i.href ? 'page' : undefined}>{i.nome}</a></li>
+              ))}
+            </ul>
+          </li>
+        ))}
+        {links.map((l) => (
+          <li class="header__item">
+            <a class="header__link" href={l.href} aria-current={ativo(l.href) ? 'page' : undefined}>{l.rotulo}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <a class="btn btn--primario btn--sm header__cta" href="/onde-comprar/">Onde comprar</a>
+
+    <button type="button" class="header__menu-btn" aria-controls="drawer" aria-expanded="false" data-abrir-drawer>
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+      <span class="sr-only">Abrir menu</span>
+    </button>
+  </div>
+
+  <dialog id="drawer" class="drawer secao-azul" aria-label="Menu">
+    <div class="drawer__topo">
+      <img src={LOGO.src} alt="" width="78" height="40" />
+      <button type="button" class="header__menu-btn drawer__fechar" data-fechar-drawer>
+        <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+        <span class="sr-only">Fechar menu</span>
+      </button>
+    </div>
+    <nav aria-label="Menu móvel" class="drawer__nav">
+      {menus.map((m) => (
+        <div class="drawer__grupo">
+          <span class="rotulo">{m.rotulo}</span>
+          <ul>
+            {m.itens.map((i) => (
+              <li><a href={i.href} aria-current={path === i.href ? 'page' : undefined}>{i.nome}</a></li>
+            ))}
+          </ul>
+        </div>
+      ))}
+      <ul class="drawer__grupo">
+        {links.map((l) => (<li><a href={l.href} aria-current={ativo(l.href) ? 'page' : undefined}>{l.rotulo}</a></li>))}
+      </ul>
+      <a class="btn btn--primario btn--lg" href="/onde-comprar/">Onde comprar</a>
+    </nav>
+  </dialog>
+</header>
+
+<style>
+  .header { position: sticky; top: 0; z-index: 20; }
+  .header__inner { height: var(--header-altura); display: flex; align-items: center; gap: 28px; }
+  .header__logo { display: flex; flex-shrink: 0; border-radius: 6px; }
+  .header__logo img { height: 46px; width: auto; }
+  .header__nav { flex: 1; }
+  .header__lista { display: flex; flex-wrap: wrap; gap: 2px; }
+  .header__item { position: relative; }
+  .header__link {
+    display: inline-flex; align-items: center; gap: 6px; min-height: 40px;
+    padding: 8px 12px; border: 0; background: none; cursor: pointer;
+    font-size: 14px; font-weight: 500; color: #FFFFFF; border-radius: 8px;
+  }
+  a.header__link { color: #FFFFFF; }
+  .header__link:hover, .header__link[aria-expanded='true'] { background: var(--azul-claro); color: #FFFFFF; }
+  .header__link[aria-current='page'], .header__link[data-ativo] { box-shadow: inset 0 -2px 0 #FFFFFF; border-radius: 8px 8px 0 0; }
+  .header__link svg { transition: transform .2s var(--ease-out); }
+  .header__link[aria-expanded='true'] svg { transform: rotate(180deg); }
+
+  .submenu {
+    position: absolute; top: calc(100% + 8px); left: 0; min-width: 200px; z-index: 30;
+    background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--raio-2xl);
+    box-shadow: 0 18px 45px rgba(0, 40, 90, .12); padding: 8px;
+  }
+  .submenu a {
+    display: block; padding: 10px 12px; border-radius: 8px;
+    font-size: 15px; font-weight: 600; color: var(--azul) !important;
+  }
+  .submenu a:hover, .submenu a[aria-current='page'] { background: var(--fundo); }
+
+  .header__menu-btn {
+    display: none; align-items: center; justify-content: center; width: 44px; height: 44px;
+    border: 1px solid var(--azul-borda); border-radius: var(--raio-lg); background: transparent; color: #FFFFFF; cursor: pointer;
+  }
+  @media (max-width: 860px) {
+    .header__nav { display: none; }
+    .header__cta { margin-left: auto; }
+    .header__menu-btn { display: inline-flex; }
+    .header__inner { gap: 12px; }
+  }
+  @media (max-width: 400px) {
+    .header__cta { display: none; }
+    .header__menu-btn { margin-left: auto; }
+  }
+
+  .drawer {
+    margin: 0 0 0 auto; height: 100dvh; max-height: 100dvh; width: min(360px, 100vw);
+    border: 0; padding: 0 var(--gutter) 32px; overflow-y: auto;
+  }
+  .drawer::backdrop { background: rgba(14, 27, 44, .55); }
+  .drawer__topo { height: var(--header-altura); display: flex; align-items: center; justify-content: space-between; }
+  .drawer__topo img { height: 40px; width: auto; }
+  .drawer__fechar { display: inline-flex; }
+  .drawer__nav { display: flex; flex-direction: column; gap: 28px; padding-top: 16px; }
+  .drawer__grupo { display: flex; flex-direction: column; gap: 4px; }
+  .drawer__grupo .rotulo { margin-bottom: 4px; }
+  .drawer__grupo a { display: block; padding: 10px 0; font-size: 18px; font-weight: 600; }
+  .drawer__grupo a[aria-current='page'] { text-decoration: underline; text-underline-offset: 6px; }
+</style>
+
+<script>
+  // Submenus (Linhas, Ambientes): abrem no clique, fecham com Esc, clique fora ou ao sair com o foco.
+  const itens = document.querySelectorAll<HTMLElement>('[data-submenu]');
+  const fechar = (item: HTMLElement) => {
+    const btn = item.querySelector<HTMLButtonElement>('button')!;
+    btn.setAttribute('aria-expanded', 'false');
+    item.querySelector('ul')!.hidden = true;
+  };
+  itens.forEach((item) => {
+    const btn = item.querySelector<HTMLButtonElement>('button')!;
+    const lista = item.querySelector('ul')!;
+    btn.addEventListener('click', () => {
+      const abrir = btn.getAttribute('aria-expanded') !== 'true';
+      itens.forEach(fechar);
+      btn.setAttribute('aria-expanded', String(abrir));
+      lista.hidden = !abrir;
+    });
+    item.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') { fechar(item); btn.focus(); }
+    });
+    item.addEventListener('focusout', (e) => {
+      if (!item.contains(e.relatedTarget as Node)) fechar(item);
+    });
+  });
+  document.addEventListener('click', (e) => {
+    itens.forEach((item) => { if (!item.contains(e.target as Node)) fechar(item); });
+  });
+
+  // Drawer mobile (<dialog> nativo: foco preso e Esc já funcionam)
+  const drawer = document.getElementById('drawer') as HTMLDialogElement;
+  const abrirBtn = document.querySelector<HTMLButtonElement>('[data-abrir-drawer]')!;
+  abrirBtn.addEventListener('click', () => { drawer.showModal(); abrirBtn.setAttribute('aria-expanded', 'true'); });
+  document.querySelector('[data-fechar-drawer]')!.addEventListener('click', () => drawer.close());
+  drawer.addEventListener('close', () => abrirBtn.setAttribute('aria-expanded', 'false'));
+  drawer.addEventListener('click', (e) => { if (e.target === drawer) drawer.close(); });
+  drawer.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => drawer.close()));
+</script>

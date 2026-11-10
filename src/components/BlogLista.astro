@@ -1,0 +1,79 @@
+---
+import Cabecalho from './Cabecalho.astro';
+import PostCard from './PostCard.astro';
+import Newsletter from './Newsletter.astro';
+import { categorias } from '../lib/dados';
+import { nomeCategoria, urlPost, type Post } from '../lib/blog';
+import { BLOG_LABEL } from '../lib/site';
+
+interface Props { posts: Post[]; categoriaAtiva?: string }
+const { posts, categoriaAtiva } = Astro.props;
+const [destaque, ...resto] = posts;
+const titulo = categoriaAtiva ? nomeCategoria(categoriaAtiva) : 'Design para banheiros e cozinhas';
+const chips = [{ nome: 'Todos', href: '/blog/', ativo: !categoriaAtiva }, ...categorias.map((c) => ({ nome: c.nome, href: `/blog/categoria/${c.slug}/`, ativo: c.slug === categoriaAtiva }))];
+---
+<div class="container blog">
+  <Cabecalho
+    eyebrow={`${BLOG_LABEL} Porcê`}
+    titulo={titulo}
+    texto="Tendências, guias de escolha, acabamentos, instalação e os bastidores de criação das linhas Porcê."
+  />
+
+  <nav aria-label="Categorias do blog">
+    <ul class="blog__cats">
+      {chips.map((c) => <li><a class="chip" href={c.href} aria-current={c.ativo ? 'page' : undefined}>{c.nome}</a></li>)}
+    </ul>
+  </nav>
+
+  {destaque && (
+    <article class="destaque secao-azul">
+      <div class="destaque__img">
+        <img src={destaque.data.capa} alt="" width="620" height="426" fetchpriority="high" decoding="async" />
+      </div>
+      <div class="destaque__texto">
+        <div class="destaque__selos">
+          <span class="selo">Destaque</span>
+          <span class="selo selo--contorno">{nomeCategoria(destaque.data.categoria)}</span>
+        </div>
+        <h2 class="destaque__titulo"><a href={urlPost(destaque)}>{destaque.data.titulo}</a></h2>
+        <p class="destaque__resumo">{destaque.data.linhaFina}</p>
+        <span class="destaque__ler" aria-hidden="true">Ler artigo · {destaque.data.leitura}</span>
+      </div>
+    </article>
+  )}
+
+  {resto.length > 0 && (
+    <div class="blog__grid">
+      {resto.map((p) => <PostCard post={p} resumo nivel="h2" />)}
+    </div>
+  )}
+  {posts.length === 0 && <p class="blog__vazio">Nenhum artigo nesta categoria ainda.</p>}
+
+  <Newsletter />
+</div>
+
+<style>
+  .blog { padding-top: 64px; padding-bottom: 96px; display: flex; flex-direction: column; gap: 44px; }
+  .blog__cats { display: flex; flex-wrap: wrap; gap: 8px; }
+  .blog__cats .chip { padding: 9px 16px; }
+
+  .destaque {
+    position: relative; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+    border-radius: var(--raio-3xl); overflow: hidden;
+  }
+  .destaque__img { aspect-ratio: 16 / 11; overflow: hidden; background: var(--placeholder); }
+  .destaque__img img { width: 100%; height: 100%; object-fit: cover; }
+  .destaque__texto { padding: 40px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 16px; }
+  .destaque__selos { display: flex; gap: 8px; flex-wrap: wrap; }
+  .destaque__titulo { font-size: clamp(26px, 3vw, 34px); font-weight: 800; line-height: 1.15; letter-spacing: -.025em; text-wrap: balance; }
+  .destaque__titulo a::after { content: ''; position: absolute; inset: 0; }
+  .destaque__titulo a:focus-visible { outline: none; }
+  .destaque:has(a:focus-visible) { outline: 3px solid var(--azul); outline-offset: 3px; }
+  .destaque:hover .destaque__titulo a { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; }
+  .destaque__resumo { font-size: 15px; line-height: 1.6; color: var(--texto-suave-sobre-azul); text-wrap: pretty; }
+  .destaque__ler { font-size: 13px; font-weight: 600; }
+  @media (max-width: 480px) { .destaque__texto { padding: 28px 20px; } }
+
+  .blog__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 40px 24px; }
+  .blog__vazio { color: var(--texto-suave); font-size: 15px; }
+</style>

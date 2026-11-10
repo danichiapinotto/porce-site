@@ -1,0 +1,35 @@
+---
+import { lojas } from '../lib/dados';
+import { comUtm } from '../lib/links';
+interface Props { pagina: string; compacto?: boolean }
+const { pagina, compacto = false } = Astro.props;
+---
+<ul class:list={['lojas', { 'lojas--compacto': compacto }]}>
+  {lojas.map((l) => (
+    <li>
+      <a class:list={['loja', { 'loja--grupo': l.lojaDoGrupo }]} href={comUtm(l.url, pagina)} target="_blank" rel="noopener">
+        <img src={l.logo} alt={l.nome} width={l.largura} height={l.altura} loading="lazy" decoding="async" />
+        {l.lojaDoGrupo && <span class="loja__selo">Loja do grupo</span>}
+        <span class="sr-only">(abre em nova aba)</span>
+      </a>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .lojas { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+  .loja {
+    background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--raio-2xl);
+    height: 88px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 18px;
+    transition: border-color .2s var(--ease-out);
+  }
+  .loja:hover { border-color: var(--azul); }
+  .loja img { max-height: 40px; width: auto; object-fit: contain; }
+  .loja--grupo { border: 2px solid var(--azul); padding: 12px; }
+  .loja--grupo img { max-height: 30px; }
+  .loja__selo { font-size: 10px; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; color: var(--azul); }
+  .lojas--compacto .loja { height: 76px; padding: 16px; }
+  .lojas--compacto .loja img { max-height: 34px; }
+  .lojas--compacto .loja--grupo { padding: 12px; }
+  .lojas--compacto .loja--grupo img { max-height: 26px; }
+</style>

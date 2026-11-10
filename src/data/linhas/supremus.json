@@ -1,0 +1,13 @@
+{
+  "nome": "Supremus",
+  "descricao": "O essencial bem resolvido: comandos simples e geometria limpa para o dia a dia.",
+  "imagem": "/img/linhas/supremus/imagem.webp",
+  "acabamentos": [
+    "cromado",
+    "preto-fosco",
+    "dourado-escovado"
+  ],
+  "fichaTecnica": "/docs/supremus/fichaTecnica.pdf",
+  "provisorio": true,
+  "ordem": 4
+}

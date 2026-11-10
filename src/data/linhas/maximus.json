@@ -1,0 +1,13 @@
+{
+  "nome": "Maximus",
+  "descricao": "Volumes marcados e linhas retas para bancadas amplas e banheiros de presença.",
+  "imagem": "/img/linhas/maximus/imagem.webp",
+  "acabamentos": [
+    "cromado",
+    "preto-fosco",
+    "dourado-escovado"
+  ],
+  "fichaTecnica": "/docs/maximus/fichaTecnica.pdf",
+  "provisorio": true,
+  "ordem": 1
+}

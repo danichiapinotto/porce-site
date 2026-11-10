@@ -1,0 +1,24 @@
+{
+  "nome": "Misturador bica alta",
+  "linha": "imperius",
+  "ambiente": "banheiro",
+  "imagens": [
+    {
+      "acabamento": "cromado",
+      "imagem": "/img/produtos/imp-misturador-bica-alta/cromado.webp"
+    }
+  ],
+  "marketplaces": [
+    {
+      "loja": "mercado-livre"
+    },
+    {
+      "loja": "magalu"
+    },
+    {
+      "loja": "quero-quero"
+    }
+  ],
+  "provisorio": true,
+  "ordem": 70
+}

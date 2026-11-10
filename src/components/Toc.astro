@@ -1,0 +1,40 @@
+---
+interface Props { headings: { depth: number; slug: string; text: string }[] }
+const itens = Astro.props.headings.filter((h) => h.depth === 2);
+---
+{itens.length > 0 && (
+  <nav class="toc" aria-labelledby="toc-titulo" data-toc>
+    <span class="rotulo" id="toc-titulo">Neste artigo</span>
+    <ol>
+      {itens.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}
+    </ol>
+  </nav>
+)}
+
+<style>
+  .toc { display: flex; flex-direction: column; gap: 12px; }
+  .toc ol { display: flex; flex-direction: column; gap: 12px; }
+  .toc a {
+    display: block; font-size: 14px; line-height: 1.4; padding-left: 12px; border-left: 2px solid var(--borda);
+    color: var(--texto); transition: border-color .2s var(--ease-out), color .2s var(--ease-out);
+  }
+  .toc a:hover { color: var(--azul); }
+  .toc a[aria-current='true'] { border-left-color: var(--azul); color: var(--azul); font-weight: 600; }
+</style>
+
+<script>
+  // Destaca no índice a seção visível.
+  const toc = document.querySelector('[data-toc]');
+  if (toc && 'IntersectionObserver' in window) {
+    const links = new Map<string, HTMLAnchorElement>();
+    toc.querySelectorAll<HTMLAnchorElement>('a').forEach((a) => links.set(decodeURIComponent(a.hash.slice(1)), a));
+    const obs = new IntersectionObserver((entradas) => {
+      entradas.forEach((e) => {
+        if (!e.isIntersecting) return;
+        links.forEach((a) => a.removeAttribute('aria-current'));
+        links.get(e.target.id)?.setAttribute('aria-current', 'true');
+      });
+    }, { rootMargin: '-100px 0px -65% 0px' });
+    links.forEach((_, id) => { const el = document.getElementById(id); if (el) obs.observe(el); });
+  }
+</script>

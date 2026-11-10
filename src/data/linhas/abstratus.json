@@ -1,0 +1,13 @@
+{
+  "nome": "Abstratus",
+  "descricao": "Formas orgânicas que suavizam a cozinha e a lavanderia sem perder a praticidade.",
+  "imagem": "/img/linhas/abstratus/imagem.webp",
+  "acabamentos": [
+    "cromado",
+    "preto-fosco",
+    "dourado-escovado"
+  ],
+  "fichaTecnica": "/docs/abstratus/fichaTecnica.pdf",
+  "provisorio": true,
+  "ordem": 2
+}

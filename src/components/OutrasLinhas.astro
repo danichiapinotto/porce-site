@@ -1,0 +1,34 @@
+---
+import { linhas } from '../lib/dados';
+interface Props { atual?: string; titulo?: string }
+const { atual, titulo = 'Outras linhas' } = Astro.props;
+const lista = linhas.filter((l) => l.slug !== atual);
+---
+<section class="superficie outras">
+  <div class="container pilha outras__inner">
+    <h2 class="titulo-3">{titulo}</h2>
+    <ul class="outras__grid">
+      {lista.map((l) => (
+        <li>
+          <a class="outra" href={`/linhas/${l.slug}/`}>
+            <img src={l.imagem} alt="" width="64" height="64" loading="lazy" decoding="async" />
+            <span>{l.nome}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .outras { border-top: 1px solid var(--borda); }
+  .outras__inner { padding-top: 72px; padding-bottom: 72px; gap: 28px; }
+  .outras__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+  .outra {
+    display: flex; align-items: center; gap: 16px; padding: 12px;
+    border-radius: var(--raio-2xl); border: 1px solid var(--borda); transition: border-color .2s var(--ease-out);
+  }
+  .outra:hover { border-color: var(--azul); color: var(--azul); }
+  .outra img { width: 64px; height: 64px; border-radius: var(--raio-lg); object-fit: cover; }
+  .outra span { font-size: 17px; font-weight: 700; color: var(--azul); }
+</style>

@@ -1,0 +1,9 @@
+---
+import Base from '../../layouts/Base.astro';
+import BlogLista from '../../components/BlogLista.astro';
+import { getPosts } from '../../lib/blog';
+const posts = await getPosts();
+---
+<Base title="Blog" description="Tendências, guias de escolha, acabamentos, instalação e os bastidores de criação das linhas Porcê.">
+  <BlogLista posts={posts} />
+</Base>

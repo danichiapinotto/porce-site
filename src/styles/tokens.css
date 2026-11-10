@@ -1,0 +1,61 @@
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/fonts/inter-var-latin.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Geist Mono';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/fonts/geist-mono-var-latin.woff2') format('woff2');
+}
+
+:root {
+  --azul: #004A90;          /* cor principal, header, footer, seções escuras, botões */
+  --azul-hover: #003A72;
+  --azul-claro: #0B5AA6;    /* hover de itens sobre azul */
+  --azul-borda: #1F64A6;    /* divisores sobre azul */
+  --magenta: #E8004F;       /* destaque pontual: palavra no hero, selos */
+  --magenta-texto: #D10049; /* magenta para texto pequeno sobre claro (contraste) */
+  --fundo: #F4F5F7;
+  --superficie: #FFFFFF;
+  --placeholder: #E1E5EB;
+  --borda: #E1E5EB;
+  --borda-forte: #C7D3E2;
+  --texto: #0E1B2C;
+  --texto-corpo: #24324A;
+  --texto-suave: #5A6677;
+  --texto-sobre-azul: #FFFFFF;
+  --texto-suave-sobre-azul: #C9D8EA;
+
+  --raio-lg: 12px;
+  --raio-2xl: 16px;
+  --raio-3xl: 24px;
+  --raio-full: 999px;
+
+  --fonte: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --fonte-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+
+  --largura: 1240px;
+  --gutter: 24px;
+  --header-altura: 76px;
+
+  /* Cores contextuais: seções azuis sobrescrevem estas */
+  --cor-titulo: var(--texto);
+  --cor-texto: var(--texto);
+  --cor-suave: var(--texto-suave);
+  --cor-destaque: var(--azul);
+  --cor-linha: var(--borda);
+  --btn-bg: var(--azul);
+  --btn-bg-hover: var(--azul-hover);
+  --btn-fg: #FFFFFF;
+  --foco: var(--azul);
+}
+
+@media (max-width: 480px) {
+  :root { --gutter: 16px; }
+}

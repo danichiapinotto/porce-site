@@ -1,0 +1,123 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProdutoCard from '../../components/ProdutoCard.astro';
+import SeloProvisorio from '../../components/SeloProvisorio.astro';
+import OutrasLinhas from '../../components/OutrasLinhas.astro';
+import { linhas, produtos, acabamentos as todosAcabamentos, type Linha } from '../../lib/dados';
+import { produtoSchema, breadcrumbSchema } from '../../lib/seo';
+
+export function getStaticPaths() {
+  return linhas.map((linha) => ({ params: { slug: linha.slug }, props: { linha } }));
+}
+
+const { linha } = Astro.props as { linha: Linha };
+const pecas = produtos.filter((p) => p.linha === linha.slug);
+const acabamentos = linha.acabamentos.map((s) => todosAcabamentos.find((a) => a.slug === s)!).filter(Boolean);
+const inicial = acabamentos[0];
+const imagens: Record<string, string> = { ...(linha.imagens ?? {}) };
+const pagina = `linha-${linha.slug}`;
+const schemas = [
+  breadcrumbSchema([{ nome: 'Início', url: '/' }, { nome: 'Linhas', url: '/#linhas' }, { nome: linha.nome, url: `/linhas/${linha.slug}/` }]),
+  ...pecas.map(produtoSchema),
+];
+---
+<Base title={`Linha ${linha.nome}`} description={linha.descricao} image={linha.imagem} jsonLd={schemas}>
+  <section class="secao-azul">
+    <div class="container hero-linha">
+      <nav class="breadcrumb" aria-label="Você está em">
+        <ol>
+          <li><a href="/">Início</a></li>
+          <li><a href="/#linhas">Linhas</a></li>
+          <li aria-current="page">{linha.nome}</li>
+        </ol>
+      </nav>
+      <div class="hero-linha__grid">
+        <div class="hero-linha__texto">
+          <SeloProvisorio ativo={linha.provisorio} />
+          <h1 class="hero-linha__titulo">{linha.nome}</h1>
+          <p class="hero-linha__desc">{linha.descricao}</p>
+          {inicial && (
+            <fieldset class="acabamentos" data-seletor-acabamento data-imagens-linha={JSON.stringify(imagens)} data-imagem-padrao={linha.imagem}>
+              <legend class="rotulo">Acabamento · <span data-acabamento-nome>{inicial.nome}</span></legend>
+              <div class="acabamentos__opcoes">
+                {acabamentos.map((a, i) => (
+                  <label class="amostra" title={a.nome}>
+                    <input type="radio" name="acabamento" value={a.slug} data-nome={a.nome} checked={i === 0} class="sr-only" />
+                    <span class="amostra__cor" style={`background:${a.amostra}`}></span>
+                    <span class="sr-only">{a.nome}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+          )}
+        </div>
+        <div class="midia r-3xl hero-linha__img">
+          <img src={(inicial && imagens[inicial.slug]) || linha.imagem} alt={`Linha ${linha.nome}`} width="600" height="450" fetchpriority="high" data-linha-img />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container pecas">
+    <div class="pecas__topo">
+      <h2 class="titulo-2">Peças da linha</h2>
+      {linha.fichaTecnica && (
+        <a class="btn btn--ghost btn--sm" href={linha.fichaTecnica} download>Baixar ficha técnica (PDF)</a>
+      )}
+    </div>
+    <div class="pecas__grid">
+      {pecas.map((p) => <ProdutoCard produto={p} pagina={pagina} acabamento={inicial?.slug} />)}
+    </div>
+  </section>
+
+  <OutrasLinhas atual={linha.slug} />
+</Base>
+
+<style>
+  .hero-linha { padding-top: 40px; padding-bottom: 72px; display: flex; flex-direction: column; gap: 32px; }
+  .hero-linha .breadcrumb li[aria-current] { color: var(--texto-suave-sobre-azul); }
+  .hero-linha__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 48px; align-items: center; }
+  .hero-linha__texto { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
+  .hero-linha__titulo { font-size: clamp(48px, 7vw, 88px); font-weight: 800; letter-spacing: -.04em; line-height: 1; }
+  .hero-linha__desc { font-size: 19px; line-height: 1.6; color: var(--texto-suave-sobre-azul); max-width: 480px; text-wrap: pretty; }
+  .hero-linha__img { aspect-ratio: 4 / 3; }
+
+  .acabamentos { border: 0; margin: 0; padding: 0; min-width: 0; }
+  .acabamentos .rotulo { padding: 0; margin-bottom: 10px; color: var(--texto-suave-sobre-azul); }
+  .acabamentos__opcoes { display: flex; gap: 10px; flex-wrap: wrap; }
+  .amostra { cursor: pointer; display: inline-flex; border-radius: 999px; }
+  .amostra__cor {
+    width: 44px; height: 44px; border-radius: 999px; border: 2px solid transparent;
+    outline: 2px solid var(--azul); outline-offset: -4px; transition: border-color .2s var(--ease-out);
+  }
+  .amostra:hover .amostra__cor { border-color: var(--texto-suave-sobre-azul); }
+  .amostra input:checked + .amostra__cor { border-color: #FFFFFF; }
+  .amostra input:focus-visible + .amostra__cor { box-shadow: 0 0 0 3px var(--azul), 0 0 0 5px #FFFFFF; }
+
+  .pecas { padding-top: 72px; padding-bottom: 72px; display: flex; flex-direction: column; gap: 32px; }
+  .pecas__topo { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 16px; }
+  .pecas__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 20px; }
+</style>
+
+<script>
+  // Seletor de acabamento: troca rótulos e, quando houver foto do acabamento, a imagem.
+  const seletor = document.querySelector<HTMLFieldSetElement>('[data-seletor-acabamento]');
+  if (seletor) {
+    const imagensLinha: Record<string, string> = JSON.parse(seletor.dataset.imagensLinha || '{}');
+    const padrao = seletor.dataset.imagemPadrao || '';
+    const imgLinha = document.querySelector<HTMLImageElement>('[data-linha-img]');
+    seletor.addEventListener('change', (e) => {
+      const input = e.target as HTMLInputElement;
+      const slug = input.value;
+      const nome = input.dataset.nome || '';
+      document.querySelectorAll('[data-acabamento-nome]').forEach((el) => (el.textContent = nome));
+      if (imgLinha) imgLinha.src = imagensLinha[slug] || padrao;
+      document.querySelectorAll<HTMLElement>('[data-produto]').forEach((card) => {
+        const imgs: Record<string, string> = JSON.parse(card.dataset.imagens || '{}');
+        const img = card.querySelector<HTMLImageElement>('[data-produto-img]');
+        const src = imgs[slug] || Object.values(imgs)[0];
+        if (img && src) img.src = src;
+      });
+    });
+  }
+</script>

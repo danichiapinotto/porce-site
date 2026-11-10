@@ -1,0 +1,104 @@
+---
+import Base from '../layouts/Base.astro';
+import Cabecalho from '../components/Cabecalho.astro';
+import SeloProvisorio from '../components/SeloProvisorio.astro';
+import { linhas, produtos } from '../lib/dados';
+
+const provisorio = linhas.some((l) => l.provisorio);
+---
+<Base title="Para arquitetos e designers" description="Fichas técnicas e blocos CAD de cada peça para especificar Porcê nos seus projetos.">
+  <div class="container arq">
+    <Cabecalho
+      eyebrow="Para arquitetos e designers"
+      titulo="Downloads técnicos"
+      texto="Fichas técnicas e blocos CAD de cada peça para especificar Porcê nos seus projetos."
+    >
+      <SeloProvisorio slot="antes" ativo={provisorio} />
+    </Cabecalho>
+
+    <section id="downloads" aria-labelledby="downloads-titulo" class="pilha" style="gap:20px">
+      <h2 class="sr-only" id="downloads-titulo">Arquivos por linha</h2>
+      <ul class="arq__grid">
+        {linhas.map((l) => {
+          const n = produtos.filter((p) => p.linha === l.slug).length;
+          return (
+            <li class="arq__card">
+              <img src={l.imagem} alt="" width="72" height="72" loading="lazy" decoding="async" />
+              <div class="arq__info">
+                <h3 class="arq__nome"><a href={`/linhas/${l.slug}/`}>Linha {l.nome}</a></h3>
+                <span class="arq__meta">{n} {n === 1 ? 'peça' : 'peças'}</span>
+              </div>
+              <div class="arq__arquivos">
+                {l.fichaTecnica
+                  ? <a class="btn btn--outline btn--sm" href={l.fichaTecnica} download>Ficha técnica (PDF)</a>
+                  : <span class="btn btn--outline btn--sm" aria-disabled="true">Ficha técnica em breve</span>}
+                {l.blocoCad
+                  ? <a class="btn btn--ghost btn--sm" href={l.blocoCad} download>Bloco CAD (DWG)</a>
+                  : <span class="btn btn--ghost btn--sm" aria-disabled="true">Bloco CAD em breve</span>}
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  </div>
+
+  <section class="superficie cadastro" id="cadastro" aria-labelledby="cadastro-titulo">
+    <div class="container cadastro__grid">
+      <div class="pilha" style="gap:18px">
+        <span class="eyebrow">Cadastre-se</span>
+        <h2 class="titulo-2" id="cadastro-titulo">Receba as atualizações técnicas da Porcê</h2>
+        <p class="texto suave">Texto provisório. Cadastro para receber novas fichas técnicas e blocos CAD assim que forem publicados.</p>
+      </div>
+      <form class="cadastro__form" action="/api/contato/" method="post" data-form-api data-sucesso="Cadastro recebido. Obrigado!">
+        <input type="hidden" name="tipo" value="arquiteto" />
+        <div class="hp" aria-hidden="true"><label>Não preencha <input type="text" name="site" tabindex="-1" autocomplete="off" /></label></div>
+        <div class="cadastro__linha">
+          <div class="campo">
+            <label for="aq-nome">Nome</label>
+            <input id="aq-nome" name="nome" type="text" placeholder="Seu nome" autocomplete="name" required />
+          </div>
+          <div class="campo">
+            <label for="aq-telefone">Telefone</label>
+            <input id="aq-telefone" name="telefone" type="tel" placeholder="(00) 00000-0000" autocomplete="tel" />
+          </div>
+        </div>
+        <div class="campo">
+          <label for="aq-email">E-mail</label>
+          <input id="aq-email" name="email" type="email" placeholder="voce@email.com" autocomplete="email" required />
+        </div>
+        <div class="cadastro__acoes">
+          <button type="submit" class="btn btn--primario btn--lg">Cadastrar</button>
+          <p class="form-status" data-form-status role="status" aria-live="polite"></p>
+        </div>
+      </form>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .arq { padding-top: 64px; padding-bottom: 88px; display: flex; flex-direction: column; gap: 40px; }
+  .arq__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 520px), 1fr)); gap: 12px; }
+  .arq__card {
+    background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--raio-2xl);
+    padding: 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 20px;
+  }
+  .arq__card img { width: 72px; height: 72px; border-radius: var(--raio-lg); object-fit: cover; background: var(--placeholder); }
+  .arq__info { flex: 1; min-width: 140px; display: flex; flex-direction: column; gap: 2px; }
+  .arq__nome { font-size: 17px; font-weight: 700; }
+  .arq__nome a { color: var(--azul); }
+  .arq__meta { font-size: 13px; color: var(--texto-suave); }
+  .arq__arquivos { display: flex; flex-wrap: wrap; gap: 8px; }
+
+  .cadastro { border-top: 1px solid var(--borda); }
+  .cadastro__grid {
+    padding-top: 88px; padding-bottom: 88px;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 56px;
+  }
+  .cadastro__form { display: flex; flex-direction: column; gap: 22px; }
+  .cadastro__linha { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 22px; }
+  .cadastro__acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+  @media (max-width: 720px) { .cadastro__grid { padding-top: 64px; padding-bottom: 64px; gap: 40px; } }
+</style>
+
+<script>import '../scripts/formularios.ts';</script>
