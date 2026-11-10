@@ -19,6 +19,23 @@ Site institucional da Porcê (porce.com.br): louças e metais para banheiros, co
 
 Primeira vez: `npx wrangler login`.
 
+## Começar em outro computador
+
+1. Instale o **Node 22** (nodejs.org, versão LTS), o **Git** e o **GitHub CLI** (cli.github.com).
+2. No terminal (no VS Code: **Terminal → New Terminal**):
+   ```bash
+   gh auth login
+   gh repo clone danichiapinotto/porce-site Porcê
+   cd Porcê
+   npm install
+   npm run dev
+   ```
+3. Abra http://localhost:4321 (site) e http://localhost:4321/keystatic (admin).
+4. Para publicar no staging: `npx wrangler login` (uma vez) e `npm run deploy:staging`.
+5. Sincronize os computadores com `git pull` ao começar e `git push` ao terminar.
+
+Confira a versão do Node com `node -v`: precisa ser 22.23 ou maior. A senha do staging não fica no repositório.
+
 ## Admin (Keystatic)
 
 ### No ar (Keystatic Cloud)
