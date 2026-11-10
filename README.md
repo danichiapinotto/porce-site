@@ -2,181 +2,114 @@
 
 Site institucional da Porcê (porce.com.br): louças e metais para banheiros, cozinhas e lavanderias, do Grupo Webcontinental.
 
-- **Stack:** Astro (estático) + TypeScript + CSS com variáveis. Blog em MDX (Content Collections).
-- **Hospedagem:** Cloudflare Workers com Static Assets (`wrangler`).
-- **Fase atual:** aprovação interna. O site fica fora do Google e pode ser protegido por senha.
+- **Stack:** Astro (páginas estáticas) + TypeScript + CSS com variáveis. Blog em MDX.
+- **Admin:** Keystatic em `/keystatic` (produtos, linhas, ambientes, acabamentos, lojas, posts e categorias).
+- **Hospedagem:** Cloudflare Workers + Static Assets. Repositório: `github.com/danichiapinotto/porce-site` (provisório; depois transferir para a organização do Grupo Webcontinental).
+- **Fase atual:** aprovação interna, protegida por senha e fora do Google.
 
 ## Comandos
 
 | Comando | O que faz |
 |---|---|
-| `npm install` | Instala as dependências (uma vez) |
-| `npm run dev` | Servidor local em http://localhost:4321 com recarga automática. **Os formulários não funcionam aqui**: o endpoint só existe no Worker. |
-| `npm run preview` | Build de staging + Worker local (`wrangler dev`) em http://localhost:8787. Use para testar formulários, senha e cabeçalhos. |
-| `npm run build` | Gera o site em `dist/` (staging, a menos que `PUBLIC_SITE_ENV=production`) |
-| `npm run deploy:staging` | Build de staging e publica em `porce-staging.<sua-conta>.workers.dev` |
-| `npm run deploy:production` | Build de produção e publica o worker `porce` (ver checklist abaixo) |
+| `npm install` | Instala as dependências (uma vez). Requer Node 22.23+ |
+| `npm run dev` | Site + admin em http://localhost:4321 (admin em `/keystatic`, salva direto nos arquivos). Formulários e senha não rodam aqui. |
+| `npm run preview` | Build de staging + Worker local em http://localhost:8787 (testa senha, formulários e cabeçalhos) |
+| `npm run deploy:staging` | Publica em `porce-staging.danichiapinotto.workers.dev` |
+| `npm run deploy:production` | Publica o worker `porce` de produção (ver checklist) |
 
-Primeira vez: `npx wrangler login` para conectar sua conta Cloudflare.
+Primeira vez: `npx wrangler login`.
 
-## Estrutura
+## Admin (Keystatic)
+
+### No ar (Keystatic Cloud)
+
+Quem edita entra em `https://<site>/keystatic` (passa pela senha do staging) e faz login com o e-mail no Keystatic Cloud. Ao **Salvar**, o Keystatic grava a alteração no GitHub (branch `main`), e o Cloudflare Workers Builds refaz e publica o site em 1 a 2 minutos.
+
+Configuração (uma vez):
+
+1. **Keystatic Cloud:** em https://keystatic.cloud, entre com o GitHub, crie uma equipe e um projeto, e conecte o repositório `danichiapinotto/porce-site`. Convide os editores por e-mail (até 3 no plano gratuito).
+2. Em `keystatic.config.ts`, preencha `KEYSTATIC_CLOUD_PROJECT = 'equipe/projeto'`, faça commit e push.
+3. **Deploy automático:** no painel Cloudflare, em **Workers & Pages → porce-staging → Settings → Builds → Connect**, escolha o GitHub e o repositório `porce-site`, branch `main`, com:
+   - Build command: `npm run build:staging`
+   - Deploy command: `npx wrangler deploy`
+
+Enquanto `KEYSTATIC_CLOUD_PROJECT` estiver vazio, o admin só salva no `npm run dev` (modo local).
+
+### No computador (modo local)
+
+`npm run dev` → http://localhost:4321/keystatic. As alterações vão direto para os arquivos. Depois, `git commit` e `git push` (com o deploy automático ligado) ou `npm run deploy:staging`.
+
+## Onde fica cada conteúdo
 
 ```
-src/
-  data/                 conteúdo editável em JSON
-    linhas.json         linhas (Maximus, Abstratus, Imperius, Supremus)
-    produtos.json       peças, links de compra
-    ambientes.json      Banheiro, Cozinha, Lavanderia
-    acabamentos.json    Cromado, Preto fosco, Dourado escovado (cor da amostra)
-    lojas.json          Webcontinental + marketplaces (logo e link da vitrine)
-    categorias.json     categorias do blog
-  content/blog/         posts em .mdx
-  components/           peças de interface (Header, ProdutoCard, CtaCompra...)
-  layouts/Base.astro    <head> com SEO, Open Graph, noindex de staging
-  lib/                  regras (links de compra/UTM, SEO, leitura dos dados)
-  pages/                rotas (a URL é o caminho do arquivo)
-  styles/tokens.css     cores, raios e fontes da marca
-public/
-  img/                  imagens (linhas, marca, lojas)
-  docs/                 fichas técnicas (PDF) e blocos CAD (DWG)
-  fonts/                Inter e Geist Mono (self-hosted)
-worker/index.ts         senha (Basic Auth), X-Robots-Tag e /api/contato
-_referencia/            layout aprovado (Porce Redesign v2.dc.html), não vai para o site
+src/data/
+  produtos/<id>.json        peças: linha, ambiente, fotos por acabamento, links de compra
+  linhas/<slug>.json        linhas: descrição, imagem, acabamentos, ficha técnica, bloco CAD
+  ambientes/<slug>.json     Banheiro, Cozinha, Lavanderia
+  acabamentos/<slug>.json   Cromado, Preto fosco, Dourado escovado (cor da amostra)
+  lojas/<slug>.json         Webcontinental + marketplaces (logo e link da vitrine)
+  categorias/<slug>.json    categorias do blog
+src/content/blog/<slug>.mdx posts
+public/img/<tipo>/<slug>/   imagens enviadas pelo admin (webp de preferência)
+public/docs/<slug>/         fichas técnicas (PDF) e blocos CAD (DWG)
 ```
 
-## Como editar produtos
+O nome do arquivo é o ID/endereço. Exemplo: `linhas/imperius.json` vira `/linhas/imperius/`. O campo **Ordem** define a sequência no site (o menor aparece primeiro).
 
-Edite `src/data/produtos.json`. Cada peça:
-
-```json
-{
-  "id": "imp-misturador-bica-alta",
-  "nome": "Misturador bica alta",
-  "linha": "imperius",
-  "ambiente": "banheiro",
-  "imagens": { "cromado": "/img/produtos/imp-misturador-cromado.webp", "preto-fosco": "/img/produtos/imp-misturador-preto.webp" },
-  "webcontinentalUrl": "https://www.webcontinental.com.br/...",
-  "marketplaces": [{ "loja": "Mercado Livre", "url": "https://..." }],
-  "provisorio": false
-}
-```
-
-- `id`: único, sem acentos nem espaços. É usado no blog (`<ProdutoCitado id="..." />`).
-- `linha` e `ambiente`: o `slug` de `linhas.json` e `ambientes.json`.
-- `imagens`: uma foto por acabamento (chaves de `acabamentos.json`). Na página da linha, o seletor de acabamento troca a foto quando ela existe. Coloque as fotos em `public/img/` em **webp**.
-- `marketplaces[].loja`: precisa ser igual ao `nome` em `lojas.json`.
+Código: `src/components/` (interface), `src/pages/` (rotas), `src/lib/` (regras de compra/UTM, SEO, leitura dos dados), `src/styles/tokens.css` (cores e fontes), `worker/index.ts` (senha, `noindex`, formulários). A referência aprovada fica em `_referencia/`.
 
 ### Regra do botão de compra (automática)
 
-1. Com `webcontinentalUrl` preenchido, o botão principal é **"Comprar na Webcontinental ↗"** e abre a página do produto.
-2. Sem ele, o **primeiro marketplace com URL** vira o botão principal ("Comprar no Mercado Livre ↗").
-3. Sem nenhuma URL de produto, o botão leva à vitrine Porcê na Webcontinental (`url` em `lojas.json`).
-4. Em "Também em", um marketplace sem `url` de produto aponta para a vitrine da loja em `lojas.json`.
+1. Com o **link do produto na Webcontinental** preenchido, o botão principal é "Comprar na Webcontinental ↗".
+2. Sem ele, o primeiro marketplace com link de produto vira o principal ("Comprar no Mercado Livre ↗").
+3. Sem nenhum link de produto, o botão leva à vitrine Porcê na Webcontinental (cadastro da loja).
+4. Em "Também em", um marketplace sem link de produto aponta para a vitrine Porcê daquela loja.
 
-Todo link externo recebe `rel="noopener"`, abre em nova aba e leva UTM: `utm_source=porce&utm_medium=site&utm_campaign=<pagina>`.
+Todo link externo abre em nova aba com `rel="noopener"` e UTM `utm_source=porce&utm_medium=site&utm_campaign=<pagina>`.
 
-### Linhas, lojas e acabamentos
+### Posts
 
-- `linhas.json`: `descricao`, `imagem`, `imagens` (foto da linha por acabamento, opcional), `fichaTecnica` (PDF em `public/docs/`) e `blocoCad` (DWG em `public/docs/`). Com `blocoCad` vazio, aparece "Bloco CAD em breve".
-- `lojas.json`: `url` é a vitrine Porcê em cada loja. **Hoje todas apontam para a busca Porcê na Webcontinental (provisório).** Troque pela vitrine de cada marketplace quando houver.
-
-## Como escrever posts
-
-Crie um arquivo em `src/content/blog/`. O nome do arquivo vira a URL (`/blog/nome-do-arquivo/`).
-
-```mdx
----
-titulo: 'Título do artigo'
-linhaFina: 'Resumo de uma ou duas frases (aparece nos cards e no Google).'
-categoria: guias-de-escolha   # slug de categorias.json
-data: 2026-11-20
-capa: /img/blog/minha-capa.webp
-capaAlt: 'Descrição da imagem'
-leitura: '5 min'
-tags: ['Torneiras', 'Cozinha']
-provisorio: false
-rascunho: false               # true = não publica
----
-
-Texto de abertura.
-
-## Primeira seção          ← cada "##" entra no índice lateral
-
-Texto...
-
-<ProdutoCitado id="imp-misturador-bica-alta" />
-```
-
-O post mais recente é o "Destaque" do blog, e os 3 mais recentes aparecem na Home.
+No admin, em **Posts → Adicionar**. Cada título de seção ("Heading 2") entra no índice lateral. Para citar uma peça, use **+ → Produto citado** e escolha o produto. Marque **Rascunho** para não publicar. O post mais recente vira o "Destaque" do blog, e os 3 mais recentes aparecem na Home.
 
 ## Conteúdo provisório
 
-Tudo que ainda não é definitivo está marcado com `"provisorio": true` (JSON) ou `provisorio: true` (posts). Com essa marcação aparece o selo magenta **"Conteúdo provisório"**. Para oficializar:
+Itens com **Conteúdo provisório** marcado exibem o selo magenta no site. Ainda falta:
 
-1. Substitua textos, fotos e links.
-2. Mude para `false`.
-3. Procure "Texto provisório" no projeto (`grep -rn "provisório" src`) para achar o que ainda falta:
-   - 6 dos 7 posts (só o de acabamentos tem texto final).
-   - Política de Privacidade (`src/pages/politica-de-privacidade.astro`).
-   - Texto do cadastro de arquitetos (`src/pages/arquitetos.astro`).
-   - Fotos das linhas: as atuais têm só cerca de 200 px e ficam desfocadas em tamanho grande. O ideal é ter pelo menos 1200 px de largura.
-   - Fichas técnicas (`public/docs/*.pdf` são PDFs de exemplo) e blocos CAD.
+- O texto de 6 dos 7 posts (só o de acabamentos é final).
+- A Política de Privacidade e o texto do cadastro de arquitetos (`src/pages/`).
+- Fotos das linhas e dos produtos: as atuais têm cerca de 200 px. O ideal é ter pelo menos 1200 px de largura.
+- Fichas técnicas (PDFs de exemplo) e blocos CAD.
+- Links das lojas: todas apontam para a vitrine da Webcontinental.
 
-## Fase de aprovação: proteção e buscadores
+## Proteção e buscadores (staging)
 
-Com `PUBLIC_SITE_ENV=staging` (padrão), o site sai com:
+Com `PUBLIC_SITE_ENV=staging`, o site sai com `noindex` nas páginas, `robots.txt` com `Disallow: /`, cabeçalho `X-Robots-Tag` e nenhum sitemap. O admin `/keystatic` nunca é indexado.
 
-- `<meta name="robots" content="noindex, nofollow">` em todas as páginas;
-- `robots.txt` com `Disallow: /`;
-- cabeçalho `X-Robots-Tag: noindex, nofollow` (aplicado pelo Worker);
-- nenhum `sitemap.xml`.
-
-### Opção A: senha simples (Basic Auth), já implementada
-
-O navegador pede usuário e senha. Para ativar no staging:
+**Senha (Basic Auth):** ativa quando os secrets existem.
 
 ```bash
-npx wrangler secret put BASIC_AUTH_USER   # ex.: porce
-npx wrangler secret put BASIC_AUTH_PASS   # uma senha forte
+npx wrangler secret put BASIC_AUTH_USER
+npx wrangler secret put BASIC_AUTH_PASS
+npx wrangler secret delete BASIC_AUTH_USER   # desativa
 ```
 
-Para desativar: `npx wrangler secret delete BASIC_AUTH_USER`. Sem os secrets, o site fica aberto, mas continua fora do Google.
 Para testar localmente, copie `.dev.vars.example` para `.dev.vars` e rode `npm run preview`.
 
-### Opção B: Cloudflare Access (login por e-mail)
-
-Cada aprovador digita o próprio e-mail e recebe um código. É gratuito até 50 usuários e não exige código no projeto.
-
-1. No painel Cloudflare, abra **Zero Trust** (na primeira vez, escolha um nome de equipe e o plano **Free**).
-2. **Access → Applications → Add an application → Self-hosted**.
-3. Nome: `Porcê staging`. Domínio: `porce-staging.<sua-conta>.workers.dev`.
-4. Em **Policies**, crie a política "Aprovadores", ação **Allow**, regra **Emails** com o e-mail de cada aprovador (ou **Emails ending in** `@webcontinental.com.br`).
-5. Em **Authentication**, deixe **One-time PIN** habilitado.
-6. Salve. A partir daí, quem abrir a URL recebe um código por e-mail para entrar.
-
-Usando o Access, não precisa cadastrar os secrets de Basic Auth.
+**Alternativa: Cloudflare Access (login por e-mail).** Em Zero Trust, vá em **Access → Applications → Self-hosted**, domínio `porce-staging.danichiapinotto.workers.dev`, política **Allow** com o e-mail de cada aprovador e **One-time PIN** habilitado. Nesse caso, apague os secrets de Basic Auth.
 
 ## Formulários
 
-Contato, newsletter e cadastro de arquitetos enviam para `POST /api/contato/` (no Worker). Por enquanto **só registram no log**:
-
-```bash
-npx wrangler tail porce-staging    # mostra os envios em tempo real
-```
-
-TODO em `worker/index.ts`: integrar envio de e-mail (Resend, SendGrid ou Cloudflare Email Routing) e/ou gravar em D1.
+Contato, newsletter e cadastro de arquitetos enviam para `POST /api/contato/` no Worker. Por enquanto **só registram no log** (`npx wrangler tail porce-staging`). Há um TODO em `worker/index.ts` para integrar o envio de e-mail (Resend, SendGrid ou Email Routing).
 
 ## Checklist para ir a produção
 
-1. Revisar e remover todo o conteúdo provisório (seção acima).
-2. Trocar as URLs das lojas em `lojas.json` e preencher `webcontinentalUrl` dos produtos.
+1. Revisar e remover o conteúdo provisório.
+2. Preencher os links de produto e de vitrine das lojas.
 3. Integrar o envio de e-mail dos formulários.
-4. Em `wrangler.toml`, no bloco `[env.production]`, descomentar e ajustar `routes` para o domínio `porce.com.br` (o domínio precisa estar na mesma conta Cloudflare).
-5. `npm run deploy:production`. Isso gera o build com `PUBLIC_SITE_ENV=production`, que:
-   - remove o `noindex` das páginas e o `X-Robots-Tag`;
-   - publica `robots.txt` liberado, apontando para o sitemap;
-   - gera `sitemap-index.xml`.
-6. Garantir que o worker de produção **não** tenha os secrets de Basic Auth e não esteja sob Cloudflare Access.
-7. Configurar redirecionamentos das URLs antigas do WordPress, se houver.
-8. **Google Search Console:** adicionar a propriedade `porce.com.br` (verificação por DNS na Cloudflare) e enviar `https://www.porce.com.br/sitemap-index.xml`.
-9. Testar as páginas no Rich Results Test (Article nos posts, Product nas linhas) e rodar o Lighthouse.
+4. Transferir o repositório para a organização da empresa (GitHub → Settings → Transfer) e reconectar o Keystatic Cloud e o Workers Builds.
+5. Em `wrangler.toml` → `[env.production]`, configurar `routes` para `porce.com.br` (domínio na mesma conta Cloudflare).
+6. `npm run deploy:production`. Isso gera o build com `PUBLIC_SITE_ENV=production`, sem `noindex`, com `robots.txt` liberado e `sitemap-index.xml`. No Workers Builds, crie um segundo worker (`porce`) com build `npm run build:production`.
+7. Garantir que produção **não** tenha os secrets de Basic Auth (o admin `/keystatic` continua protegido pelo login do Keystatic Cloud).
+8. Redirecionar as URLs antigas do WordPress, se houver.
+9. Google Search Console: adicionar `porce.com.br` (verificação por DNS) e enviar `https://www.porce.com.br/sitemap-index.xml`.
+10. Validar no Rich Results Test (Article nos posts, Product nas linhas) e rodar o Lighthouse.
