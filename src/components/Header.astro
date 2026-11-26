@@ -1,176 +1,191 @@
 ---
-import { linhas, ambientes } from '../lib/dados';
-import { BLOG_LABEL, LOGO } from '../lib/site';
+import Img from './Img.astro';
+import { grupos, getLinha } from '../lib/dados';
+import { LOGO } from '../lib/site';
+import { urlLinha } from '../lib/links';
 
-const path = Astro.url.pathname;
-const ativo = (prefixo: string) => path.startsWith(prefixo);
-const menus = [
-  { id: 'linhas', rotulo: 'Linhas', prefixo: '/linhas/', itens: linhas.map((l) => ({ nome: l.nome, href: `/linhas/${l.slug}/` })) },
-  { id: 'ambientes', rotulo: 'Ambientes', prefixo: '/ambientes/', itens: ambientes.map((a) => ({ nome: a.nome, href: `/ambientes/${a.slug}/` })) },
-];
-const links = [
-  { rotulo: BLOG_LABEL, href: '/blog/' },
-  { rotulo: 'Para arquitetos', href: '/arquitetos/' },
-];
+const caminho = Astro.url.pathname;
+const linhaAtual = caminho.startsWith('/linhas/') ? getLinha(caminho.split('/')[2]) : undefined;
+const ambienteAtual = linhaAtual?.ambiente ?? grupos.find((g) => caminho === `/${g.slug}/`)?.slug;
+const ativo = (prefixo: string) => caminho.startsWith(prefixo);
+const pecas = (n: number) => `${n} ${n === 1 ? 'peça' : 'peças'}`;
 ---
-<header class="header secao-azul">
-  <div class="container header__inner">
-    <a href="/" class="header__logo">
-      <img src={LOGO.src} alt="Porcê, página inicial" width="89" height="46" />
+<header class="cabecalho" data-cabecalho>
+  <div class="barra">
+    <a href="/" class="marca" aria-label="Porcê, página inicial">
+      <img src={LOGO.src} alt="Porcê" width={LOGO.largura} height={LOGO.altura} />
     </a>
 
-    <nav class="header__nav" aria-label="Principal">
-      <ul class="header__lista">
-        {menus.map((m) => (
-          <li class="header__item" data-submenu>
-            <button type="button" class="header__link" aria-expanded="false" aria-controls={`sub-${m.id}`} data-ativo={ativo(m.prefixo) ? '' : undefined}>
-              {m.rotulo}
-              <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
-            </button>
-            <ul class="submenu" id={`sub-${m.id}`} hidden>
-              {m.itens.map((i) => (
-                <li><a href={i.href} aria-current={path === i.href ? 'page' : undefined}>{i.nome}</a></li>
-              ))}
-            </ul>
-          </li>
-        ))}
-        {links.map((l) => (
-          <li class="header__item">
-            <a class="header__link" href={l.href} aria-current={ativo(l.href) ? 'page' : undefined}>{l.rotulo}</a>
-          </li>
-        ))}
-      </ul>
+    <nav class="nav-desk" aria-label="Principal">
+      {grupos.map((g) => (
+        <button
+          type="button"
+          class="aba"
+          aria-expanded="false"
+          aria-controls={`dd-${g.slug}`}
+          data-dd={g.slug}
+          aria-current={ambienteAtual === g.slug ? 'true' : undefined}
+        >
+          {g.nome.toUpperCase()} <span class="seta" aria-hidden="true">▼</span>
+        </button>
+      ))}
+      <span class="divisor" aria-hidden="true"></span>
+      <a class="aba" href="/blog/" aria-current={ativo('/blog') ? 'page' : undefined}>BLOG</a>
+      <a class="aba" href="/arquitetos/" aria-current={ativo('/arquitetos') ? 'page' : undefined}>PARA ARQUITETOS</a>
+      <a class="aba" href="/contato/" aria-current={ativo('/contato') ? 'page' : undefined}>CONTATO</a>
     </nav>
+    <a href="/onde-comprar/" class="onde-comprar">Onde comprar</a>
 
-    <a class="btn btn--primario btn--sm header__cta" href="/onde-comprar/">Onde comprar</a>
-
-    <button type="button" class="header__menu-btn" aria-controls="drawer" aria-expanded="false" data-abrir-drawer>
-      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
-      <span class="sr-only">Abrir menu</span>
+    <button type="button" class="btn-menu" aria-expanded="false" aria-controls="menu-mob" data-menu>
+      <span data-menu-rotulo>MENU</span>
+      <span class="hamb" aria-hidden="true"><span></span><span></span><span></span></span>
     </button>
   </div>
 
-  <dialog id="drawer" class="drawer secao-azul" aria-label="Menu">
-    <div class="drawer__topo">
-      <img src={LOGO.src} alt="" width="78" height="40" />
-      <button type="button" class="header__menu-btn drawer__fechar" data-fechar-drawer>
-        <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
-        <span class="sr-only">Fechar menu</span>
-      </button>
+  {grupos.map((g) => (
+    <div class="dropdown" id={`dd-${g.slug}`} hidden data-dd-painel={g.slug}>
+      <div class="container dd-conteudo">
+        <div class="dd-topo rotulo"><a href={`/${g.slug}/`}>/{g.nome.toUpperCase()}</a><span>{g.contagem}</span></div>
+        <ul class="dd-grade">
+          {g.linhas.map((l) => (
+            <li>
+              <a href={urlLinha(l.slug)} class="dd-item">
+                <span class="mini fundo-peca"><Img src={l.imagem} alt="" sizes="56px" class="img-peca" /></span>
+                <span class="dd-texto">
+                  <span class="dd-nome">/{l.nome.toUpperCase()}</span>
+                  <span class="dd-cat">{l.categoria} · <span class="nw">{pecas(l.produtos.length)}</span></span>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
     </div>
-    <nav aria-label="Menu móvel" class="drawer__nav">
-      {menus.map((m) => (
-        <div class="drawer__grupo">
-          <span class="rotulo">{m.rotulo}</span>
-          <ul>
-            {m.itens.map((i) => (
-              <li><a href={i.href} aria-current={path === i.href ? 'page' : undefined}>{i.nome}</a></li>
-            ))}
-          </ul>
+  ))}
+  <div class="dd-fundo" hidden data-dd-fundo></div>
+
+  <div class="menu-mob" id="menu-mob" hidden data-menu-painel>
+    <div class="mob-conteudo">
+      {grupos.map((g) => (
+        <div class="mob-grupo">
+          <a href={`/${g.slug}/`} class="mob-topo rotulo"><span>/{g.nome.toUpperCase()}</span><span>{g.contagem}</span></a>
+          {g.linhas.map((l) => (
+            <a href={urlLinha(l.slug)} class="mob-linha">
+              <span class="mini fundo-peca"><Img src={l.imagem} alt="" sizes="48px" class="img-peca" /></span>
+              <span class="dd-texto">
+                <span class="mob-nome">/{l.nome.toUpperCase()}</span>
+                <span class="dd-cat">{l.categoria}</span>
+              </span>
+              <span class="mob-qtd">{pecas(l.produtos.length).toUpperCase()}</span>
+            </a>
+          ))}
         </div>
       ))}
-      <ul class="drawer__grupo">
-        {links.map((l) => (<li><a href={l.href} aria-current={ativo(l.href) ? 'page' : undefined}>{l.rotulo}</a></li>))}
-      </ul>
-      <a class="btn btn--primario btn--lg" href="/onde-comprar/">Onde comprar</a>
-    </nav>
-  </dialog>
+      <div class="mob-links">
+        <a href="/blog/">Blog <span aria-hidden="true">→</span></a>
+        <a href="/arquitetos/">Para arquitetos <span aria-hidden="true">→</span></a>
+        <a href="/contato/">Contato <span aria-hidden="true">→</span></a>
+      </div>
+      <a href="/onde-comprar/" class="btn btn-branco btn-lg">Onde comprar</a>
+    </div>
+  </div>
 </header>
 
 <style>
-  .header { position: sticky; top: 0; z-index: 20; }
-  .header__inner { height: var(--header-altura); display: flex; align-items: center; gap: 28px; }
-  .header__logo { display: flex; flex-shrink: 0; border-radius: 6px; }
-  .header__logo img { height: 46px; width: auto; }
-  .header__nav { flex: 1; }
-  .header__lista { display: flex; flex-wrap: wrap; gap: 2px; }
-  .header__item { position: relative; }
-  .header__link {
-    display: inline-flex; align-items: center; gap: 6px; min-height: 40px;
-    padding: 8px 12px; border: 0; background: none; cursor: pointer;
-    font-size: 14px; font-weight: 500; color: #FFFFFF; border-radius: 8px;
-  }
-  a.header__link { color: #FFFFFF; }
-  .header__link:hover, .header__link[aria-expanded='true'] { background: var(--azul-claro); color: #FFFFFF; }
-  .header__link[aria-current='page'], .header__link[data-ativo] { box-shadow: inset 0 -2px 0 #FFFFFF; border-radius: 8px 8px 0 0; }
-  .header__link svg { transition: transform .2s var(--ease-out); }
-  .header__link[aria-expanded='true'] svg { transform: rotate(180deg); }
+  .cabecalho { position: sticky; top: 0; z-index: 40; background: var(--azul); border-bottom: 1px solid rgba(255,255,255,.16); }
+  .barra { height: var(--header); padding: 0 var(--gutter); display: flex; align-items: center; gap: 28px; }
+  .marca { display: flex; flex-shrink: 0; color: #FFFFFF; }
+  .marca img { height: 30px; width: auto; }
+  .nav-desk { flex: 1; min-width: 0; height: var(--header); display: flex; align-items: center; gap: 22px; overflow-x: auto; scrollbar-width: none; font-family: var(--fonte-mono); font-size: 12px; letter-spacing: .08em; }
+  .aba { all: unset; cursor: pointer; white-space: nowrap; display: flex; align-items: center; gap: 6px; height: var(--header); color: var(--texto-sobre-azul); box-shadow: inset 0 -2px 0 transparent; }
+  .aba:hover, .aba[aria-expanded='true'] { color: #FFFFFF; text-decoration: none; }
+  .aba[aria-current] { color: #FFFFFF; box-shadow: inset 0 -2px 0 #FFFFFF; }
+  .aba:focus-visible { outline: 3px solid #FFFFFF; outline-offset: -3px; }
+  .seta { font-size: 9px; transition: transform .2s; }
+  .aba[aria-expanded='true'] .seta { transform: rotate(180deg); }
+  .divisor { width: 1px; height: 18px; background: rgba(255,255,255,.22); flex-shrink: 0; }
+  .onde-comprar { flex-shrink: 0; white-space: nowrap; font-size: 13px; font-weight: 600; padding: 9px 16px; border-radius: var(--raio-lg); background: #FFFFFF; color: var(--azul); }
+  .onde-comprar:hover { background: var(--fundo-peca); text-decoration: none; }
 
-  .submenu {
-    position: absolute; top: calc(100% + 8px); left: 0; min-width: 200px; z-index: 30;
-    background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--raio-2xl);
-    box-shadow: 0 18px 45px rgba(0, 40, 90, .12); padding: 8px;
-  }
-  .submenu a {
-    display: block; padding: 10px 12px; border-radius: 8px;
-    font-size: 15px; font-weight: 600; color: var(--azul) !important;
-  }
-  .submenu a:hover, .submenu a[aria-current='page'] { background: var(--fundo); }
+  .dropdown { position: absolute; left: 0; right: 0; top: var(--header); max-height: calc(100vh - var(--header)); overflow-y: auto; overscroll-behavior: contain; background: var(--azul-escuro); border-bottom: 1px solid rgba(255,255,255,.16); box-shadow: 0 24px 48px rgba(0,20,50,.35); z-index: 2; }
+  .dd-conteudo { padding-top: 28px; padding-bottom: 32px; display: flex; flex-direction: column; gap: 18px; }
+  .dd-topo { display: flex; justify-content: space-between; gap: 16px; }
+  .dd-topo a:hover { color: #FFFFFF; }
+  .dd-grade { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 8px; }
+  .dd-item { display: grid; grid-template-columns: 56px minmax(0,1fr); align-items: center; gap: 14px; padding: 10px; border-radius: var(--raio-lg); }
+  .dd-item:hover { background: var(--azul-hover); text-decoration: none; }
+  .mini { width: 56px; height: 56px; border-radius: 10px; overflow: hidden; display: flex; }
+  .dd-texto { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+  .dd-nome { font-size: 18px; font-weight: 800; letter-spacing: -.02em; color: #FFFFFF; }
+  .dd-cat { font-size: 13px; color: var(--texto-sobre-azul); }
+  .nw { white-space: nowrap; }
+  .dd-fundo { position: fixed; inset: var(--header) 0 0 0; background: rgba(0,20,50,.35); z-index: 1; }
 
-  .header__menu-btn {
-    display: none; align-items: center; justify-content: center; width: 44px; height: 44px;
-    border: 1px solid var(--azul-borda); border-radius: var(--raio-lg); background: transparent; color: #FFFFFF; cursor: pointer;
-  }
-  @media (max-width: 860px) {
-    .header__nav { display: none; }
-    .header__cta { margin-left: auto; }
-    .header__menu-btn { display: inline-flex; }
-    .header__inner { gap: 12px; }
-  }
-  @media (max-width: 400px) {
-    .header__cta { display: none; }
-    .header__menu-btn { margin-left: auto; }
-  }
+  .btn-menu { all: unset; display: none; cursor: pointer; align-items: center; gap: 10px; min-height: 44px; padding: 0 4px; font-family: var(--fonte-mono); font-size: 12px; letter-spacing: .12em; color: #FFFFFF; }
+  .hamb { display: flex; flex-direction: column; gap: 5px; width: 20px; }
+  .hamb span { height: 2px; background: #FFFFFF; transition: transform .3s, opacity .2s; }
+  .btn-menu[aria-expanded='true'] .hamb span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .btn-menu[aria-expanded='true'] .hamb span:nth-child(2) { opacity: 0; }
+  .btn-menu[aria-expanded='true'] .hamb span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
-  .drawer {
-    margin: 0 0 0 auto; height: 100dvh; max-height: 100dvh; width: min(360px, 100vw);
-    border: 0; padding: 0 var(--gutter) 32px; overflow-y: auto;
+  .menu-mob { position: fixed; left: 0; right: 0; top: var(--header); bottom: 0; background: var(--azul); overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+  .mob-conteudo { padding: 16px var(--gutter) 40px; display: flex; flex-direction: column; gap: 28px; }
+  .mob-grupo { display: flex; flex-direction: column; }
+  .mob-topo { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; font-size: 11px; }
+  .mob-linha { display: grid; grid-template-columns: 48px minmax(0,1fr) auto; align-items: center; gap: 14px; min-height: 64px; padding: 8px 0; border-top: 1px solid rgba(255,255,255,.16); }
+  .mob-linha .mini { width: 48px; height: 48px; }
+  .mob-nome { font-size: 20px; font-weight: 800; letter-spacing: -.02em; }
+  .mob-qtd { font-family: var(--fonte-mono); font-size: 11px; color: var(--texto-sobre-azul); white-space: nowrap; }
+  .mob-links { display: flex; flex-direction: column; border-top: 1px solid rgba(255,255,255,.3); }
+  .mob-links a { display: flex; justify-content: space-between; align-items: center; min-height: 60px; border-bottom: 1px solid rgba(255,255,255,.16); font-size: 22px; font-weight: 800; letter-spacing: -.02em; }
+  .mob-links a span { font-family: var(--fonte-mono); font-size: 12px; color: var(--texto-sobre-azul); }
+  .mob-linha:hover, .mob-links a:hover { text-decoration: none; }
+
+  @media (max-width: 759px) {
+    .nav-desk, .onde-comprar, .dropdown, .dd-fundo { display: none !important; }
+    .barra { justify-content: space-between; }
+    .btn-menu { display: flex; }
   }
-  .drawer::backdrop { background: rgba(14, 27, 44, .55); }
-  .drawer__topo { height: var(--header-altura); display: flex; align-items: center; justify-content: space-between; }
-  .drawer__topo img { height: 40px; width: auto; }
-  .drawer__fechar { display: inline-flex; }
-  .drawer__nav { display: flex; flex-direction: column; gap: 28px; padding-top: 16px; }
-  .drawer__grupo { display: flex; flex-direction: column; gap: 4px; }
-  .drawer__grupo .rotulo { margin-bottom: 4px; }
-  .drawer__grupo a { display: block; padding: 10px 0; font-size: 18px; font-weight: 600; }
-  .drawer__grupo a[aria-current='page'] { text-decoration: underline; text-underline-offset: 6px; }
 </style>
 
 <script>
-  // Submenus (Linhas, Ambientes): abrem no clique, fecham com Esc, clique fora ou ao sair com o foco.
-  const itens = document.querySelectorAll<HTMLElement>('[data-submenu]');
-  const fechar = (item: HTMLElement) => {
-    const btn = item.querySelector<HTMLButtonElement>('button')!;
-    btn.setAttribute('aria-expanded', 'false');
-    item.querySelector('ul')!.hidden = true;
-  };
-  itens.forEach((item) => {
-    const btn = item.querySelector<HTMLButtonElement>('button')!;
-    const lista = item.querySelector('ul')!;
-    btn.addEventListener('click', () => {
-      const abrir = btn.getAttribute('aria-expanded') !== 'true';
-      itens.forEach(fechar);
-      btn.setAttribute('aria-expanded', String(abrir));
-      lista.hidden = !abrir;
-    });
-    item.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') { fechar(item); btn.focus(); }
-    });
-    item.addEventListener('focusout', (e) => {
-      if (!item.contains(e.relatedTarget as Node)) fechar(item);
-    });
-  });
-  document.addEventListener('click', (e) => {
-    itens.forEach((item) => { if (!item.contains(e.target as Node)) fechar(item); });
-  });
+  const cab = document.querySelector<HTMLElement>('[data-cabecalho]')!;
+  const abas = cab.querySelectorAll<HTMLButtonElement>('[data-dd]');
+  const fundo = cab.querySelector<HTMLElement>('[data-dd-fundo]')!;
+  const botaoMenu = cab.querySelector<HTMLButtonElement>('[data-menu]')!;
+  const painelMenu = cab.querySelector<HTMLElement>('[data-menu-painel]')!;
+  const rotuloMenu = cab.querySelector<HTMLElement>('[data-menu-rotulo]')!;
 
-  // Drawer mobile (<dialog> nativo: foco preso e Esc já funcionam)
-  const drawer = document.getElementById('drawer') as HTMLDialogElement;
-  const abrirBtn = document.querySelector<HTMLButtonElement>('[data-abrir-drawer]')!;
-  abrirBtn.addEventListener('click', () => { drawer.showModal(); abrirBtn.setAttribute('aria-expanded', 'true'); });
-  document.querySelector('[data-fechar-drawer]')!.addEventListener('click', () => drawer.close());
-  drawer.addEventListener('close', () => abrirBtn.setAttribute('aria-expanded', 'false'));
-  drawer.addEventListener('click', (e) => { if (e.target === drawer) drawer.close(); });
-  drawer.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => drawer.close()));
+  function fecharDropdowns() {
+    abas.forEach((a) => a.setAttribute('aria-expanded', 'false'));
+    cab.querySelectorAll<HTMLElement>('[data-dd-painel]').forEach((p) => (p.hidden = true));
+    fundo.hidden = true;
+  }
+  abas.forEach((aba) => {
+    aba.addEventListener('click', () => {
+      const aberto = aba.getAttribute('aria-expanded') === 'true';
+      fecharDropdowns();
+      if (aberto) return;
+      aba.setAttribute('aria-expanded', 'true');
+      cab.querySelector<HTMLElement>(`[data-dd-painel="${aba.dataset.dd}"]`)!.hidden = false;
+      fundo.hidden = false;
+    });
+  });
+  fundo.addEventListener('click', fecharDropdowns);
+
+  function menu(abrir: boolean) {
+    botaoMenu.setAttribute('aria-expanded', String(abrir));
+    painelMenu.hidden = !abrir;
+    rotuloMenu.textContent = abrir ? 'FECHAR' : 'MENU';
+    document.body.style.overflow = abrir ? 'hidden' : '';
+  }
+  botaoMenu.addEventListener('click', () => menu(botaoMenu.getAttribute('aria-expanded') !== 'true'));
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    const aberta = cab.querySelector<HTMLButtonElement>('[data-dd][aria-expanded="true"]');
+    if (aberta) { fecharDropdowns(); aberta.focus(); }
+    if (botaoMenu.getAttribute('aria-expanded') === 'true') { menu(false); botaoMenu.focus(); }
+  });
+  matchMedia('(min-width: 760px)').addEventListener('change', () => { menu(false); fecharDropdowns(); });
 </script>

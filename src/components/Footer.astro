@@ -1,47 +1,54 @@
 ---
-import { linhas, ambientes } from '../lib/dados';
-import { BLOG_LABEL, LOGO } from '../lib/site';
+import { CONTATO, LOGO, SOCIAL } from '../lib/site';
 const ano = new Date().getFullYear();
 ---
-<footer class="footer secao-azul">
-  <div class="container footer__inner">
-    <div class="footer__grid">
-      <div class="pilha" style="gap:12px">
-        <img src={LOGO.src} alt="Porcê" width="101" height="52" class="footer__logo" loading="lazy" />
-        <span class="footer__tagline">Seja qual for o seu ambiente, criamos para você!</span>
+<footer class="rodape">
+  <div class="container conteudo">
+    <div class="topo">
+      <a href="/" aria-label="Porcê, página inicial"><img src={LOGO.src} alt="Porcê" width={LOGO.largura} height={LOGO.altura} class="logo" loading="lazy" /></a>
+      <div class="colunas">
+        <nav aria-label="Navegue" class="coluna">
+          <span class="rotulo-sm titulo">Navegue</span>
+          <a href="/#linhas">Linhas</a>
+          <a href="/blog/">Blog</a>
+          <a href="/arquitetos/">Para arquitetos</a>
+          <a href="/onde-comprar/">Onde comprar</a>
+        </nav>
+        <div class="coluna">
+          <span class="rotulo-sm titulo">Fale conosco</span>
+          <a href="/contato/">Contato e novidades</a>
+          <a href={`mailto:${CONTATO.email}`} data-evento="contact" data-canal="email">{CONTATO.email}</a>
+          <a href={CONTATO.telefoneUrl} target="_blank" rel="noopener" data-evento="contact" data-canal="telefone">{CONTATO.telefone}</a>
+        </div>
+        <div class="coluna">
+          <span class="rotulo-sm titulo">Siga a Porcê</span>
+          <a href={SOCIAL.instagram} target="_blank" rel="noopener">Instagram ↗</a>
+        </div>
       </div>
-      <nav class="footer__col" aria-label="Linhas">
-        <span class="rotulo">Linhas</span>
-        {linhas.map((l) => <a href={`/linhas/${l.slug}/`}>{l.nome}</a>)}
-      </nav>
-      <nav class="footer__col" aria-label="Ambientes">
-        <span class="rotulo">Ambientes</span>
-        {ambientes.map((a) => <a href={`/ambientes/${a.slug}/`}>{a.nome}</a>)}
-      </nav>
-      <nav class="footer__col" aria-label="Porcê">
-        <span class="rotulo">Porcê</span>
-        <a href="/blog/">{BLOG_LABEL}</a>
-        <a href="/onde-comprar/">Onde comprar</a>
-        <a href="/arquitetos/">Para arquitetos</a>
-        <a href="/#contato">Fale conosco</a>
-        <a href="/politica-de-privacidade/">Política de Privacidade</a>
-      </nav>
     </div>
-    <div class="footer__divisor"></div>
-    <div class="footer__base">
-      <span>Copyright {ano} | Porcê – Todos os direitos reservados</span>
-      <span>Uma marca Grupo Webcontinental</span>
+    <div class="base rotulo-sm">
+      <span>Grupo Webcontinental</span>
+      <span class="legal">
+        <a href="/politica-de-privacidade/">Política de Privacidade</a>
+        <button type="button" data-abrir-cookies>Gerenciar cookies</button>
+        <span>© {ano} Porcê</span>
+      </span>
     </div>
   </div>
 </footer>
 
 <style>
-  .footer__inner { padding-top: 56px; padding-bottom: 32px; display: flex; flex-direction: column; gap: 40px; }
-  .footer__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 32px; }
-  .footer__logo { height: 52px; width: auto; align-self: flex-start; margin-left: -10px; }
-  .footer__tagline { font-size: 13px; line-height: 1.6; color: var(--texto-suave-sobre-azul); }
-  .footer__col { display: flex; flex-direction: column; gap: 10px; font-size: 14px; line-height: 1.3; }
-  .footer__col a { align-self: flex-start; }
-  .footer__divisor { height: 1px; background: var(--azul-borda); }
-  .footer__base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 12px; color: var(--texto-suave-sobre-azul); }
+  .rodape { background: var(--azul); border-top: 1px solid var(--linha-sobre-azul); }
+  .conteudo { padding-top: clamp(48px, 7vw, 96px); padding-bottom: 32px; display: flex; flex-direction: column; gap: 48px; }
+  .topo { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 32px; }
+  .logo { height: clamp(56px, 7vw, 96px); width: auto; }
+  .colunas { display: flex; flex-wrap: wrap; gap: 32px 56px; font-size: 15px; line-height: 1.7; }
+  .coluna { display: flex; flex-direction: column; gap: 4px; }
+  .coluna a { min-height: 36px; display: flex; align-items: center; }
+  .titulo { color: var(--texto-sobre-azul); margin-bottom: 6px; letter-spacing: .14em; }
+  .base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-top: 20px; border-top: 1px solid var(--linha-sobre-azul); color: var(--texto-sobre-azul); letter-spacing: .1em; }
+  .legal { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; }
+  .legal a, .legal button { all: unset; cursor: pointer; min-height: 32px; display: inline-flex; align-items: center; }
+  .legal a:hover, .legal button:hover { color: #FFFFFF; text-decoration: underline; }
+  .legal button:focus-visible, .legal a:focus-visible { outline: 3px solid #FFFFFF; outline-offset: 2px; }
 </style>

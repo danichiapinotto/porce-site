@@ -1,0 +1,117 @@
+{
+  "nome": "Essenza",
+  "nomeCompleto": "Cuba de Sobrepor Porcê Essenza",
+  "linha": "essenza",
+  "acabamento": "",
+  "modelo": "PCC3217A-BR",
+  "codigoWebcontinental": "CC2240300200120301",
+  "imagem": "/img/produtos/essenza/principal.webp",
+  "cenas": [
+    "/img/produtos/essenza/cena-1.webp",
+    "/img/produtos/essenza/cena-2.webp",
+    "/img/produtos/essenza/cena-3.webp"
+  ],
+  "descricao": [
+    "A Cuba de Sobrepor Porcê Essenza foi desenvolvida para quem busca um banheiro sofisticado, funcional e com estética contemporânea. Seu design compacto e minimalista combina perfeitamente com ambientes pequenos ou grandes, trazendo leveza visual sem abrir mão da presença marcante da peça.",
+    "Fabricada em cerâmica com acabamento esmaltado, a Cuba Essenza oferece alta resistência, durabilidade e fácil higienização, sendo deal para rotinas domésticas e comerciais. Seu formato redondo proporciona uma composição harmoniosa na bancada, valorizando diferentes estilos de decoração, do clássico ao moderno.",
+    "Com dimensões reduzidas e peso leve, esta cuba é perfeita para quem deseja otimizar espaço sem perder elegância.",
+    "Características da Cuba Porcê Essenza • Design minimalista e elegante: visual limpo e moderno que harmoniza com diversos estilos de banheiro. • Compacta para otimizar espaço: perfeita para banheiros pequenos, lavabos e lavatórios comerciais. • Acabamento esmaltado de alta qualidade: resistência a manchas, brilho duradouro e fácil limpeza. • Cerâmica resistente e durável: material robusto e seguro para uso diário. • Versátil para projetos residenciais e comerciais: ideal para quem busca estética e funcionalidade."
+  ],
+  "caracteristicas": [],
+  "especificacoes": [
+    {
+      "nome": "Código",
+      "valor": "PCC3217A-BR"
+    },
+    {
+      "nome": "Material",
+      "valor": "Cerâmica"
+    },
+    {
+      "nome": "Acabamento",
+      "valor": "Esmaltado"
+    },
+    {
+      "nome": "Cor",
+      "valor": "Branco"
+    },
+    {
+      "nome": "Forma",
+      "valor": "Redonda"
+    },
+    {
+      "nome": "Válvula Indiada",
+      "valor": "1 1/4 polegadas"
+    },
+    {
+      "nome": "Inclui torneira",
+      "valor": "Não"
+    },
+    {
+      "nome": "Inclui válvula",
+      "valor": "Não"
+    },
+    {
+      "nome": "Indicação de Uso",
+      "valor": "Comercial; Residencial"
+    },
+    {
+      "nome": "Aplicação",
+      "valor": "Sobrepor"
+    },
+    {
+      "nome": "Instruções de Limpeza",
+      "valor": "Utilize pano macio, água e sabão neutro"
+    },
+    {
+      "nome": "Peso Bruto",
+      "valor": "7 kg"
+    },
+    {
+      "nome": "Peso Líquido",
+      "valor": "6 kg"
+    },
+    {
+      "nome": "Dimensões do Produto (C x A x L)",
+      "valor": "32 × 13 × 32 cm"
+    },
+    {
+      "nome": "Dimensões da Embalagem (C x A x L)",
+      "valor": "34 × 15 × 34 cm"
+    },
+    {
+      "nome": "Itens Inclusos",
+      "valor": "1 Cuba de Porcelana"
+    },
+    {
+      "nome": "Garantia",
+      "valor": "12 meses contra defeitos de fabricação"
+    }
+  ],
+  "perguntas": [
+    {
+      "pergunta": "Qual tipo de válvula é indicado?",
+      "resposta": "A válvula recomendada é de 1 1/4 polegada."
+    },
+    {
+      "pergunta": "A cerâmica mancha com facilidade?",
+      "resposta": "Não. O acabamento esmaltado garante maior resistência a manchas e facilita a limpeza."
+    },
+    {
+      "pergunta": "Como realizar a limpeza da cuba?",
+      "resposta": "Basta utilizar pano macio, água e sabão neutro para manter o brilho e a integridade do esmalte."
+    },
+    {
+      "pergunta": "A Cuba Porcê Essenza acompanha torneira?",
+      "resposta": "Não. A cuba não acompanha torneira."
+    },
+    {
+      "pergunta": "Acompanha válvula ou kit de instalação?",
+      "resposta": "Não. A válvula e o kit de instalação devem ser adquiridos separadamente. <div id=\""
+    }
+  ],
+  "webcontinentalUrl": "",
+  "marketplaces": [],
+  "provisorio": false,
+  "ordem": 11
+}

@@ -1,0 +1,90 @@
+---
+import Base from '../layouts/Base.astro';
+import { CONTATO, SOCIAL } from '../lib/site';
+---
+<Base title="Contato" description="Fale com a Porcê: dúvidas sobre produtos, assistência e garantia, ou cadastro para receber novidades." pageType="contato">
+  <section class="container abertura">
+    <span class="rotulo">Fale com a Porcê</span>
+    <h1 class="titulo-pagina">Contato<span class="ponto">.</span></h1>
+    <p class="subtitulo-pagina">Dúvidas sobre produtos, assistência e garantia, ou cadastro para receber novidades da Porcê.</p>
+  </section>
+
+  <section class="claro">
+    <div class="container conteudo">
+      <div class="principal">
+        <form action="/api/contato" method="post" data-form-api data-sucesso-id="contato-ok" class="form">
+          <input type="hidden" name="tipo" value="contato" />
+          <div class="honeypot" aria-hidden="true"><label>Site <input type="text" name="site" tabindex="-1" autocomplete="off" /></label></div>
+          <div class="campos">
+            <label class="campo">Nome *<input name="nome" type="text" required autocomplete="name" /></label>
+            <label class="campo">E-mail *<input name="email" type="email" required autocomplete="email" /></label>
+            <label class="campo">WhatsApp<input name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" placeholder="(00) 00000-0000" /></label>
+            <label class="campo">Cidade / UF<input name="cidade" type="text" autocomplete="address-level2" /></label>
+          </div>
+          <label class="campo">Assunto *
+            <select name="assunto" required>
+              <option value="">Selecione</option>
+              <option>Dúvida sobre produto</option>
+              <option>Assistência e garantia</option>
+              <option>Sou arquiteto ou designer</option>
+              <option>Quero receber novidades</option>
+              <option>Outro assunto</option>
+            </select>
+          </label>
+          <label class="campo">Mensagem<textarea name="mensagem" rows="5"></textarea></label>
+          <label class="check">
+            <input name="newsletter" type="checkbox" />
+            <span>Quero receber novidades, lançamentos e conteúdos da Porcê por e-mail. Posso cancelar quando quiser.</span>
+          </label>
+          <div class="enviar">
+            <button type="submit" class="btn btn-azul btn-lg">Enviar</button>
+            <span class="aviso">Usamos seus dados para responder à sua mensagem, conforme a <a href="/politica-de-privacidade/">Política de Privacidade</a>.</span>
+          </div>
+          <p class="form-status" data-form-status role="status" aria-live="polite"></p>
+        </form>
+        <div class="ok" id="contato-ok" hidden tabindex="-1">
+          <span class="ok-titulo">Mensagem recebida<span class="ponto">.</span></span>
+          <span class="ok-txt">Vamos responder pelo e-mail informado.</span>
+        </div>
+      </div>
+      <aside class="canais">
+        <div class="canal">
+          <span class="rotulo-sm">E-mail</span>
+          <a href={`mailto:${CONTATO.email}`} data-evento="contact" data-canal="email">{CONTATO.email}</a>
+        </div>
+        <div class="canal">
+          <span class="rotulo-sm">Telefone</span>
+          <a href={CONTATO.telefoneUrl} target="_blank" rel="noopener" data-evento="contact" data-canal="telefone">{CONTATO.telefone}</a>
+        </div>
+        <div class="canal">
+          <span class="rotulo-sm">Instagram</span>
+          <a href={SOCIAL.instagram} target="_blank" rel="noopener">Instagram ↗</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import '../scripts/formularios';
+</script>
+
+<style>
+  .conteudo { padding-top: 64px; padding-bottom: 96px; display: flex; flex-wrap: wrap; gap: 48px 64px; align-items: flex-start; }
+  .principal { flex: 1.6 1 520px; min-width: 0; }
+  .form { display: flex; flex-direction: column; gap: 20px; }
+  .campos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 16px; }
+  .check { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 12px; align-items: start; font-size: 15px; line-height: 1.5; color: var(--texto-2); cursor: pointer; }
+  .check input { width: 20px; height: 20px; margin: 1px 0 0; accent-color: var(--azul); }
+  .enviar { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; padding-top: 8px; }
+  .aviso { flex: 1 1 280px; font-size: 13px; line-height: 1.5; color: var(--texto-suave); }
+  .aviso a { color: var(--azul); text-decoration: underline; }
+  .ok { display: flex; flex-direction: column; gap: 8px; padding: clamp(24px, 4vw, 40px); border-radius: var(--raio-3xl); background: var(--azul); color: #FFFFFF; outline: none; }
+  .ok[hidden] { display: none; }
+  .ok-titulo { font-size: clamp(24px, 2.6vw, 32px); font-weight: 800; letter-spacing: -.025em; }
+  .ok-txt { font-size: 16px; line-height: 1.6; color: var(--texto-sobre-azul); }
+  .canais { flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 28px; padding: 28px; border-radius: var(--raio-3xl); background: var(--fundo-peca); font-size: 16px; line-height: 1.6; }
+  .canal { display: flex; flex-direction: column; gap: 4px; }
+  .canal .rotulo-sm { color: var(--texto-suave); letter-spacing: .14em; margin-bottom: 4px; }
+  .canal a { color: var(--azul); font-weight: 600; min-height: 32px; display: inline-flex; align-items: center; }
+</style>

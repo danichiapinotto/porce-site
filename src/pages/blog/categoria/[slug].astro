@@ -1,16 +1,22 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import BlogLista from '../../../components/BlogLista.astro';
-import { categorias, type Categoria } from '../../../lib/dados';
+import { categorias } from '../../../lib/dados';
 import { getPosts } from '../../../lib/blog';
+import { breadcrumbSchema } from '../../../lib/seo';
 
 export function getStaticPaths() {
-  return categorias.map((categoria) => ({ params: { slug: categoria.slug }, props: { categoria } }));
+  return categorias.map((c) => ({ params: { slug: c.slug }, props: { c } }));
 }
-
-const { categoria } = Astro.props as { categoria: Categoria };
-const posts = (await getPosts()).filter((p) => p.data.categoria === categoria.slug);
+const { c } = Astro.props as { c: (typeof categorias)[number] };
+const todos = await getPosts();
+const posts = todos.filter((p) => p.data.categoria === c.slug);
 ---
-<Base title={`${categoria.nome} | Blog`} description={`Artigos de ${categoria.nome.toLowerCase()} do Blog Porcê: design para banheiros e cozinhas.`}>
-  <BlogLista posts={posts} categoriaAtiva={categoria.slug} />
+<Base
+  title={`${c.nome} · Blog`}
+  description={`Artigos de ${c.nome.toLowerCase()} no blog da Porcê.`}
+  pageType="blog"
+  jsonLd={[breadcrumbSchema([{ nome: 'Porcê', url: '/' }, { nome: 'Blog', url: '/blog/' }, { nome: c.nome, url: `/blog/categoria/${c.slug}/` }])]}
+>
+  <BlogLista posts={posts} total={todos.length} categoriaAtual={c.slug} />
 </Base>

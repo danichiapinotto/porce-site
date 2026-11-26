@@ -1,0 +1,13 @@
+# Gerado por scripts/redirects.mjs a partir de redirects.csv. Não edite à mão.
+/pagina-exemplo/ / 301
+/pagina-exemplo / 301
+/ola-mundo/ /blog/ 301
+/ola-mundo /blog/ 301
+/feed/ /blog/ 301
+/feed /blog/ 301
+/comments/feed/ /blog/ 301
+/comments/feed /blog/ 301
+/category/sem-categoria/ /blog/ 301
+/category/sem-categoria /blog/ 301
+/home/ / 301
+/home / 301

@@ -5,3 +5,9 @@ dist/
 .env
 .dev.vars
 .DS_Store
+
+# Gerados no build
+public/img/**/*@*.webp
+public/img/**/*@*.avif
+src/generated/
+dist-lambda/

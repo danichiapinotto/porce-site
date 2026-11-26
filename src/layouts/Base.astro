@@ -2,39 +2,50 @@
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { IS_PRODUCTION, SITE_NAME, DEFAULT_DESCRIPTION, DEFAULT_OG_IMAGE, LOGO } from '../lib/site';
+import Rastreamento from '../components/Rastreamento.astro';
+import Consentimento from '../components/Consentimento.astro';
+import { IS_PRODUCTION, SITE_NAME, DEFAULT_TITLE, DEFAULT_DESCRIPTION, DEFAULT_OG_IMAGE, VERIFICACAO } from '../lib/site';
+import { organizacaoSchema } from '../lib/seo';
 
 interface Props {
   title?: string;
   description?: string;
   image?: string;
-  type?: 'website' | 'article';
-  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+  type?: 'website' | 'article' | 'product';
+  jsonLd?: (Record<string, unknown> | null)[];
   publishedTime?: string;
+  /** Dados da página para o rastreamento (page_type etc.), lidos por src/scripts/rastreamento.ts */
+  pageType?: string;
+  /** Pré-carrega a imagem principal da primeira tela */
+  preloadImage?: { href: string; imagesrcset?: string; media?: string };
 }
 
-const { title, description = DEFAULT_DESCRIPTION, image = DEFAULT_OG_IMAGE, type = 'website', jsonLd, publishedTime } = Astro.props;
-const fullTitle = title ? `${title} | ${SITE_NAME}` : `${SITE_NAME} | Aqui, nós criamos para você.`;
+const { title, description = DEFAULT_DESCRIPTION, image = DEFAULT_OG_IMAGE, type = 'website', jsonLd = [], publishedTime, pageType = 'outra', preloadImage } = Astro.props;
+const fullTitle = title ? `${title} | ${SITE_NAME}` : DEFAULT_TITLE;
 const canonical = new URL(Astro.url.pathname, Astro.site).toString();
 const ogImage = new URL(image, Astro.site).toString();
-const schemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+const schemas = [organizacaoSchema, ...jsonLd].filter(Boolean);
 ---
 <!doctype html>
 <html lang="pt-BR">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <Rastreamento />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    {!IS_PRODUCTION && <meta name="robots" content="noindex, nofollow" />}
-    <link rel="canonical" href={canonical} />
+    {IS_PRODUCTION ? <link rel="canonical" href={canonical} /> : <meta name="robots" content="noindex, nofollow" />}
     <meta name="theme-color" content="#004A90" />
-    <link rel="icon" type="image/png" href={LOGO.src} />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preload" href="/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin />
+    {preloadImage && <link rel="preload" as="image" href={preloadImage.href} imagesrcset={preloadImage.imagesrcset} media={preloadImage.media} fetchpriority="high" />}
+    {VERIFICACAO.google && <meta name="google-site-verification" content={VERIFICACAO.google} />}
+    {VERIFICACAO.meta && <meta name="facebook-domain-verification" content={VERIFICACAO.meta} />}
 
     <meta property="og:site_name" content={SITE_NAME} />
     <meta property="og:locale" content="pt_BR" />
-    <meta property="og:type" content={type} />
+    <meta property="og:type" content={type === 'product' ? 'product' : type} />
     <meta property="og:title" content={title ?? fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
@@ -45,12 +56,17 @@ const schemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
     {schemas.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
     <slot name="head" />
   </head>
-  <body>
+  <body data-page-type={pageType}>
     <a class="pular-link" href="#conteudo">Pular para o conteúdo</a>
     <Header />
     <main id="conteudo" tabindex="-1">
       <slot />
     </main>
     <Footer />
+    <Consentimento />
+    <slot name="fim" />
+    <script>
+      import '../scripts/rastreamento';
+    </script>
   </body>
 </html>

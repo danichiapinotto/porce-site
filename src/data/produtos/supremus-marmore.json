@@ -1,0 +1,140 @@
+{
+  "nome": "Supremus Mármore",
+  "nomeCompleto": "Vaso Sanitário Monobloco Porcê Supremus Mármore",
+  "linha": "supremus",
+  "acabamento": "Mármore",
+  "modelo": "PVS53MBSFB-BR",
+  "codigoWebcontinental": "VA2240020202002116",
+  "imagem": "/img/produtos/supremus-marmore/principal.webp",
+  "cenas": [
+    "/img/produtos/supremus-marmore/cena-1.webp",
+    "/img/produtos/supremus-marmore/cena-2.webp",
+    "/img/produtos/supremus-marmore/cena-3.webp",
+    "/img/produtos/supremus-marmore/cena-4.webp"
+  ],
+  "descricao": [
+    "O Vaso Sanitário Monobloco Porcê Supremus Mármore foi desenvolvido para quem deseja unir alta performance com um visual sofisticado e exclusivo. Seu acabamento em mármore transforma o banheiro em um ambiente premium, elegante e imponente, sendo ideal para projetos contemporâneos que valorizam estética e personalidade. Esse diferencial traz uma aparência natural e luxuosa, tornando o Supremus Mármore uma peça de destaque na decoração. Além do design geométrico e moderno, o acabamento marmorizado agrega maior sensação de requinte e exclusividade, combinando facilmente com bancadas, cubas e revestimentos mais nobres. Por ser monobloco, ele também oferece acabamento uniforme e facilita a limpeza, evitando acúmulo de sujeira e garantindo mais praticidade no dia a dia. A tecnologia interna segue o padrão de excelência da Porcê: descarga sifônica com jato duplo, tampo com fechamento suave e economia de água com opções de 3/6 litros. Assim, o Supremus Mármore não é apenas um item estético, pois ele entrega desempenho, conforto e eficiência com um toque de luxo."
+  ],
+  "caracteristicas": [
+    {
+      "titulo": "Acabamento marmorizado",
+      "texto": "visual sofisticado que valoriza o ambiente e traz um tom exclusivo e natural ao banheiro."
+    },
+    {
+      "titulo": "Design contemporâneo geométrico",
+      "texto": "linhas retas e triangulares proporcionam um estilo moderno que se adapta a projetos arquitetônicos de alto padrão."
+    },
+    {
+      "titulo": "Peça única monobloco",
+      "texto": "mais fácil de higienizar e com acabamento uniforme, sem frestas."
+    },
+    {
+      "titulo": "Descarga econômica e eficiente",
+      "texto": "jato duplo com opções 3/6 litros para redução no consumo de água."
+    },
+    {
+      "titulo": "Fechamento suave da tampa",
+      "texto": "conforto no uso e redução de ruídos."
+    },
+    {
+      "titulo": "Tecnologia sifônica",
+      "texto": "maior potência e eficiência na remoção dos resíduos."
+    }
+  ],
+  "especificacoes": [
+    {
+      "nome": "Acompanha Tampa do Assento",
+      "valor": "Sim"
+    },
+    {
+      "nome": "Distância Máxima do Esgoto",
+      "valor": "S-trap 300 mm"
+    },
+    {
+      "nome": "Volume de Descarga",
+      "valor": "3/6 L"
+    },
+    {
+      "nome": "Saída de Esgoto",
+      "valor": "Vertical"
+    },
+    {
+      "nome": "Tipo de Botão de Descarga",
+      "valor": "Duplo"
+    },
+    {
+      "nome": "Estrutura",
+      "valor": "Peça Única (Monobloco)"
+    },
+    {
+      "nome": "Características",
+      "valor": "Jato Duplo"
+    },
+    {
+      "nome": "Cerâmica",
+      "valor": "Esmaltado"
+    },
+    {
+      "nome": "Sistema Anti-ruído ao Descer a Tampa",
+      "valor": "Sim"
+    },
+    {
+      "nome": "Método de Descarga",
+      "valor": "Sifônico"
+    },
+    {
+      "nome": "Cor",
+      "valor": "Mármore"
+    },
+    {
+      "nome": "Tipo",
+      "valor": "Vaso sanitário monobloco sifônico"
+    },
+    {
+      "nome": "Peso Bruto",
+      "valor": "55 kg"
+    },
+    {
+      "nome": "Peso Líquido",
+      "valor": "53 kg"
+    },
+    {
+      "nome": "Dimensões do Produto (P × A × L)",
+      "valor": "45 × 77,5 × 35 cm"
+    },
+    {
+      "nome": "Dimensões da Embalagem (P × A × L)",
+      "valor": "67 x 114,3 x 39 cm"
+    },
+    {
+      "nome": "Garantias",
+      "valor": "1 ano para a porcelana / 3 meses para o assento / 3 meses para o sistema de descarga"
+    }
+  ],
+  "perguntas": [
+    {
+      "pergunta": "O acabamento é realmente marmorizado?",
+      "resposta": "Sim, o modelo apresenta acabamento em mármore, sendo o grande diferencial estético do produto."
+    },
+    {
+      "pergunta": "O vaso acompanha tampa?",
+      "resposta": "Sim, o Supremus Mármore já acompanha tampa do assento."
+    },
+    {
+      "pergunta": "O fechamento da tampa é silencioso?",
+      "resposta": "Sim, possui sistema anti-ruído com queda amortecida."
+    },
+    {
+      "pergunta": "O sistema de descarga é econômico?",
+      "resposta": "Sim. O botão duplo permite escolher entre 3 ou 6 litros, otimizando o consumo de água."
+    },
+    {
+      "pergunta": "Ele é mais difícil de limpar por causa do acabamento?",
+      "resposta": "Não. Por ser monobloco e esmaltado, mantém alta facilidade de limpeza. <div id=\""
+    }
+  ],
+  "webcontinentalUrl": "",
+  "marketplaces": [],
+  "provisorio": false,
+  "ordem": 18
+}

@@ -1,0 +1,85 @@
+---
+/** /banheiro/ e /cozinha/: linhas e peças do ambiente. */
+import Base from '../layouts/Base.astro';
+import ListaLinhas from '../components/ListaLinhas.astro';
+import CardPeca from '../components/CardPeca.astro';
+import PainelFicha from '../components/PainelFicha.astro';
+import { grupos } from '../lib/dados';
+import { breadcrumbSchema } from '../lib/seo';
+
+export function getStaticPaths() {
+  return grupos.map((g) => ({ params: { ambiente: g.slug }, props: { g } }));
+}
+const { g } = Astro.props as { g: (typeof grupos)[number] };
+const outro = grupos.find((x) => x.slug !== g.slug);
+const foto = g.slug === 'banheiro' ? '/img/marca/ambiente-banheiro.webp' : '/img/marca/ambiente-cozinha.webp';
+const resumo = g.linhas.map((l) => l.nome).join(', ');
+---
+<Base
+  title={`${g.nome}: linhas e peças`}
+  description={`Louças e metais Porcê para ${g.nome.toLowerCase()}: ${g.linhas.length} linhas e ${g.pecas} peças (${resumo}).`}
+  image={foto}
+  pageType="ambiente"
+  jsonLd={[breadcrumbSchema([{ nome: 'Porcê', url: '/' }, { nome: g.nome, url: `/${g.slug}/` }])]}
+>
+  <div data-lista={JSON.stringify({ item_list_id: g.slug, item_list_name: g.nome, item_category: g.slug })}>
+    <section class="container abertura">
+      <span class="rotulo">Porcê · {g.contagem}</span>
+      <h1 class="titulo-pagina">{g.nome}<span class="ponto">.</span></h1>
+      <p class="subtitulo-pagina">{g.linhas.map((l) => l.categoria).filter((c, i, a) => a.indexOf(c) === i).join(', ')}.</p>
+    </section>
+
+    <div class="lista-linhas">
+      <ListaLinhas grupos={[{ ...g, contagem: g.contagem }]} />
+    </div>
+
+    <section class="claro">
+      <div class="container pecas">
+        <div class="pecas-topo">
+          <span class="rotulo">Todas as peças · {g.nome}</span>
+          <h2>{g.pecas} peças<span class="ponto">.</span></h2>
+        </div>
+        {g.linhas.map((l) => (
+          <div class="bloco">
+            <div class="bloco-topo">
+              <a href={`/linhas/${l.slug}/`} class="bloco-nome">/{l.nome.toUpperCase()}</a>
+              <span class="rotulo-sm bloco-cat">{l.categoria}</span>
+            </div>
+            <div class="grade">
+              {l.produtos.map((p, j) => <CardPeca p={p} indice={j} lista={g.nome} />)}
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    {outro && (
+      <nav class="outro" aria-label="Outro ambiente">
+        <a href={`/${outro.slug}/`}>
+          <span class="rotulo">Ver também</span>
+          <span class="outro-nome">/{outro.nome.toUpperCase()} →</span>
+        </a>
+      </nav>
+    )}
+  </div>
+  <PainelFicha />
+</Base>
+
+<style>
+  .lista-linhas { max-width: 1440px; margin: 0 auto; }
+  .pecas { padding-top: 64px; padding-bottom: 88px; display: flex; flex-direction: column; gap: 48px; }
+  .pecas-topo { display: flex; flex-direction: column; gap: 8px; }
+  .pecas h2 { font-size: clamp(28px, 3.4vw, 44px); font-weight: 800; letter-spacing: -.03em; color: var(--azul); }
+  .bloco { display: flex; flex-direction: column; gap: 20px; }
+  .bloco-topo { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 16px; padding-top: 20px; border-top: 1px solid var(--borda); }
+  .bloco-nome { font-size: 24px; font-weight: 800; letter-spacing: -.02em; color: var(--azul); }
+  .bloco-cat { color: var(--texto-suave); text-transform: none; letter-spacing: .08em; }
+  .grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 24px; }
+  .outro a { display: flex; flex-direction: column; gap: 8px; padding: 40px var(--gutter); max-width: 1440px; margin: 0 auto; }
+  .outro a:hover { text-decoration: none; background: var(--azul-hover); }
+  .outro-nome { font-size: clamp(28px, 4vw, 56px); font-weight: 800; letter-spacing: -.03em; }
+  @media (max-width: 759px) {
+    .grade { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 12px; }
+    .pecas { padding-top: 40px; gap: 36px; }
+  }
+</style>

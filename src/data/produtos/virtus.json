@@ -1,0 +1,135 @@
+{
+  "nome": "Virtus",
+  "nomeCompleto": "Vaso Sanitário e Caixa Acoplada Porcê Virtus",
+  "linha": "virtus",
+  "acabamento": "",
+  "modelo": "PVS40DPSFA-BR",
+  "codigoWebcontinental": "VA2240020302002112",
+  "imagem": "/img/produtos/virtus/principal.webp",
+  "cenas": [
+    "/img/produtos/virtus/cena-1.webp",
+    "/img/produtos/virtus/cena-2.webp",
+    "/img/produtos/virtus/cena-3.webp"
+  ],
+  "descricao": [
+    "O Vaso Sanitário Porcê Virtus foi desenvolvido para quem busca uma combinação perfeita entre desempenho, conforto e economia de água. Com design moderno e estrutura bipartida, ele se adapta facilmente a diferentes estilos de banheiro, oferecendo um visual elegante e uma experiência de uso mais prática e eficiente. O sistema de descarga sifônico com jato duplo garante maior poder de limpeza, removendo resíduos com rapidez e minimizando a necessidade de repetição da descarga. Além disso, o acionamento duplo 3/6 litros contribuem diretamente para a redução do consumo de água. Um benefício importante tanto para a sua economia quanto para o meio ambiente. Outro diferencial é a tampa com fechamento suave, que evita ruídos e aumenta a durabilidade do assento. A cerâmica esmaltada oferece brilho duradouro e facilita a manutenção, tornando o Virtus uma excelente escolha para quem valoriza qualidade, higiene e custo-benefício."
+  ],
+  "caracteristicas": [
+    {
+      "titulo": "Facilidade na limpeza",
+      "texto": "a cerâmica esmaltada evita acúmulo de sujeira, mantendo o vaso bonito e higiênico por muito mais tempo."
+    },
+    {
+      "titulo": "Economia de água garantida",
+      "texto": "sistema de descarga dupla (3/6 L) que reduz o consumo sem perder eficiência."
+    },
+    {
+      "titulo": "Conforto e silêncio",
+      "texto": "tampa com queda amortecida para fechamento suave e sem ruídos."
+    },
+    {
+      "titulo": "Desempenho superior",
+      "texto": "tecnologia sifônica com jato duplo para remoção eficaz dos resíduos."
+    },
+    {
+      "titulo": "Instalação compatível com diversos ambientes",
+      "texto": "saída vertical e padrão S-trap 300 mm."
+    }
+  ],
+  "especificacoes": [
+    {
+      "nome": "Acompanha Tampa do Assento",
+      "valor": "Sim"
+    },
+    {
+      "nome": "Distância Máxima do Esgoto",
+      "valor": "S-trap 300 mm"
+    },
+    {
+      "nome": "Volume de Descarga",
+      "valor": "3/6 L"
+    },
+    {
+      "nome": "Saída de Esgoto",
+      "valor": "Vertical"
+    },
+    {
+      "nome": "Tipo de Botão de Descarga",
+      "valor": "Duplo"
+    },
+    {
+      "nome": "Estrutura",
+      "valor": "Bipartido (Duas Peças)"
+    },
+    {
+      "nome": "Características",
+      "valor": "Jato Duplo"
+    },
+    {
+      "nome": "Cerâmica",
+      "valor": "Esmaltado"
+    },
+    {
+      "nome": "Sistema Anti-ruído ao Descer a Tampa",
+      "valor": "Sim"
+    },
+    {
+      "nome": "Método de Descarga",
+      "valor": "Sifônico"
+    },
+    {
+      "nome": "Cor",
+      "valor": "Branco"
+    },
+    {
+      "nome": "Tipo",
+      "valor": "Vaso sanitário bipartido sifônico"
+    },
+    {
+      "nome": "Peso Bruto",
+      "valor": "41 kg"
+    },
+    {
+      "nome": "Peso Líquido",
+      "valor": "39 kg"
+    },
+    {
+      "nome": "Dimensões do Produto (P×A×L)",
+      "valor": "44 × 66 × 38 cm"
+    },
+    {
+      "nome": "Dimensões da Embalagem (PxAxL)",
+      "valor": "45 x 88,9 x 35 cm"
+    },
+    {
+      "nome": "Garantias",
+      "valor": "1 ano para a porcelana / 3 meses para o assento / 3 meses para o sistema de descarga"
+    }
+  ],
+  "perguntas": [
+    {
+      "pergunta": "O vaso acompanha tampa?",
+      "resposta": "Sim, o modelo Virtus acompanha a tampa do assento."
+    },
+    {
+      "pergunta": "A tampa possui sistema de fechamento suave?",
+      "resposta": "Sim, ele conta com sistema anti-ruído para fechamento amortecido."
+    },
+    {
+      "pergunta": "O vaso é indicado para saída de esgoto vertical?",
+      "resposta": "Sim, o Virtus possui saída vertical e padrão S-trap 300 mm."
+    },
+    {
+      "pergunta": "A descarga é econômica?",
+      "resposta": "Sim. Com opções de 3 e 6 litros, permite selecionar o volume ideal conforme a necessidade."
+    },
+    {
+      "pergunta": "O método de descarga é sifônico?",
+      "resposta": "Sim, o Virtus utiliza descarga sifônica com jato duplo, que aumenta o poder de sucção e eficiência. <div id=\""
+    }
+  ],
+  "webcontinentalUrl": "",
+  "marketplaces": [],
+  "provisorio": false,
+  "ordem": 22
+}

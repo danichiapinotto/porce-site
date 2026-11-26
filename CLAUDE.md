@@ -1,75 +1,77 @@
 # Porcê: contexto do projeto
 
-Novo site da Porcê (porce.com.br), marca de louças e metais para banheiro, cozinha e lavanderia do Grupo Webcontinental. O objetivo é posicionar a marca como inovação em design. Público principal: consumidor que está reformando (B2C). Público complementar: arquitetos, que recebem só fichas técnicas e blocos CAD.
+Novo site da Porcê (porce.com.br), marca de louças e metais para banheiro e cozinha do Grupo Webcontinental. Público principal: consumidor que está reformando. Público complementar: arquitetos.
 
-O briefing original completo está em `Prompt Claude Code.md`. A referência visual aprovada é `_referencia/Porce Redesign v2.dc.html`, que deve ser seguida fielmente (layout, espaçamentos e textos).
+- **Referência aprovada (fonte de verdade de layout e textos):** `../Porce Redesign com Blog/Porce Colecao v2.dc.html`.
+- **Briefing completo:** `../Porce Redesign com Blog/Prompt Claude Code.md`.
+- **Branch:** `colecao-v2`. A `main` tem a versão anterior, feita a partir da "Porce Redesign v2".
 
-## Regras de trabalho (do cliente)
+## Regras do cliente
 
-- Responder e escrever conteúdo em **português do Brasil**.
-- **Não inventar textos de marketing.** Usar os da referência. Onde faltar conteúdo, usar "Texto provisório" e marcar `provisorio: true`.
-- **Perguntar antes** de adicionar seções novas ou dependências.
-- **CTAs gerais** sempre levam a uma categoria (linha, ambiente ou `/onde-comprar/?ambiente=&linha=`). Nunca para marketplace genérico, nunca `#`.
-- **CTA de produto:** a regra está em `src/lib/links.ts` (`resolverCompra`):
-  1. com `webcontinentalUrl`, o principal é "Comprar na Webcontinental ↗";
-  2. senão, o primeiro marketplace com URL de produto;
-  3. senão, a vitrine da loja do grupo.
-- **Links externos:** `target="_blank" rel="noopener"` + UTM `utm_source=porce&utm_medium=site&utm_campaign=<pagina>` (`comUtm`).
-- **Qualidade:** responsivo desde 360px, contraste AA, foco visível, Lighthouse acima de 90. Hoje está em 100 em Performance, Acessibilidade e Boas Práticas.
-- Commits terminam com a linha `Co-Authored-By` do Claude.
+- **Idioma:** português do Brasil.
+- **Textos:**
+  - não inventar texto de marketing; usar o da referência;
+  - onde faltar, marcar como provisório (`provisorio: true` mostra o selo).
+- **Perguntar antes:** de adicionar dependências ou seções que não estão no briefing.
+- **Cores:** só azul e magenta (`src/styles/tokens.css`).
+  - Selos com texto branco usam `--magenta-texto` (`#D10049`) para manter o contraste AA.
+  - O `#FC065A` fica para pontos e detalhes gráficos.
+- **CTA de produto:**
+  - o botão principal é "Comprar na Webcontinental ↗" (ou "Avise-me…" quando indisponível);
+  - marketplaces são links secundários;
+  - CTAs gerais levam a uma linha, a um ambiente ou a `/onde-comprar/`;
+  - regra em `src/lib/links.ts`.
+- **Links externos:** UTM `utm_source=porce&utm_medium=site&utm_campaign=<pagina>&utm_content=<slug>`. O `utm_term` com a campanha paga de origem entra no clique.
+- **Commits:** terminam com a linha `Co-Authored-By` do Claude.
 
-## Stack e arquitetura
+## Decisões (26/11/2026)
 
-- **Astro 7** com `output: 'static'` (todas as páginas são pré-renderizadas), MDX, TypeScript e CSS puro com tokens em `src/styles/tokens.css`. Fontes Inter e Geist Mono self-hosted em `public/fonts`.
-- **Admin Keystatic** em `/keystatic`, configurado em `keystatic.config.ts`.
-  - Em `npm run dev`, roda em modo local e grava direto nos arquivos.
-  - No ar, usa o modo cloud, que só é ativado quando `KEYSTATIC_CLOUD_PROJECT` está preenchido (ainda está vazio).
-- **Deploy:** Cloudflare Workers + Static Assets, pelo `@astrojs/cloudflare`.
-  - O adaptador só é usado no build; o `astro dev` roda em Node, porque o modo local do Keystatic não funciona no workerd.
-  - O build gera `dist/client` (arquivos) e `dist/server` (Worker), e `wrangler deploy` usa a config gerada (`.wrangler/deploy/config.json`).
-- **Worker** (`worker/index.ts`, o `main` do `wrangler.toml`; delega ao Astro via `handle` de `@astrojs/cloudflare/handler`):
-  - Basic Auth, ativo quando os secrets `BASIC_AUTH_USER` e `BASIC_AUTH_PASS` existem.
-  - `X-Robots-Tag: noindex` fora de produção e sempre no admin.
-  - `POST /api/contato/`: contato, newsletter e arquitetos. Só faz `console.log`; há um TODO para integrar e-mail.
-- **Dados:** um JSON por item em `src/data/{produtos,linhas,ambientes,acabamentos,lojas,categorias}/<slug>.json`.
-  - São lidos via `import.meta.glob` em `src/lib/dados.ts`, que expõe arrays e helpers síncronos.
-  - O nome do arquivo é o slug/ID, e o campo `ordem` define a sequência.
-  - Em produtos, `marketplaces[].loja` é o slug da loja.
-- **Blog:** `src/content/blog/*.mdx` (Content Collection em `src/content.config.ts`). O componente `<ProdutoCitado id="..."/>` é injetado via `components` em `src/pages/blog/[slug].astro`. Os H2 geram o índice lateral.
-- **Imagens no padrão do Keystatic:** `public/img/<tipo>/<slug>/<campo>.<ext>`, com o valor `/img/<tipo>/<slug>/...`. Documentos ficam em `public/docs/<slug>/`.
-- **Ambiente:** a variável `PUBLIC_SITE_ENV=staging|production` (scripts `build:staging` e `build:production`; produção também usa `CLOUDFLARE_ENV=production`). Em staging o site sai com meta `noindex`, `robots.txt` com `Disallow` e sem sitemap. Em produção o `@astrojs/sitemap` fica ativo.
+- **Rastreamento:**
+  - igual às LPs da Gallant: gtag.js + Meta Pixel direto, **sem GTM**, mais GA4 e Consent Mode v2;
+  - nomes de evento padrão do GA4;
+  - endpoint `/api/eventos`.
+- **API de Conversões:** roda numa **cópia** do sistema da Gallant, o projeto `../traqueamento-api-porce` (Cloudflare Pages + D1). Não mexer no `traqueamento-api-gallant`, que está em produção com mídia rodando.
+- **Formulários:** Worker na fase 1 (só log); **Lambda + SES** na fase 2.
+- **Admin:** Keystatic Cloud, com login individual por e-mail.
 
-## Comandos
+## Arquitetura
 
-- `npm run dev`: site e admin em :4321. Formulários e senha não rodam aqui.
-- `npm run preview`: build de staging e `wrangler dev` em :8787. Para testar a senha, copie `.dev.vars.example` para `.dev.vars`.
-- `npm run deploy:staging`: publica o worker `porce-staging`. Precisa de `npx wrangler login`.
-- `npm run deploy:production`: publica o worker `porce`. Ainda não configurado para o domínio.
-
-## Estado atual (10/11/2026)
-
-- Staging no ar em https://porce-staging.danichiapinotto.workers.dev, protegido por Basic Auth com usuário `porce`. **A senha não fica no repositório; o usuário guarda.**
-- Repositório: `github.com/danichiapinotto/porce-site` (privado, provisório). Depois vai ser transferido para a organização do Grupo Webcontinental, que ainda não existe.
-- Lojas: todas as URLs de vitrine apontam provisoriamente para a busca Porcê na Webcontinental, a pedido do cliente.
-
-## Pendências
-
-1. **Keystatic Cloud.** O usuário cria a equipe e o projeto em keystatic.cloud, conecta o repositório e convida até 3 editores. Depois, preencher `KEYSTATIC_CLOUD_PROJECT` em `keystatic.config.ts`, fazer commit, push e deploy.
-2. **Workers Builds.** No painel Cloudflare: porce-staging → Settings → Builds → conectar o repositório, branch `main`, build `npm run build:staging`, deploy `npx wrangler deploy`. Assim as alterações feitas no admin são publicadas automaticamente.
-3. **Conteúdo provisório:**
-   - texto de 6 dos 7 posts;
-   - Política de Privacidade;
-   - texto do cadastro de arquitetos;
-   - fotos das linhas e produtos (as atuais têm cerca de 200px);
-   - fichas técnicas (PDFs de exemplo) e blocos CAD;
-   - links de produto e de vitrine das lojas.
-4. Integrar o envio de e-mail dos formulários (TODO em `worker/index.ts`).
-5. Ir a produção: ver o checklist no `README.md`.
+- **Dados:** um JSON por item em `src/data/*`, lidos em `src/lib/dados.ts`.
+  - `precos.json` é gerado pelo `scripts/sync-vtex.ts`, que lê a API VTEX da Webcontinental e indexa pelo `RefId`, ou seja, o código Webcontinental.
+  - Se a API falhar, ficam os preços anteriores.
+- **Imagens:** `scripts/imagens.mjs` gera variantes `@<largura>.webp/.avif` (fora do git) e `src/generated/imagens.json`. Use o componente `Img.astro`.
+- **Ficha:** `Ficha.astro` é o mesmo componente na página `/produtos/[slug]/` e no painel (`PainelFicha.astro`).
+  - O painel busca a página por fetch e muda o endereço com `pushState`.
+  - O CSS fica em `src/styles/ficha.css` (global, com escopo `.ficha`), porque o painel injeta o HTML.
+- **Funções:**
+  - a lógica fica em `functions/core/*`;
+  - adaptadores em `functions/cloudflare/worker.ts` (o `main` do `wrangler.toml`) e `functions/aws/lambda.ts`.
+- **Redirecionamentos:** `redirects.csv` → `scripts/redirects.mjs` gera `public/_redirects`, `functions/core/redirecionamentos.ts` e o bloco de `infra/aws/redirects.js`.
 
 ## Armadilhas conhecidas
 
-- `@astrojs/react` está **fixado em 7.1.5**, porque a 7.1.6 importa `@astrojs/internal-helpers/renderer`, que não existe. Não atualizar sem testar o build.
-- `trailingSlash: 'ignore'` é necessário, porque com `'always'` a API do Keystatic (`/api/keystatic/...`) dá 404. Os links do site usam a barra no final.
-- Estilos de prosa do artigo usam `.prosa > :global(...)` (só filhos diretos), para não afetar o card do `ProdutoCitado`.
-- No zsh, caminhos com colchetes (`src/pages/linhas/[slug].astro`) precisam de aspas. Em heredoc, usar a ferramenta Write.
-- O Chrome headless não renderiza menos de cerca de 500px de largura. Para testar 360px, use uma página com iframe de 360px.
+- **`[hidden]` global com `!important`** (`global.css`). Sem ele, componentes com `display:flex` ignoram `hidden`. O aviso de cookies chegou a cobrir a página por isso.
+- **`_redirects` com `run_worker_first`:** a Cloudflare não aplica o `_redirects` e também não o serve como asset. Por isso o Worker usa o mapa gerado.
+- **`@astrojs/react` fixado em 7.1.5.** A 7.1.6 quebra o build.
+- **`trailingSlash: 'ignore'`** é necessário para a API do Keystatic.
+- **Windows (Git Bash):**
+  - use `MSYS_NO_PATHCONV=1` em `curl` com caminhos;
+  - scripts de build em Node (`scripts/build.mjs`), nunca `VAR=x comando`.
+- **`wrangler dev` cai se o `dist/` mudar** durante a execução. Rode o build antes de subir.
+- **Capturas em 360 px:** o Edge/Chrome headless não renderiza menos de cerca de 500 px. Use um iframe ou o puppeteer com `setViewport`.
+
+## Pendências
+
+1. Keystatic Cloud: criar o projeto, preencher `KEYSTATIC_CLOUD_PROJECT` e convidar os editores.
+2. Publicar o `traqueamento-api-porce`:
+   - criar o D1 `porce-tracking` e aplicar as migrações;
+   - criar o projeto Pages e configurar as variáveis;
+   - preencher `EVENTOS_ORIGEM` e `EVENTOS_PROXY_KEY` no site.
+3. `CONTACT_TO`: definir um e-mail que funcione. O domínio não tem MX.
+4. IDs de GA4, Meta e Google Ads, quando as contas existirem.
+5. AWS: escolher entre CloudFormation e Terraform antes de escrever o template.
+6. Conteúdo provisório:
+   - posts em rascunho e pauta;
+   - Política de Privacidade (campos entre colchetes);
+   - fichas técnicas e blocos CAD;
+   - texto do aviso de cookies e da página Onde comprar.

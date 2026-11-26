@@ -1,0 +1,59 @@
+---
+import Img from './Img.astro';
+import { brl, itemDe, type Produto } from '../lib/dados';
+import { urlProduto } from '../lib/links';
+
+interface Props { p: Produto; indice: number; lista: string }
+const { p, indice, lista } = Astro.props;
+---
+<article class="card">
+  <a
+    href={urlProduto(p.slug)}
+    class="link"
+    data-ficha={p.slug}
+    data-item={itemDe(p, { index: indice, item_list_name: lista })}
+  >
+    <span class="foto fundo-peca zoom">
+      <Img src={p.imagem} alt={p.nomeCompleto} sizes="(max-width: 759px) 50vw, (max-width: 1440px) 33vw, 460px" class="img-peca" />
+      {!p.disponivel && <span class="selo selo-escuro marca">INDISPONÍVEL</span>}
+      {p.disponivel && p.desconto && <span class="selo marca">{p.desconto} OFF</span>}
+      {p.provisorio && <span class="selo selo-provisorio marca-dir">PROVISÓRIO</span>}
+    </span>
+    <span class="textos">
+      <span class="sku">{p.modelo}</span>
+      <span class="nome">{p.nome}</span>
+      {p.preco != null && (
+        <span class="precos">
+          <span class="preco">{brl(p.preco)}</span>
+          {p.precoDe && <s class="de">{brl(p.precoDe)}</s>}
+        </span>
+      )}
+      <span class="abrir">ABRIR FICHA →</span>
+    </span>
+  </a>
+</article>
+
+<style>
+  .link { display: flex; flex-direction: column; gap: 14px; color: var(--texto); }
+  .link:hover { text-decoration: none; }
+  .link:hover .nome { color: var(--azul); }
+  .foto { position: relative; aspect-ratio: 1; overflow: hidden; border-radius: var(--raio-2xl); display: flex; }
+  .foto :global(img) { transition: transform .8s var(--ease-out); }
+  .link:hover .foto :global(img) { transform: scale(1.06); }
+  .marca { position: absolute; top: 12px; left: 12px; pointer-events: none; }
+  .marca-dir { position: absolute; top: 12px; right: 12px; pointer-events: none; }
+  .textos { display: flex; flex-direction: column; gap: 6px; }
+  .sku { font-family: var(--fonte-mono); font-size: 11px; letter-spacing: .08em; color: var(--texto-suave); }
+  .nome { font-size: 18px; font-weight: 700; letter-spacing: -.01em; }
+  .precos { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+  .preco { font-size: 16px; font-weight: 700; color: var(--azul); }
+  .de { font-size: 13px; color: var(--texto-suave); }
+  .abrir { font-family: var(--fonte-mono); font-size: 11px; letter-spacing: .1em; color: var(--azul); margin-top: 4px; }
+  @media (max-width: 759px) {
+    .link { gap: 10px; }
+    .nome { font-size: 15px; }
+    .marca, .marca-dir { top: 8px; }
+    .marca { left: 8px; }
+    .selo { font-size: 10px; padding: 4px 8px; }
+  }
+</style>

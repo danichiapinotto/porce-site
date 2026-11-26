@@ -1,0 +1,154 @@
+---
+/**
+ * Ficha completa do produto. Usada na página /produtos/[slug]/ e, no desktop e no celular,
+ * também dentro do painel aberto sobre a página da linha (PainelFicha.astro busca este bloco).
+ */
+import Img from './Img.astro';
+import '../styles/ficha.css';
+import { brl, getLinha, getAmbiente, itemDe, type Produto } from '../lib/dados';
+import { resolverCompra, urlProduto, urlLinha } from '../lib/links';
+import { urlPost, nomeCategoria, type Post } from '../lib/blog';
+
+interface Props { p: Produto; posts: Post[] }
+const { p, posts } = Astro.props;
+const linha = getLinha(p.linha)!;
+const amb = getAmbiente(p.ambiente)!;
+const irmaos = linha.produtos;
+const i = irmaos.findIndex((x) => x.slug === p.slug);
+const anterior = irmaos[(i - 1 + irmaos.length) % irmaos.length];
+const proxima = irmaos[(i + 1) % irmaos.length];
+const compra = resolverCompra(p, `produto-${p.slug}`);
+---
+<article class="ficha claro" data-ficha-conteudo data-produto={p.slug} data-linha-url={urlLinha(linha.slug)} data-item={itemDe(p)} aria-labelledby={`titulo-${p.slug}`}>
+  <div class="ficha-topo rotulo-sm" data-ficha-arrastar>
+    <span class="alca" aria-hidden="true"></span>
+    <a href={urlLinha(linha.slug)} class="topo-linha">/{linha.nome.toUpperCase()} · {p.posicao}</a>
+    <a href={urlLinha(linha.slug)} class="fechar" data-ficha-fechar>VOLTAR <span aria-hidden="true">✕</span></a>
+  </div>
+
+  <div class="ficha-corpo">
+    <div class="galeria fundo-peca" data-galeria>
+      <div class="vista" data-vista tabindex="0" role="region" aria-label={`Fotos de ${p.nomeCompleto}`}>
+        {p.galeria.map((src, k) => (
+          <div class={k === 0 ? "slide ativo" : "slide"} data-slide={k}>
+            <Img src={src} alt={k === 0 ? p.nomeCompleto : `${p.nomeCompleto}, foto ambientada ${k}`} prioridade={k === 0} sizes="(max-width: 759px) 100vw, 50vw" class={k === 0 ? 'img-peca' : 'img-cena'} />
+          </div>
+        ))}
+      </div>
+      {p.galeria.length > 1 && (
+        <div class="miniaturas" role="tablist" aria-label="Escolher foto">
+          {p.galeria.map((src, k) => (
+            <button type="button" role="tab" class="mini" aria-selected={k === 0 ? 'true' : 'false'} aria-label={`Foto ${k + 1} de ${p.galeria.length}`} data-mini={k}>
+              <Img src={src} alt="" sizes="64px" />
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+
+    <div class="info">
+      <span class="rotulo-sm sobre">{amb.nome.toUpperCase()} · {linha.categoria}</span>
+      <h1 class="titulo" id={`titulo-${p.slug}`}>{p.nomeCompleto}</h1>
+      {p.provisorio && <span class="selo selo-provisorio">PROVISÓRIO</span>}
+      <dl class="dados">
+        <dt class="rotulo-sm">CÓDIGO</dt><dd class="mono">{p.modelo || p.sku}</dd>
+        <dt class="rotulo-sm">ACABAMENTO</dt><dd>{p.acabamentoRotulo}</dd>
+        <dt class="rotulo-sm">STATUS</dt><dd>{p.disponivel ? 'Disponível na Webcontinental' : 'Indisponível no momento'}</dd>
+      </dl>
+
+      <div class="compra" data-barra-compra>
+        {p.preco != null && (
+          <div class="precos">
+            <span class="preco">{brl(p.preco)}</span>
+            {p.precoDe && <s class="de">{brl(p.precoDe)}</s>}
+            {p.desconto && <span class="selo">{p.desconto} OFF</span>}
+          </div>
+        )}
+        <a href={compra.principal.url} target="_blank" rel="noopener" class="btn btn-azul btn-lg cta" data-evento="clique_comprar" data-produto={p.slug} data-item={itemDe(p)}>{compra.principal.rotulo}</a>
+      </div>
+      {compra.tambem.length > 0 && (
+        <div class="tambem">
+          <span class="rotulo-sm">TAMBÉM EM</span>
+          {compra.tambem.map((m) => <a href={m.url} target="_blank" rel="noopener" class="link-mkt" data-evento="clique_marketplace" data-produto={p.slug} data-loja={m.loja} data-item={itemDe(p)}>{m.rotulo}</a>)}
+        </div>
+      )}
+
+      {irmaos.length > 1 && (
+        <div class="irmaos">
+          <span class="rotulo-sm">OUTROS ACABAMENTOS</span>
+          <div class="pilulas">
+            {irmaos.map((x) => (
+              <a href={urlProduto(x.slug)} class="pilula" aria-current={x.slug === p.slug ? 'true' : undefined} data-ficha={x.slug}>{x.acabamentoRotulo}</a>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {p.descricao.length > 0 && (
+        <details open class="secao">
+          <summary class="rotulo-sm">DESCRIÇÃO<span aria-hidden="true">±</span></summary>
+          <div class="descricao">{p.descricao.map((t) => <p>{t}</p>)}</div>
+        </details>
+      )}
+
+      {p.caracteristicas.length > 0 && (
+        <details open class="secao">
+          <summary class="rotulo-sm">PRINCIPAIS CARACTERÍSTICAS<span aria-hidden="true">±</span></summary>
+          <ul class="carac">
+            {p.caracteristicas.map((x) => (
+              <li>
+                <span class="bola" aria-hidden="true"></span>
+                <span>{x.titulo && <strong>{x.titulo}</strong>}{x.texto && <span class="carac-txt">{x.texto}</span>}</span>
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
+
+      {p.especificacoes.length > 0 && (
+        <details open class="secao">
+          <summary class="rotulo-sm">ESPECIFICAÇÕES TÉCNICAS<span aria-hidden="true">±</span></summary>
+          <dl class="specs">
+            {p.especificacoes.map((s) => <><dt>{s.nome}</dt><dd>{s.valor}</dd></>)}
+          </dl>
+          <p class="fonte">Fonte: Webcontinental. Informações do fabricante, sujeitas a alteração sem aviso prévio.</p>
+        </details>
+      )}
+
+      {p.perguntas.length > 0 && (
+        <div class="secao faq">
+          <h2 class="rotulo-sm faq-titulo">DÚVIDAS FREQUENTES</h2>
+          {p.perguntas.map((q) => (
+            <details class="pergunta">
+              <summary>{q.pergunta}<span aria-hidden="true">+</span></summary>
+              <p>{q.resposta}</p>
+            </details>
+          ))}
+        </div>
+      )}
+
+      {posts.length > 0 && (
+        <div class="secao blog">
+          <h2 class="rotulo-sm faq-titulo">NO BLOG</h2>
+          <div class="posts">
+            {posts.map((b) => (
+              <a href={urlPost(b)} class="post">
+                <span class="post-img fundo-peca"><Img src={b.data.capa} alt="" sizes="72px" class="img-peca" /></span>
+                <span class="post-txt">
+                  <span class="rotulo-sm post-cat">{nomeCategoria(b.data.categoria).toUpperCase()} · {b.data.leitura.toUpperCase()}</span>
+                  <span class="post-titulo">{b.data.titulo}</span>
+                </span>
+              </a>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  </div>
+
+  <nav class="ficha-base rotulo-sm" aria-label="Outras peças da linha">
+    <a href={urlProduto(anterior.slug)} data-ficha={anterior.slug} data-ficha-anterior rel="prev">← PEÇA ANTERIOR</a>
+    <span class="dica">← → TROCA DE PEÇA · ESC VOLTA À LINHA</span>
+    <a href={urlProduto(proxima.slug)} data-ficha={proxima.slug} data-ficha-proxima rel="next">PRÓXIMA PEÇA →</a>
+  </nav>
+</article>

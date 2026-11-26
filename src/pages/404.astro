@@ -1,19 +1,18 @@
 ---
 import Base from '../layouts/Base.astro';
-import Cabecalho from '../components/Cabecalho.astro';
+import ListaLinhas from '../components/ListaLinhas.astro';
+import { grupos } from '../lib/dados';
 ---
-<Base title="Página não encontrada" description="A página que você procurou não existe ou mudou de endereço.">
-  <div class="container nf">
-    <Cabecalho eyebrow="Erro 404" titulo="Página não encontrada" texto="A página que você procurou não existe ou mudou de endereço.">
-      <div class="nf__acoes">
-        <a class="btn btn--primario btn--lg" href="/#linhas">Explorar linhas</a>
-        <a class="btn btn--outline btn--lg" href="/onde-comprar/">Onde comprar</a>
-      </div>
-    </Cabecalho>
-  </div>
+<Base title="Página não encontrada" description="Esta página não existe ou mudou de endereço." pageType="404">
+  <section class="container abertura">
+    <span class="rotulo">Erro 404</span>
+    <h1 class="titulo-pagina">Página não encontrada<span class="ponto">.</span></h1>
+    <p class="subtitulo-pagina">O endereço pode ter mudado. Escolha uma linha abaixo ou volte para a <a href="/">página inicial</a>.</p>
+  </section>
+  <div class="linhas"><ListaLinhas grupos={grupos} /></div>
 </Base>
 
 <style>
-  .nf { padding-top: 96px; padding-bottom: 120px; }
-  .nf__acoes { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+  .subtitulo-pagina a { text-decoration: underline; }
+  .linhas { max-width: 1440px; margin: 0 auto; }
 </style>

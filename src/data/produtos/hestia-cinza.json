@@ -1,0 +1,158 @@
+{
+  "nome": "Hestia Cinza",
+  "nomeCompleto": "Torneira de Cozinha Monocomando Gourmet Hestia Cinza",
+  "linha": "hestia",
+  "acabamento": "Cinza",
+  "modelo": "PTM35SS50A-CZ",
+  "codigoWebcontinental": "TO1360010200201123",
+  "imagem": "/img/produtos/hestia-cinza/principal.webp",
+  "cenas": [
+    "/img/produtos/hestia-cinza/cena-1.webp",
+    "/img/produtos/hestia-cinza/cena-2.webp",
+    "/img/produtos/hestia-cinza/cena-3.webp",
+    "/img/produtos/hestia-cinza/cena-4.webp"
+  ],
+  "descricao": [
+    "A Torneira Monocomando Porcê foi desenvolvida para quem busca sofisticação, desempenho e praticidade em um único produto. Com design moderno na elegante cor Níquel Escovado, ela valoriza cozinhas e áreas gourmet, trazendo um visual contemporâneo e funcional para a bancada.",
+    "Fabricada em Aço Inoxidável SUS304, reconhecido pela alta resistência à corrosão e durabilidade, essa torneira oferece segurança e confiabilidade para o uso diário. Seu sistema monocomando proporciona controle preciso de temperatura e vazão, garantindo mais conforto durante o preparo de alimentos e a lavagem de louças.",
+    "O grande diferencial está na ducha extensível (pull-out) com mangueira em trama de nylon, que oferece maior alcance, flexibilidade e eficiência. Ideal para cubas profundas, a altura de 58 cm proporciona conforto no manuseio e mais liberdade nos movimentos."
+  ],
+  "caracteristicas": [
+    {
+      "titulo": "Design moderno e sofisticado",
+      "texto": "Visual moderno que combina perfeitamente com cozinhas planejadas e espaços gourmet."
+    },
+    {
+      "titulo": "Misturador monocomando (quente e frio)",
+      "texto": "Praticidade no dia a dia com ajuste preciso de temperatura e vazão em um único comando."
+    },
+    {
+      "titulo": "Fabricado em Inox 304 (SUS304)",
+      "texto": "Alta resistência à corrosão, maior durabilidade e segurança para uso contínuo."
+    },
+    {
+      "titulo": "Ducha em ABS com mangueira extensível em trama de nylon (Pull-Out)",
+      "texto": "Mais alcance e flexibilidade para lavar louças, panelas grandes e alimentos com facilidade."
+    },
+    {
+      "titulo": "Cartucho cerâmico 35 mm de altíssima durabilidade",
+      "texto": "Vedação eficiente que evita vazamentos e garante longa vida útil."
+    },
+    {
+      "titulo": "Instalação em bancada ou mesa com furação padrão de 35 mm",
+      "texto": "Facilita a substituição e adaptação em projetos já existentes."
+    },
+    {
+      "titulo": "Altura total de 58 cm",
+      "texto": "Ideal para cubas profundas, oferecendo mais conforto no uso diário."
+    },
+    {
+      "titulo": "Compatível com ampla faixa de pressão (0,2 MPa a 0,8 MPa)",
+      "texto": "Excelente desempenho em diferentes sistemas hidráulicos, com temperatura de trabalho de 5ºC a 70ºC."
+    }
+  ],
+  "especificacoes": [
+    {
+      "nome": "Cor",
+      "valor": "Grafite"
+    },
+    {
+      "nome": "Material Principal",
+      "valor": "Aço Inoxidável SUS304"
+    },
+    {
+      "nome": "Acabamento",
+      "valor": "Cromado"
+    },
+    {
+      "nome": "Pressão",
+      "valor": "0,2 MPa a 0,8 MPa"
+    },
+    {
+      "nome": "Misturador",
+      "valor": "Sim (Água Quente e Fria)"
+    },
+    {
+      "nome": "Sistema",
+      "valor": "Monocomando"
+    },
+    {
+      "nome": "Bica Giratória",
+      "valor": "Sim"
+    },
+    {
+      "nome": "Arejador",
+      "valor": "Plástico"
+    },
+    {
+      "nome": "Spray",
+      "valor": "Plástico"
+    },
+    {
+      "nome": "Cartucho Cerâmico",
+      "valor": "Cartucho cerâmico 35 mm"
+    },
+    {
+      "nome": "Extensível (Pull-Out)",
+      "valor": "Sim"
+    },
+    {
+      "nome": "Entrada para Filtro",
+      "valor": "Não"
+    },
+    {
+      "nome": "Aplicação",
+      "valor": "Cozinha"
+    },
+    {
+      "nome": "Instalação",
+      "valor": "Bancada"
+    },
+    {
+      "nome": "Furo da Bancada",
+      "valor": "33 mm a 35 mm"
+    },
+    {
+      "nome": "Conexão de Entrada",
+      "valor": "1/2"
+    },
+    {
+      "nome": "Dimensões",
+      "valor": "58 x 25.5 x 6.2"
+    },
+    {
+      "nome": "Itens Inclusos",
+      "valor": "2 peças de mangueira de 50 cm"
+    },
+    {
+      "nome": "Garantia",
+      "valor": "3 meses"
+    }
+  ],
+  "perguntas": [
+    {
+      "pergunta": "A torneira é compatível com água quente e fria?",
+      "resposta": "Sim. Possui sistema misturador monocomando para água quente e fria."
+    },
+    {
+      "pergunta": "A ducha é realmente extensível?",
+      "resposta": "Sim. O modelo conta com sistema pull-out com mangueira flexível, oferecendo maior alcance e mobilidade."
+    },
+    {
+      "pergunta": "O material é resistente à corrosão?",
+      "resposta": "Sim. É fabricada em Aço Inoxidável SUS304, material altamente resistente e durável."
+    },
+    {
+      "pergunta": "Serve para cubas profundas?",
+      "resposta": "Sim. Com 58 cm de altura, é ideal para cubas profundas, proporcionando mais conforto no manuseio."
+    },
+    {
+      "pergunta": "A instalação é padrão?",
+      "resposta": "Sim. A instalação é em bancada, com furação de 33 mm a 35 mm, padrão de mercado. <div id=\""
+    }
+  ],
+  "webcontinentalUrl": "",
+  "marketplaces": [],
+  "provisorio": false,
+  "ordem": 3
+}

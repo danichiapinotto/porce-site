@@ -1,0 +1,137 @@
+{
+  "nome": "Laguna",
+  "nomeCompleto": "Cuba de Sobrepor Porcê Laguna",
+  "linha": "laguna",
+  "acabamento": "",
+  "modelo": "PCC3617A-BR",
+  "codigoWebcontinental": "CC2240400200120301",
+  "imagem": "/img/produtos/laguna/principal.webp",
+  "cenas": [
+    "/img/produtos/laguna/cena-1.webp",
+    "/img/produtos/laguna/cena-2.webp",
+    "/img/produtos/laguna/cena-3.webp"
+  ],
+  "descricao": [
+    "A Cuba de Sobrepor Porcê Laguna foi criada para quem deseja compor um ambiente moderno, sofisticado e com presença visual marcante. Seu formato quadrado traz personalidade ao espaço, destacando a bancada e deixando o banheiro mais elegante e estiloso.",
+    "Produzida em cerâmica de alta qualidade e acabamento esmaltado, a Cuba Laguna oferece resistência, brilho duradouro e fácil manutenção, perfeita para uso residencial e comercial. Seu design amplo e estruturado favorece tanto lavabos quanto banheiros completos, entregando funcionalidade com estética contemporânea.",
+    "Com dimensões equilibradas e excelente durabilidade, a Cuba Laguna se adapta a diferentes propostas de decoração, trazendo requinte sem perder praticidade. É a escolha ideal para quem procura um produto bonito, resistente e elegante."
+  ],
+  "caracteristicas": [
+    {
+      "titulo": "Design moderno e impactante",
+      "texto": "formato quadrado que adiciona personalidade ao ambiente."
+    },
+    {
+      "titulo": "Elegância para diversos estilos",
+      "texto": "combina com propostas contemporâneas, industriais ou clássicas."
+    },
+    {
+      "titulo": "Acabamento esmaltado resistente",
+      "texto": "brilho duradouro e superfície fácil de limpar."
+    },
+    {
+      "titulo": "Durabilidade para o dia a dia",
+      "texto": "cerâmica robusta, indicada para ambientes residenciais e comerciais."
+    },
+    {
+      "titulo": "Tamanho ideal para valorizar a bancada",
+      "texto": "peças equilibradas que unem estética e funcionalidade."
+    }
+  ],
+  "especificacoes": [
+    {
+      "nome": "Código",
+      "valor": "PCC3617A-BR"
+    },
+    {
+      "nome": "Material",
+      "valor": "Cerâmica"
+    },
+    {
+      "nome": "Acabamento",
+      "valor": "Esmaltado"
+    },
+    {
+      "nome": "Cor",
+      "valor": "Branco"
+    },
+    {
+      "nome": "Forma",
+      "valor": "Quadrada"
+    },
+    {
+      "nome": "Válvula indicada",
+      "valor": "1 1/4 polegadas"
+    },
+    {
+      "nome": "Inclui torneira",
+      "valor": "Não"
+    },
+    {
+      "nome": "Inclui válvula",
+      "valor": "Não"
+    },
+    {
+      "nome": "Indicação de Uso",
+      "valor": "Comercial; Residencial"
+    },
+    {
+      "nome": "Aplicação",
+      "valor": "Sobrepor"
+    },
+    {
+      "nome": "Instruções de Limpeza",
+      "valor": "Utilize pano macio, água e sabão neutro"
+    },
+    {
+      "nome": "Peso Bruto",
+      "valor": "8 kg"
+    },
+    {
+      "nome": "Peso Líquido",
+      "valor": "7 kg"
+    },
+    {
+      "nome": "Dimensões do Produto (C x A x L)",
+      "valor": "36 × 13 × 36 cm"
+    },
+    {
+      "nome": "Dimensões da Embalagem (C x A x L)",
+      "valor": "38 × 15 × 38 cm"
+    },
+    {
+      "nome": "Itens Inclusos",
+      "valor": "1 Cuba Porcelana"
+    },
+    {
+      "nome": "Garantia",
+      "valor": "12 meses contra defeitos de fabricação"
+    }
+  ],
+  "perguntas": [
+    {
+      "pergunta": "Qual tipo de válvula devo usar?",
+      "resposta": "O modelo indicado é a válvula de 1 1/4 polegada."
+    },
+    {
+      "pergunta": "O acabamento esmaltado risca ou mancha com facilidade?",
+      "resposta": "Não. Ele é resistente, fácil de limpar e mantém o brilho por muito tempo."
+    },
+    {
+      "pergunta": "Como devo limpar a cuba corretamente?",
+      "resposta": "Use pano macio, água e sabão neutro, garantindo cuidado e preservação do acabamento."
+    },
+    {
+      "pergunta": "A Cuba Porcê Laguna acompanha torneira?",
+      "resposta": "Não. A cuba não acompanha torneira."
+    },
+    {
+      "pergunta": "Acompanha válvula ou kit de instalação?",
+      "resposta": "Não. A válvula e o kit de instalação não estão inclusos. <div id=\""
+    }
+  ],
+  "webcontinentalUrl": "",
+  "marketplaces": [],
+  "provisorio": false,
+  "ordem": 9
+}

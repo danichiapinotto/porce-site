@@ -1,0 +1,162 @@
+{
+  "nome": "Munise Preta",
+  "nomeCompleto": "Torneira de Cozinha Monocomando Gourmet Flexível Munise Preta",
+  "linha": "munise",
+  "acabamento": "Preta",
+  "modelo": "PTM35ZC50A-PT",
+  "codigoWebcontinental": "TO1360010200201121",
+  "imagem": "/img/produtos/munise-preta/principal.webp",
+  "cenas": [
+    "/img/produtos/munise-preta/cena-1.webp",
+    "/img/produtos/munise-preta/cena-2.webp",
+    "/img/produtos/munise-preta/cena-3.webp",
+    "/img/produtos/munise-preta/cena-4.webp"
+  ],
+  "descricao": [
+    "A Torneira Monocomando Porcê foi desenvolvida para quem busca design moderno, funcionalidade e eficiência em um único produto. Com linhas elegantes e acabamento sofisticado, ela valoriza a cozinha e transforma a bancada em um ambiente mais contemporâneo e organizado.",
+    "Seu sistema misturador permite o uso de água quente e fria, oferecendo mais conforto no preparo de alimentos e na lavagem de louças. Além disso, é possível utilizá-la apenas com água fria, tornando-a versátil para diferentes tipos de instalação.",
+    "Produzida com corpo em metal e bico em ABS resistente, a torneira une durabilidade, leveza e excelente acabamento. A combinação de tecnologia, mobilidade e controle preciso faz dela a escolha ideal para cozinhas residenciais modernas."
+  ],
+  "caracteristicas": [
+    {
+      "titulo": "Design moderno que valoriza a cozinha",
+      "texto": "Visual sofisticado que combina com diferentes estilos de bancada, do clássico ao contemporâneo."
+    },
+    {
+      "titulo": "Sistema monocomando",
+      "texto": "Controle fácil e preciso da vazão e temperatura em um único comando, trazendo mais praticidade no dia a dia."
+    },
+    {
+      "titulo": "Misturador de água quente e fria",
+      "texto": "Permite ajuste ideal da temperatura, com possibilidade de uso apenas com água fria (com adaptador “T”)."
+    },
+    {
+      "titulo": "Corpo em metal com bico em ABS resistente",
+      "texto": "Estrutura robusta com leveza e acabamento de alta qualidade."
+    },
+    {
+      "titulo": "Bica giratória 360°",
+      "texto": "Maior mobilidade para lavar louças grandes, panelas e alimentos com facilidade."
+    },
+    {
+      "titulo": "Spray com duas funções",
+      "texto": "jato e ducha"
+    },
+    {
+      "titulo": "Alternância rápida entre jato concentrado e ducha, ideal para enxágue eficiente.",
+      "texto": ""
+    },
+    {
+      "titulo": "Arejador integrado",
+      "texto": "Reduz respingos e contribui para economia de água, proporcionando fluxo mais uniforme."
+    },
+    {
+      "titulo": "Cartucho cerâmico de alta durabilidade",
+      "texto": "Vedação eficiente que evita vazamentos e garante longa vida útil."
+    },
+    {
+      "titulo": "Compatível com pressão de 20 a 80 mca",
+      "texto": "Atende diferentes sistemas hidráulicos com excelente desempenho."
+    },
+    {
+      "titulo": "Instalação em bancada com furação padrão 35 mm (3,5 cm)",
+      "texto": "Instalação prática e compatível com o padrão de mercado."
+    }
+  ],
+  "especificacoes": [
+    {
+      "nome": "Cor",
+      "valor": "Preto"
+    },
+    {
+      "nome": "Material Principal",
+      "valor": "Corpo em zinco com interior em latão"
+    },
+    {
+      "nome": "Acabamento",
+      "valor": "Cromado"
+    },
+    {
+      "nome": "Pressão",
+      "valor": "0,2 MPa a 0,8 MPa"
+    },
+    {
+      "nome": "Misturador",
+      "valor": "Sim (Água Quente e Fria)"
+    },
+    {
+      "nome": "Sistema",
+      "valor": "Monocomando"
+    },
+    {
+      "nome": "Bica Giratória",
+      "valor": "Sim"
+    },
+    {
+      "nome": "Arejador",
+      "valor": "Plástico"
+    },
+    {
+      "nome": "Spray",
+      "valor": "Plástico"
+    },
+    {
+      "nome": "Cartucho Cerâmico",
+      "valor": "Cartucho cerâmico 35 mm"
+    },
+    {
+      "nome": "Aplicação",
+      "valor": "Cozinha"
+    },
+    {
+      "nome": "Instalação",
+      "valor": "Bancada"
+    },
+    {
+      "nome": "Furo da Bancada",
+      "valor": "33 mm a 35 mm"
+    },
+    {
+      "nome": "Conexão de Entrada",
+      "valor": "1/2"
+    },
+    {
+      "nome": "Dimensões",
+      "valor": "55 x 30.7 x 6.5"
+    },
+    {
+      "nome": "Itens Inclusos",
+      "valor": "2 peças de mangueira de 50 cm"
+    },
+    {
+      "nome": "Garantia",
+      "valor": "3 meses"
+    }
+  ],
+  "perguntas": [
+    {
+      "pergunta": "A torneira vem completa para instalação?",
+      "resposta": "Sim. A torneira inclui todos os itens necessários para instalação."
+    },
+    {
+      "pergunta": "Posso usar sem água quente?",
+      "resposta": "Sim. É possível utilizar apenas água fria, sendo necessário instalar um adaptador “T” para essa finalidade."
+    },
+    {
+      "pergunta": "Qual a vantagem do sistema monocomando?",
+      "resposta": "O sistema monocomando oferece maior praticidade e economia de espaço, permitindo controlar temperatura e vazão em um único comando."
+    },
+    {
+      "pergunta": "A bica giratória facilita o uso no dia a dia?",
+      "resposta": "Sim. A rotação 360° proporciona mais mobilidade e alcance, facilitando a limpeza da pia e o manuseio de utensílios grandes."
+    },
+    {
+      "pergunta": "O arejador realmente ajuda a economizar água?",
+      "resposta": "Sim. O arejador mistura ar ao fluxo de água, reduzindo respingos e contribuindo para uma utilização mais econômica. <div id=\""
+    }
+  ],
+  "webcontinentalUrl": "",
+  "marketplaces": [],
+  "provisorio": false,
+  "ordem": 5
+}

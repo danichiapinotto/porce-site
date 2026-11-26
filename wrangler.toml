@@ -2,7 +2,7 @@
 # Staging (padrão): npm run deploy:staging  -> porce-staging.<conta>.workers.dev
 # Produção:         npm run deploy:production
 name = "porce-staging"
-main = "worker/index.ts"
+main = "functions/cloudflare/worker.ts"
 compatibility_date = "2026-10-01"
 workers_dev = true
 
@@ -11,11 +11,15 @@ directory = "./dist/client"
 binding = "ASSETS"
 not_found_handling = "404-page"
 html_handling = "auto-trailing-slash"
-# O Worker roda antes dos arquivos: aplica a senha (Basic Auth), o X-Robots-Tag e o endpoint /api/contato.
+# O Worker roda antes dos arquivos: senha (Basic Auth), X-Robots-Tag, /api/contato e /api/eventos.
 run_worker_first = true
 
 [vars]
 SITE_ENV = "staging"
+# Sistema de rastreamento da Porcê (cópia do da Gallant). Vazio = /api/eventos responde sem repassar.
+EVENTOS_ORIGEM = ""
+# Destino dos formulários (fase 1 só registra no log: npx wrangler tail porce-staging)
+CONTACT_TO = ""
 
 [observability]
 enabled = true

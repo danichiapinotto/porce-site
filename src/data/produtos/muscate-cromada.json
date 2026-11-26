@@ -1,0 +1,142 @@
+{
+  "nome": "Muscate Cromada",
+  "nomeCompleto": "Torneira de Banheiro Muscate Cromada",
+  "linha": "muscate",
+  "acabamento": "Cromada",
+  "modelo": "PTM35BRBA-CM",
+  "codigoWebcontinental": "TO1360020300201141",
+  "imagem": "/img/produtos/muscate-cromada/principal.webp",
+  "cenas": [
+    "/img/produtos/muscate-cromada/cena-1.webp",
+    "/img/produtos/muscate-cromada/cena-2.webp"
+  ],
+  "descricao": [
+    "A Torneira para Banheiro Porcê é a escolha ideal para quem busca modernidade, elegância e funcionalidade em lavabos e banheiros residenciais. Com acabamento em pintura preta, ela adiciona personalidade ao ambiente e combina perfeitamente com projetos contemporâneos. Seu design compacto para instalação em bancada valoriza a estética da pia. Fabricada em zinco com acabamento resistente, é uma opção durável e de fácil manutenção. Com linhas minimalistas e visual sofisticado, essa torneira transforma a rotina em uma experiência mais confortável e organizada, trazendo equilíbrio entre desempenho e estilo."
+  ],
+  "caracteristicas": [
+    {
+      "titulo": "Acabamento preto sofisticado",
+      "texto": "Visual moderno que valoriza lavabos e banheiros com um toque contemporâneo."
+    },
+    {
+      "titulo": "Controle fácil e preciso da vazão em um único movimento, proporcionando praticidade no dia a dia.",
+      "texto": "Estrutura resistente em zinco"
+    },
+    {
+      "titulo": "Material durável com acabamento em pintura preta, garantindo resistência e boa vida útil.",
+      "texto": "Fácil limpeza e manutenção"
+    },
+    {
+      "titulo": "Superfície que facilita a higienização, evitando acúmulo de manchas e sujeiras.",
+      "texto": "Design compacto para bancada"
+    },
+    {
+      "titulo": "Ideal para pias de banheiro e lavabos residenciais, trazendo elegância sem ocupar muito espaço.",
+      "texto": "Cartucho cerâmico de alta durabilidade"
+    },
+    {
+      "titulo": "Vedação eficiente que ajuda a evitar vazamentos e garante funcionamento suave.",
+      "texto": ""
+    }
+  ],
+  "especificacoes": [
+    {
+      "nome": "Cor",
+      "valor": "Cromado"
+    },
+    {
+      "nome": "Material Principal",
+      "valor": "Zinco"
+    },
+    {
+      "nome": "Acabamento",
+      "valor": "Pintura preta"
+    },
+    {
+      "nome": "Pressão",
+      "valor": "0,2 MPa a 0,8 MPa"
+    },
+    {
+      "nome": "Misturador",
+      "valor": "Não (apenas água fria)"
+    },
+    {
+      "nome": "Bica Giratória",
+      "valor": "Não"
+    },
+    {
+      "nome": "Arejador",
+      "valor": "Plástico"
+    },
+    {
+      "nome": "Spray",
+      "valor": "Não"
+    },
+    {
+      "nome": "Cartucho Cerâmico",
+      "valor": "Cartucho cerâmico"
+    },
+    {
+      "nome": "Extensível (Pull-Out)",
+      "valor": "Não"
+    },
+    {
+      "nome": "Entrada para Filtro",
+      "valor": "Não"
+    },
+    {
+      "nome": "Aplicação",
+      "valor": "Banheiro"
+    },
+    {
+      "nome": "Instalação",
+      "valor": "Bancada"
+    },
+    {
+      "nome": "Furo da Bancada",
+      "valor": "25 mm"
+    },
+    {
+      "nome": "Conexão de Entrada",
+      "valor": "1/2"
+    },
+    {
+      "nome": "Dimensões",
+      "valor": "25 x 19 x 6"
+    },
+    {
+      "nome": "Itens Inclusos",
+      "valor": "Não"
+    },
+    {
+      "nome": "Garantia",
+      "valor": "3 meses"
+    }
+  ],
+  "perguntas": [
+    {
+      "pergunta": "Ela pode ser instalada em qualquer bancada?",
+      "resposta": "Sim, desde que a furação seja de 25 mm e a conexão de entrada seja padrão 1/2."
+    },
+    {
+      "pergunta": "O material é resistente?",
+      "resposta": "Sim. É fabricada em zinco com acabamento em pintura preta, oferecendo resistência para uso diário."
+    },
+    {
+      "pergunta": "Possui sistema anti-vazamento?",
+      "resposta": "Sim. Conta com cartucho cerâmico que proporciona vedação eficiente e maior durabilidade."
+    },
+    {
+      "pergunta": "A torneira possui bica giratória?",
+      "resposta": "Não. A bica é fixa, garantindo design compacto e funcional."
+    },
+    {
+      "pergunta": "Essa torneira é para água quente e fria?",
+      "resposta": "Não. Este modelo é exclusivo para uso com água fria. <div id=\""
+    }
+  ],
+  "webcontinentalUrl": "",
+  "marketplaces": [],
+  "provisorio": false,
+  "ordem": 8
+}

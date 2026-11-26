@@ -1,0 +1,160 @@
+{
+  "atualizadoEm": "2026-11-26T18:40:16.694Z",
+  "observacao": "Gerado por scripts/sync-vtex.ts no build.",
+  "produtos": {
+    "VA2240090202003111": {
+      "preco": 1635.23,
+      "precoDe": null,
+      "disponivel": true,
+      "url": "https://www.webcontinental.com.br/va2240090202003111/p",
+      "fonte": "vtex"
+    },
+    "VA2240090202005112": {
+      "preco": 1407.95,
+      "precoDe": null,
+      "disponivel": true,
+      "url": "https://www.webcontinental.com.br/va2240090202005112/p",
+      "fonte": "vtex"
+    },
+    "VA2240090202005111": {
+      "preco": 1498.86,
+      "precoDe": null,
+      "disponivel": true,
+      "url": "https://www.webcontinental.com.br/va2240090202005111/p",
+      "fonte": "vtex"
+    },
+    "TO1360010200201123": {
+      "preco": 500,
+      "precoDe": null,
+      "disponivel": true,
+      "url": "https://www.webcontinental.com.br/to1360010200201123/p",
+      "fonte": "vtex"
+    },
+    "TO1360010200201122": {
+      "preco": 123.86,
+      "precoDe": null,
+      "disponivel": true,
+      "url": "https://www.webcontinental.com.br/to1360010200201122/p",
+      "fonte": "vtex"
+    },
+    "TO1360010200201142": {
+      "preco": 101.14,
+      "precoDe": null,
+      "disponivel": true,
+      "url": "https://www.webcontinental.com.br/to1360010200201142/p",
+      "fonte": "vtex"
+    },
+    "TO1360010200201141": {
+      "preco": 112.5,
+      "precoDe": null,
+      "disponivel": true,
+      "url": "https://www.webcontinental.com.br/to1360010200201141/p",
+      "fonte": "vtex"
+    },
+    "TO1360020300201141": {
+      "preco": 52.34,
+      "precoDe": 55.68,
+      "disponivel": true,
+      "url": "https://www.webcontinental.com.br/to1360020300201141/p",
+      "fonte": "vtex"
+    },
+    "TO1360020300201121": {
+      "preco": 52.34,
+      "precoDe": 55.68,
+      "disponivel": true,
+      "url": "https://www.webcontinental.com.br/to1360020300201121/p",
+      "fonte": "vtex"
+    },
+    "TO1360010200201121": {
+      "preco": 191.21,
+      "precoDe": 203.41,
+      "disponivel": true,
+      "url": "https://www.webcontinental.com.br/to1360010200201121/p",
+      "fonte": "vtex"
+    },
+    "TO1360010200201131": {
+      "preco": 191.21,
+      "precoDe": 203.41,
+      "disponivel": true,
+      "url": "https://www.webcontinental.com.br/torneira-de-cozinha-monocomando-gourmet-flexivel-munise-cromada-ptm35zc50a-cm-to1360010200201131/p",
+      "fonte": "vtex"
+    },
+    "CC2240200200120301": {
+      "preco": 176.25,
+      "precoDe": 187.5,
+      "disponivel": true,
+      "url": "https://www.webcontinental.com.br/cuba-de-sobrepor-porce-aura-pcc3620a-br-cc2240200200120301/p",
+      "fonte": "vtex"
+    },
+    "CC2240400200120301": {
+      "preco": 212.57,
+      "precoDe": 226.14,
+      "disponivel": true,
+      "url": "https://www.webcontinental.com.br/cuba-de-sobrepor-porce-laguna-pcc3617a-br-cc2240400200120301/p",
+      "fonte": "vtex"
+    },
+    "CC2240300200120301": {
+      "preco": 159.15,
+      "precoDe": 169.31,
+      "disponivel": true,
+      "url": "https://www.webcontinental.com.br/cuba-de-sobrepor-porce-essenza-pcc3217a-br-cc2240300200120301/p",
+      "fonte": "vtex"
+    },
+    "CC2240100200120301": {
+      "preco": 212.57,
+      "precoDe": 226.14,
+      "disponivel": true,
+      "url": "https://www.webcontinental.com.br/cuba-de-sobrepor-porce-serena-pcc4025a-br-cc2240100200120301/p",
+      "fonte": "vtex"
+    },
+    "VA2240050202003111": {
+      "preco": 828.41,
+      "precoDe": null,
+      "disponivel": false,
+      "url": "https://www.webcontinental.com.br/va2240050202003111/p",
+      "fonte": "vtex"
+    },
+    "VA2240020302002112": {
+      "preco": 539,
+      "precoDe": null,
+      "disponivel": false,
+      "url": "https://www.webcontinental.com.br/vaso-sanitario-e-caixa-acoplada-porce-virtus-pvs40dpsfa-br-va2240020302002112/p",
+      "fonte": "vtex"
+    },
+    "VA2240060302002111": {
+      "preco": 578.41,
+      "precoDe": null,
+      "disponivel": false,
+      "url": "https://www.webcontinental.com.br/vaso-sanitario-e-caixa-acoplada-porce-plenus-2-volumes-pvs34dpwda-br-va2240060302002111/p",
+      "fonte": "vtex"
+    },
+    "VA2240020202002116": {
+      "preco": 1271.59,
+      "precoDe": null,
+      "disponivel": false,
+      "url": "https://www.webcontinental.com.br/vaso-sanitario-monobloco-porce-supremus-marmore-pvs53mbsfb-br-va2240020202002116/p",
+      "fonte": "vtex"
+    },
+    "VA2240020202002115": {
+      "preco": 885.23,
+      "precoDe": null,
+      "disponivel": false,
+      "url": "https://www.webcontinental.com.br/vaso-sanitario-monobloco-porce-supremus-branco-pvs53mbsfa-br-va2240020202002115/p",
+      "fonte": "vtex"
+    },
+    "VA2240020202002112": {
+      "preco": 664.77,
+      "precoDe": null,
+      "disponivel": false,
+      "url": "https://www.webcontinental.com.br/vaso-sanitario-monobloco-porce-abstratus-privada-com-assento-branco-pvs42mbsfa-br-va2240020202002112/p",
+      "fonte": "vtex"
+    },
+    "VA2240020202002111": {
+      "preco": 680.68,
+      "precoDe": null,
+      "disponivel": false,
+      "url": "https://www.webcontinental.com.br/vaso-sanitario-monobloco-porce-maximus-privada-com-assento-branco-pvs50mbsfa-br-va2240020202002111/p",
+      "fonte": "vtex"
+    }
+  }
+}

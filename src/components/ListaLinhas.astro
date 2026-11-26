@@ -1,0 +1,72 @@
+---
+/**
+ * Lista de linhas por ambiente. No desktop: linhas grandes com efeito ao passar o mouse
+ * (a capa ao lado mostra a peça, ver CapaLinhas.astro). Abaixo de 760 px: cards com foto, nome e nº de peças.
+ */
+import Img from './Img.astro';
+import { pecas, type Linha } from '../lib/dados';
+import { urlLinha } from '../lib/links';
+
+interface Grupo { slug: string; nome: string; contagem: string; linhas: Linha[] }
+interface Props { grupos: Grupo[]; cabecalhoGrupo?: boolean }
+const { grupos, cabecalhoGrupo = true } = Astro.props;
+---
+{grupos.map((g) => (
+  <section id={`grupo-${g.slug}`} class="grupo" aria-label={g.nome}>
+    {cabecalhoGrupo && (
+      <div class="topo rotulo">
+        <a href={`/${g.slug}/`}>/{g.nome.toUpperCase()}</a>
+        <span>{g.contagem}</span>
+      </div>
+    )}
+    <ul class="lista">
+      {g.linhas.map((l) => (
+        <li>
+          <a href={urlLinha(l.slug)} class="item" data-capa={l.slug}>
+            <span class="num">{l.num}</span>
+            <span class="foto fundo-peca" aria-hidden="true"><Img src={l.imagem} alt="" sizes="(max-width: 759px) 45vw, 1px" class="img-peca" /></span>
+            <span class="nomes">
+              <span class="nome">/{l.nome.toUpperCase()}</span>
+              <span class="cat">{l.categoria}</span>
+            </span>
+            <span class="acao">
+              <span class="entrar">ENTRAR →</span>
+              <span class="qtd">{pecas(l.produtos.length).toUpperCase()}</span>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+))}
+
+<style>
+  .grupo { padding: 24px var(--gutter) 56px; scroll-margin-top: 72px; }
+  .topo { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-bottom: 14px; }
+  .topo a:hover { color: #FFFFFF; }
+  .lista { list-style: none; margin: 0; padding: 0; }
+  .item { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; align-items: center; gap: 20px; width: 100%; padding: 18px 0; border-top: 1px solid var(--linha-sobre-azul); transition: padding .35s var(--ease-out), background .35s; }
+  .item:hover, .item:focus-visible { padding-left: 16px; padding-right: 16px; background: var(--azul-hover); text-decoration: none; }
+  .item:focus-visible { outline-offset: -3px; }
+  .num { font-family: var(--fonte-mono); font-size: 13px; color: var(--texto-sobre-azul); transition: color .3s; }
+  .item:hover .num, .item:focus-visible .num { color: #FFFFFF; }
+  .foto { display: none; }
+  .nomes { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 24px; min-width: 0; }
+  .nome { font-size: clamp(30px, 3.8vw, 60px); font-weight: 800; letter-spacing: -.04em; line-height: 1.05; overflow-wrap: anywhere; min-width: 0; }
+  .cat { font-size: 15px; color: var(--texto-sobre-azul); }
+  .acao { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; font-family: var(--fonte-mono); font-size: 12px; letter-spacing: .08em; white-space: nowrap; }
+  .entrar { font-weight: 600; }
+  .qtd { color: var(--texto-sobre-azul); }
+
+  /* Celular: cards com foto, nome e número de peças (substitui o efeito de passar o mouse) */
+  @media (max-width: 759px) {
+    .grupo { padding-bottom: 40px; }
+    .lista { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 12px; }
+    .item, .item:hover, .item:focus-visible { display: flex; flex-direction: column; align-items: stretch; gap: 10px; padding: 0; border-top: 0; background: none; }
+    .num, .cat, .entrar { display: none; }
+    .foto { display: flex; aspect-ratio: 1; border-radius: var(--raio-2xl); overflow: hidden; }
+    .nomes { flex-direction: column; gap: 2px; }
+    .nome { font-size: 20px; letter-spacing: -.02em; overflow-wrap: normal; word-break: normal; hyphens: none; }
+    .acao { align-items: flex-start; font-size: 11px; }
+  }
+</style>

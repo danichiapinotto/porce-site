@@ -1,132 +1,94 @@
 # Site Porcê
 
-Site institucional da Porcê (porce.com.br): louças e metais para banheiros, cozinhas e lavanderias, do Grupo Webcontinental.
+Novo site da Porcê (www.porce.com.br): louças e metais para banheiro e cozinha, do Grupo Webcontinental. Substitui o WordPress atual.
 
-- **Stack:** Astro (páginas estáticas) + TypeScript + CSS com variáveis. Blog em MDX.
-- **Admin:** Keystatic em `/keystatic` (produtos, linhas, ambientes, acabamentos, lojas, posts e categorias).
-- **Hospedagem:** Cloudflare Workers + Static Assets. Repositório: `github.com/danichiapinotto/porce-site` (provisório; depois transferir para a organização do Grupo Webcontinental).
-- **Fase atual:** aprovação interna, protegida por senha e fora do Google.
+- **Stack:**
+  - Astro com páginas 100% estáticas, TypeScript e CSS com variáveis;
+  - blog em MDX;
+  - admin **Keystatic** em `/keystatic`.
+- **Referência aprovada:** `Porce Colecao v2.dc.html`, fora deste repositório.
+- **Compra:** na Webcontinental. O site não tem carrinho. Preço, disponibilidade e link de cada produto vêm da API pública da Webcontinental a cada build.
+- **Hospedagem:**
+  - fase 1: Cloudflare (Worker `porce-staging`, protegido e fora do Google);
+  - fase 2: AWS da Webcontinental (S3 + CloudFront + Lambda), ver [infra/aws/README.md](infra/aws/README.md).
+- **Rastreamento:** [TRACKING.md](TRACKING.md). A API de Conversões roda no projeto `traqueamento-api-porce` no Cloudflare.
 
 ## Comandos
 
 | Comando | O que faz |
 |---|---|
-| `npm install` | Instala as dependências (uma vez). Requer Node 22.23+ |
-| `npm run dev` | Site + admin em http://localhost:4321 (admin em `/keystatic`, salva direto nos arquivos). Formulários e senha não rodam aqui. |
-| `npm run preview` | Build de staging + Worker local em http://localhost:8787 (testa senha, formulários e cabeçalhos) |
-| `npm run deploy:staging` | Publica em `porce-staging.danichiapinotto.workers.dev` |
-| `npm run deploy:production` | Publica o worker `porce` de produção (ver checklist) |
+| `npm install` | Instala as dependências. Requer Node 22.23 ou mais novo |
+| `npm run dev` | Site e admin em http://localhost:4321 (admin em `/keystatic`, salva direto nos arquivos) |
+| `npm run build` | Build de staging: preços, redirecionamentos, imagens e `astro build` |
+| `npm run build:production` | Build indexável (sitemap, canonical, robots liberado) |
+| `npm run sync:precos` | Só atualiza `src/data/precos.json` pela API da Webcontinental |
+| `npm run preview` | Build de staging + Worker local em http://localhost:8787 (senha, formulários, `/api/eventos`) |
+| `npm run deploy:staging` | Publica no Worker `porce-staging`. Precisa de `npx wrangler login` |
+| `npm run build:lambda` | Empacota `/api/*` para a AWS Lambda em `dist-lambda/index.mjs` |
 
-Primeira vez: `npx wrangler login`.
+**Build diário:** os preços só mudam no build. Agende um build por dia. Na fase 1, use um Cron Trigger ou um GitHub Action que rode `npm run deploy:staging`; na fase 2, o pipeline da TI.
 
-## Começar em outro computador
-
-1. Instale o **Node 22** (nodejs.org, versão LTS), o **Git** e o **GitHub CLI** (cli.github.com).
-2. No terminal (no VS Code: **Terminal → New Terminal**):
-   ```bash
-   gh auth login
-   gh repo clone danichiapinotto/porce-site Porcê
-   cd Porcê
-   npm install
-   npm run dev
-   ```
-3. Abra http://localhost:4321 (site) e http://localhost:4321/keystatic (admin).
-4. Para publicar no staging: `npx wrangler login` (uma vez) e `npm run deploy:staging`.
-5. Sincronize os computadores com `git pull` ao começar e `git push` ao terminar.
-
-Confira a versão do Node com `node -v`: precisa ser 22.23 ou maior. A senha do staging não fica no repositório.
-
-## Admin (Keystatic)
-
-### No ar (Keystatic Cloud)
-
-Quem edita entra em `https://<site>/keystatic` (passa pela senha do staging) e faz login com o e-mail no Keystatic Cloud. Ao **Salvar**, o Keystatic grava a alteração no GitHub (branch `main`), e o Cloudflare Workers Builds refaz e publica o site em 1 a 2 minutos.
-
-Configuração (uma vez):
-
-1. **Keystatic Cloud:** em https://keystatic.cloud, entre com o GitHub, crie uma equipe e um projeto, e conecte o repositório `danichiapinotto/porce-site`. Convide os editores por e-mail (até 3 no plano gratuito).
-2. Em `keystatic.config.ts`, preencha `KEYSTATIC_CLOUD_PROJECT = 'equipe/projeto'`, faça commit e push.
-3. **Deploy automático:** no painel Cloudflare, em **Workers & Pages → porce-staging → Settings → Builds → Connect**, escolha o GitHub e o repositório `porce-site`, branch `main`, com:
-   - Build command: `npm run build:staging`
-   - Deploy command: `npx wrangler deploy`
-
-Enquanto `KEYSTATIC_CLOUD_PROJECT` estiver vazio, o admin só salva no `npm run dev` (modo local).
-
-### No computador (modo local)
-
-`npm run dev` → http://localhost:4321/keystatic. As alterações vão direto para os arquivos. Depois, `git commit` e `git push` (com o deploy automático ligado) ou `npm run deploy:staging`.
-
-## Onde fica cada conteúdo
+## Estrutura
 
 ```
 src/data/
-  produtos/<id>.json        peças: linha, ambiente, fotos por acabamento, links de compra
-  linhas/<slug>.json        linhas: descrição, imagem, acabamentos, ficha técnica, bloco CAD
-  ambientes/<slug>.json     Banheiro, Cozinha, Lavanderia
-  acabamentos/<slug>.json   Cromado, Preto fosco, Dourado escovado (cor da amostra)
-  lojas/<slug>.json         Webcontinental + marketplaces (logo e link da vitrine)
-  categorias/<slug>.json    categorias do blog
-src/content/blog/<slug>.mdx posts
-public/img/<tipo>/<slug>/   imagens enviadas pelo admin (webp de preferência)
-public/docs/<slug>/         fichas técnicas (PDF) e blocos CAD (DWG)
+  linhas/<slug>.json        linha: ambiente, categoria, nome completo, ficha técnica e CAD
+  produtos/<slug>.json      peça: linha, acabamento, código Webcontinental, fotos, descrição,
+                            características, especificações, dúvidas frequentes
+  precos.json               gerado no build (scripts/sync-vtex.ts): preço, preço "de", disponível, link
+  ambientes/, categorias/, lojas/
+src/content/blog/*.mdx      posts (<ProdutoCitado id="..."/> mostra o card da peça)
+src/content/paginas/        Política de Privacidade (editável no admin)
+src/pages/                  /, /[ambiente]/, /linhas/[slug]/, /produtos/[slug]/, /blog/…, /arquitetos/,
+                            /contato/, /onde-comprar/, /politica-de-privacidade/, 404
+src/scripts/                rastreamento.ts (consentimento e tags), origem.ts (UTM e cliques),
+                            formularios.ts, ficha.ts
+functions/core/             lógica de /api/contato e /api/eventos, sem dependência de plataforma
+functions/cloudflare/       adaptador da fase 1 (Worker)
+functions/aws/              adaptador da fase 2 (Lambda + SES)
+scripts/                    build, sync-vtex, imagens (avif/webp responsivos), redirects, importar-referencia
+infra/aws/                  passo a passo da TI, CloudFront Function, publicação e checklist de troca
+redirects.csv               lista de redirecionamentos do site antigo (fonte única)
 ```
 
-O nome do arquivo é o ID/endereço. Exemplo: `linhas/imperius.json` vira `/linhas/imperius/`. O campo **Ordem** define a sequência no site (o menor aparece primeiro).
+## Admin (Keystatic)
 
-Código: `src/components/` (interface), `src/pages/` (rotas), `src/lib/` (regras de compra/UTM, SEO, leitura dos dados), `src/styles/tokens.css` (cores e fontes), `worker/index.ts` (senha, `noindex`, formulários). A referência aprovada fica em `_referencia/`.
+- **Quem edita:** cada editor entra com o próprio login (e-mail) no **Keystatic Cloud**, sem conta GitHub. O plano gratuito tem até 3 editores.
+- **Publicação:** ao salvar, o Keystatic grava no GitHub e o deploy automático publica em 1 a 2 minutos.
 
-### Regra do botão de compra (automática)
+**Configuração (uma vez)**
+1. Em https://keystatic.cloud, crie a equipe e o projeto, conecte o repositório e convide os editores por e-mail.
+2. Preencha `KEYSTATIC_CLOUD_PROJECT` em `keystatic.config.ts`, faça commit e push.
+3. Deploy automático da fase 1: no Cloudflare, abra Workers → `porce-staging` → Settings → Builds e conecte o repositório. Build: `npm run build:staging`. Deploy: `npx wrangler deploy`.
+4. Fase 2: o admin continua no Worker da Cloudflare. Um GitHub Action no push da `main` publica o site na AWS (ver `infra/aws/README.md`).
 
-1. Com o **link do produto na Webcontinental** preenchido, o botão principal é "Comprar na Webcontinental ↗".
-2. Sem ele, o primeiro marketplace com link de produto vira o principal ("Comprar no Mercado Livre ↗").
-3. Sem nenhum link de produto, o botão leva à vitrine Porcê na Webcontinental (cadastro da loja).
-4. Em "Também em", um marketplace sem link de produto aponta para a vitrine Porcê daquela loja.
-
-Todo link externo abre em nova aba com `rel="noopener"` e UTM `utm_source=porce&utm_medium=site&utm_campaign=<pagina>`.
-
-### Posts
-
-No admin, em **Posts → Adicionar**. Cada título de seção ("Heading 2") entra no índice lateral. Para citar uma peça, use **+ → Produto citado** e escolha o produto. Marque **Rascunho** para não publicar. O post mais recente vira o "Destaque" do blog, e os 3 mais recentes aparecem na Home.
-
-## Conteúdo provisório
-
-Itens com **Conteúdo provisório** marcado exibem o selo magenta no site. Ainda falta:
-
-- O texto de 6 dos 7 posts (só o de acabamentos é final).
-- A Política de Privacidade e o texto do cadastro de arquitetos (`src/pages/`).
-- Fotos das linhas e dos produtos: as atuais têm cerca de 200 px. O ideal é ter pelo menos 1200 px de largura.
-- Fichas técnicas (PDFs de exemplo) e blocos CAD.
-- Links das lojas: todas apontam para a vitrine da Webcontinental.
-
-## Proteção e buscadores (staging)
-
-Com `PUBLIC_SITE_ENV=staging`, o site sai com `noindex` nas páginas, `robots.txt` com `Disallow: /`, cabeçalho `X-Robots-Tag` e nenhum sitemap. O admin `/keystatic` nunca é indexado.
-
-**Senha (Basic Auth):** ativa quando os secrets existem.
-
-```bash
-npx wrangler secret put BASIC_AUTH_USER
-npx wrangler secret put BASIC_AUTH_PASS
-npx wrangler secret delete BASIC_AUTH_USER   # desativa
-```
-
-Para testar localmente, copie `.dev.vars.example` para `.dev.vars` e rode `npm run preview`.
-
-**Alternativa: Cloudflare Access (login por e-mail).** Em Zero Trust, vá em **Access → Applications → Self-hosted**, domínio `porce-staging.danichiapinotto.workers.dev`, política **Allow** com o e-mail de cada aprovador e **One-time PIN** habilitado. Nesse caso, apague os secrets de Basic Auth.
+**Regras de edição**
+- **Preço e disponibilidade:** não se editam no admin. Vêm da Webcontinental.
+- **Link de compra:** o campo "Link do produto na Webcontinental" é opcional. Vazio, usa o link oficial da API.
 
 ## Formulários
 
-Contato, newsletter e cadastro de arquitetos enviam para `POST /api/contato/` no Worker. Por enquanto **só registram no log** (`npx wrangler tail porce-staging`). Há um TODO em `worker/index.ts` para integrar o envio de e-mail (Resend, SendGrid ou Email Routing).
+`/api/contato` recebe contato, newsletter e cadastro de arquitetos.
+- **Proteções:** valida os campos, tem honeypot e limita a 5 envios por IP a cada 10 minutos.
+- **Destino:** envia para `CONTACT_TO`.
+  - Fase 1: só registra no log (`npx wrangler tail porce-staging`).
+  - Fase 2: Amazon SES.
+- **Newsletter:** a checkbox começa desmarcada. Marcada, grava `newsletter: true` e chama um adaptador vazio para a futura ferramenta de e-mail marketing (`functions/core/contato.ts`).
 
-## Checklist para ir a produção
+**Atenção:** `porce.com.br` não tem MX, SPF nem DMARC, então `criativo@porce.com.br` não recebe e-mail hoje. Defina `CONTACT_TO` com um endereço que funcione até a TI configurar o e-mail do domínio.
 
-1. Revisar e remover o conteúdo provisório.
-2. Preencher os links de produto e de vitrine das lojas.
-3. Integrar o envio de e-mail dos formulários.
-4. Transferir o repositório para a organização da empresa (GitHub → Settings → Transfer) e reconectar o Keystatic Cloud e o Workers Builds.
-5. Em `wrangler.toml` → `[env.production]`, configurar `routes` para `porce.com.br` (domínio na mesma conta Cloudflare).
-6. `npm run deploy:production`. Isso gera o build com `PUBLIC_SITE_ENV=production`, sem `noindex`, com `robots.txt` liberado e `sitemap-index.xml`. No Workers Builds, crie um segundo worker (`porce`) com build `npm run build:production`.
-7. Garantir que produção **não** tenha os secrets de Basic Auth (o admin `/keystatic` continua protegido pelo login do Keystatic Cloud).
-8. Redirecionar as URLs antigas do WordPress, se houver.
-9. Google Search Console: adicionar `porce.com.br` (verificação por DNS) e enviar `https://www.porce.com.br/sitemap-index.xml`.
-10. Validar no Rich Results Test (Article nos posts, Product nas linhas) e rodar o Lighthouse.
+## SEO
+
+- **`PUBLIC_SITE_ENV=staging`:**
+  - `noindex, nofollow` em todas as páginas;
+  - `robots.txt` com `Disallow: /`;
+  - `X-Robots-Tag` no Worker;
+  - sem sitemap.
+- **`production`:** `sitemap-index.xml`, `canonical`, Open Graph e os schemas `Organization`, `Product` (com oferta da Webcontinental), `Article`, `BreadcrumbList` e `FAQPage`.
+- **Redirecionamentos:** a fonte é o `redirects.csv`. O `scripts/redirects.mjs` gera `public/_redirects`, o mapa do Worker e o mapa da CloudFront Function. O WordPress antigo só tinha a home e duas páginas de exemplo.
+
+## Qualidade (medido em 26/11/2026)
+
+- **Lighthouse no celular:** Performance de 96 a 99, Acessibilidade 100, Boas práticas 100 e SEO 100. As páginas testadas foram Home, linha, ficha, artigo e contato.
+- **Layout:** de 360 px em diante sem rolagem lateral.
+- **Imagens:** avif e webp com `srcset`, dimensões definidas e `lazy` abaixo da primeira tela.

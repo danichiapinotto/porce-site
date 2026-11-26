@@ -1,104 +1,106 @@
 ---
 import Base from '../layouts/Base.astro';
-import Cabecalho from '../components/Cabecalho.astro';
-import SeloProvisorio from '../components/SeloProvisorio.astro';
-import { linhas, produtos } from '../lib/dados';
+import Img from '../components/Img.astro';
+import { grupos, pecas, type Linha } from '../lib/dados';
+import { DOCS_BASE_URL } from '../lib/site';
+import { urlLinha } from '../lib/links';
 
-const provisorio = linhas.some((l) => l.provisorio);
+/** Arquivo da linha: o enviado pelo admin ou, sem ele, DOCS_BASE_URL/<linha>-<tipo>. Vazio = "em breve". */
+const arquivo = (l: Linha, tipo: 'ficha' | 'cad') => {
+  const enviado = tipo === 'ficha' ? l.fichaTecnica : l.blocoCad;
+  if (enviado) return enviado;
+  if (!DOCS_BASE_URL) return '';
+  return `${DOCS_BASE_URL}/${l.slug}-${tipo === 'ficha' ? 'ficha-tecnica.pdf' : 'bloco-cad.dwg'}`;
+};
 ---
-<Base title="Para arquitetos e designers" description="Fichas técnicas e blocos CAD de cada peça para especificar Porcê nos seus projetos.">
-  <div class="container arq">
-    <Cabecalho
-      eyebrow="Para arquitetos e designers"
-      titulo="Downloads técnicos"
-      texto="Fichas técnicas e blocos CAD de cada peça para especificar Porcê nos seus projetos."
-    >
-      <SeloProvisorio slot="antes" ativo={provisorio} />
-    </Cabecalho>
+<Base title="Para arquitetos" description="Fichas técnicas e blocos CAD de cada peça para especificar Porcê nos seus projetos." pageType="arquitetos">
+  <section class="container abertura">
+    <span class="rotulo">Para arquitetos e designers</span>
+    <h1 class="titulo-pagina">Especifique<br />Porcê<span class="ponto">.</span></h1>
+    <p class="subtitulo-pagina">Fichas técnicas e blocos CAD de cada peça para especificar Porcê nos seus projetos.</p>
+  </section>
 
-    <section id="downloads" aria-labelledby="downloads-titulo" class="pilha" style="gap:20px">
-      <h2 class="sr-only" id="downloads-titulo">Arquivos por linha</h2>
-      <ul class="arq__grid">
-        {linhas.map((l) => {
-          const n = produtos.filter((p) => p.linha === l.slug).length;
-          return (
-            <li class="arq__card">
-              <img src={l.imagem} alt="" width="72" height="72" loading="lazy" decoding="async" />
-              <div class="arq__info">
-                <h3 class="arq__nome"><a href={`/linhas/${l.slug}/`}>Linha {l.nome}</a></h3>
-                <span class="arq__meta">{n} {n === 1 ? 'peça' : 'peças'}</span>
+  <section class="claro">
+    <div class="container conteudo">
+      {grupos.map((g) => (
+        <div class="grupo">
+          <div class="grupo-topo rotulo"><span>/{g.nome.toUpperCase()}</span><span>{g.contagem}</span></div>
+          {g.linhas.map((l) => {
+            const ficha = arquivo(l, 'ficha');
+            const cad = arquivo(l, 'cad');
+            return (
+              <div class="linha">
+                <span class="mini fundo-peca"><Img src={l.imagem} alt="" sizes="64px" class="img-peca" /></span>
+                <a href={urlLinha(l.slug)} class="nome">
+                  <span class="nome-linha">/{l.nome.toUpperCase()}</span>
+                  <span class="cat">{l.categoria} · <span class="nw">{pecas(l.produtos.length)}</span></span>
+                </a>
+                <span class="docs">
+                  {ficha ? <a href={ficha} target="_blank" rel="noopener" class="doc" download data-evento="file_download" data-arquivo="ficha" data-linha={l.slug}>Ficha técnica · PDF ↓</a> : <span class="doc em-breve">Ficha técnica · PDF · em breve</span>}
+                  {cad ? <a href={cad} target="_blank" rel="noopener" class="doc" download data-evento="file_download" data-arquivo="cad" data-linha={l.slug}>Bloco CAD · DWG ↓</a> : <span class="doc em-breve">Bloco CAD · DWG · em breve</span>}
+                </span>
               </div>
-              <div class="arq__arquivos">
-                {l.fichaTecnica
-                  ? <a class="btn btn--outline btn--sm" href={l.fichaTecnica} download>Ficha técnica (PDF)</a>
-                  : <span class="btn btn--outline btn--sm" aria-disabled="true">Ficha técnica em breve</span>}
-                {l.blocoCad
-                  ? <a class="btn btn--ghost btn--sm" href={l.blocoCad} download>Bloco CAD (DWG)</a>
-                  : <span class="btn btn--ghost btn--sm" aria-disabled="true">Bloco CAD em breve</span>}
-              </div>
-            </li>
-          );
-        })}
-      </ul>
-    </section>
-  </div>
+            );
+          })}
+        </div>
+      ))}
 
-  <section class="superficie cadastro" id="cadastro" aria-labelledby="cadastro-titulo">
-    <div class="container cadastro__grid">
-      <div class="pilha" style="gap:18px">
-        <span class="eyebrow">Cadastre-se</span>
-        <h2 class="titulo-2" id="cadastro-titulo">Receba as atualizações técnicas da Porcê</h2>
-        <p class="texto suave">Texto provisório. Cadastro para receber novas fichas técnicas e blocos CAD assim que forem publicados.</p>
-      </div>
-      <form class="cadastro__form" action="/api/contato/" method="post" data-form-api data-sucesso="Cadastro recebido. Obrigado!">
+      <form class="cadastro" action="/api/contato" method="post" data-form-api data-sucesso-id="arq-ok" novalidate={false}>
         <input type="hidden" name="tipo" value="arquiteto" />
-        <div class="hp" aria-hidden="true"><label>Não preencha <input type="text" name="site" tabindex="-1" autocomplete="off" /></label></div>
-        <div class="cadastro__linha">
-          <div class="campo">
-            <label for="aq-nome">Nome</label>
-            <input id="aq-nome" name="nome" type="text" placeholder="Seu nome" autocomplete="name" required />
-          </div>
-          <div class="campo">
-            <label for="aq-telefone">Telefone</label>
-            <input id="aq-telefone" name="telefone" type="tel" placeholder="(00) 00000-0000" autocomplete="tel" />
-          </div>
+        <div class="honeypot" aria-hidden="true"><label>Site <input type="text" name="site" tabindex="-1" autocomplete="off" /></label></div>
+        <div class="cad-topo">
+          <h2>Cadastro para arquitetos e designers</h2>
+          <p>Com o cadastro, você baixa as fichas técnicas e os blocos CAD de todas as linhas.</p>
         </div>
-        <div class="campo">
-          <label for="aq-email">E-mail</label>
-          <input id="aq-email" name="email" type="email" placeholder="voce@email.com" autocomplete="email" required />
+        <div class="campos">
+          <label class="campo">Nome<input name="nome" type="text" required autocomplete="name" /></label>
+          <label class="campo">E-mail profissional<input name="email" type="email" required autocomplete="email" /></label>
+          <label class="campo">Escritório ou CAU<input name="escritorio" type="text" required autocomplete="organization" /></label>
         </div>
-        <div class="cadastro__acoes">
-          <button type="submit" class="btn btn--primario btn--lg">Cadastrar</button>
-          <p class="form-status" data-form-status role="status" aria-live="polite"></p>
+        <div class="enviar">
+          <button type="submit" class="btn btn-azul">Cadastrar e liberar arquivos</button>
+          <span class="aviso">Usamos seus dados só para liberar os arquivos. Veja a <a href="/politica-de-privacidade/">Política de Privacidade</a>.</span>
         </div>
+        <p class="form-status" data-form-status role="status" aria-live="polite"></p>
       </form>
+      <div class="ok" id="arq-ok" hidden tabindex="-1">
+        <span class="ok-titulo">Cadastro recebido<span class="ponto">.</span></span>
+        <span class="ok-txt">Os arquivos de todas as linhas estão liberados para download.</span>
+      </div>
     </div>
   </section>
 </Base>
 
+<script>
+  import '../scripts/formularios';
+</script>
+
 <style>
-  .arq { padding-top: 64px; padding-bottom: 88px; display: flex; flex-direction: column; gap: 40px; }
-  .arq__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 520px), 1fr)); gap: 12px; }
-  .arq__card {
-    background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--raio-2xl);
-    padding: 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 20px;
-  }
-  .arq__card img { width: 72px; height: 72px; border-radius: var(--raio-lg); object-fit: cover; background: var(--placeholder); }
-  .arq__info { flex: 1; min-width: 140px; display: flex; flex-direction: column; gap: 2px; }
-  .arq__nome { font-size: 17px; font-weight: 700; }
-  .arq__nome a { color: var(--azul); }
-  .arq__meta { font-size: 13px; color: var(--texto-suave); }
-  .arq__arquivos { display: flex; flex-wrap: wrap; gap: 8px; }
-
-  .cadastro { border-top: 1px solid var(--borda); }
-  .cadastro__grid {
-    padding-top: 88px; padding-bottom: 88px;
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 56px;
-  }
-  .cadastro__form { display: flex; flex-direction: column; gap: 22px; }
-  .cadastro__linha { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 22px; }
-  .cadastro__acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
-  @media (max-width: 720px) { .cadastro__grid { padding-top: 64px; padding-bottom: 64px; gap: 40px; } }
+  .conteudo { padding-top: 64px; padding-bottom: 88px; display: flex; flex-direction: column; gap: 56px; }
+  .grupo { display: flex; flex-direction: column; }
+  .grupo-topo { display: flex; justify-content: space-between; gap: 16px; padding-bottom: 14px; }
+  .linha { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; padding: 14px 0; border-top: 1px solid var(--borda); }
+  .mini { width: 64px; height: 64px; border-radius: 12px; overflow: hidden; display: flex; padding: 4px; }
+  .nome { display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1 1 200px; }
+  .nome:hover { text-decoration: none; }
+  .nome-linha { font-size: 22px; font-weight: 800; letter-spacing: -.02em; color: var(--azul); }
+  .cat { font-size: 14px; color: var(--texto-suave); }
+  .nw { white-space: nowrap; }
+  .docs { display: flex; flex-wrap: wrap; gap: 8px; margin-left: auto; }
+  .doc { display: inline-flex; align-items: center; min-height: 44px; font-size: 13px; font-weight: 600; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--azul); color: var(--azul); white-space: nowrap; }
+  a.doc:hover { background: var(--azul); color: #FFFFFF; text-decoration: none; }
+  .em-breve { font-weight: 500; border-style: dashed; border-color: var(--borda-forte); color: var(--texto-suave); }
+  .cadastro { display: flex; flex-direction: column; gap: 20px; padding: clamp(24px, 4vw, 40px); border-radius: var(--raio-3xl); background: var(--fundo-peca); }
+  .cad-topo { display: flex; flex-direction: column; gap: 8px; max-width: 640px; }
+  .cad-topo h2, .ok-titulo { font-size: clamp(24px, 2.6vw, 32px); font-weight: 800; letter-spacing: -.025em; color: var(--azul); }
+  .cad-topo p { font-size: 16px; line-height: 1.6; color: var(--texto-suave); }
+  .campos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 16px; }
+  .enviar { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+  .aviso { font-size: 13px; color: var(--texto-suave); }
+  .aviso a { color: var(--azul); text-decoration: underline; }
+  .ok { display: flex; flex-direction: column; gap: 8px; padding: clamp(24px, 4vw, 40px); border-radius: var(--raio-3xl); background: var(--azul); color: #FFFFFF; outline: none; }
+  .ok .ok-titulo { color: #FFFFFF; }
+  .ok-txt { font-size: 16px; line-height: 1.6; color: var(--texto-sobre-azul); }
+  .ok[hidden] { display: none; }
+  @media (max-width: 759px) { .docs { margin-left: 0; } }
 </style>
-
-<script>import '../scripts/formularios.ts';</script>

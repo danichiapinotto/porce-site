@@ -1,0 +1,137 @@
+{
+  "nome": "Aura",
+  "nomeCompleto": "Cuba de Sobrepor Porcê Aura",
+  "linha": "aura",
+  "acabamento": "",
+  "modelo": "PCC3620A-BR",
+  "codigoWebcontinental": "CC2240200200120301",
+  "imagem": "/img/produtos/aura/principal.webp",
+  "cenas": [
+    "/img/produtos/aura/cena-1.webp",
+    "/img/produtos/aura/cena-2.webp"
+  ],
+  "descricao": [
+    "A Cuba de Sobrepor Porcê Aura foi criada para quem busca um visual elegante, moderno e minimalista no banheiro ou lavabo. Seu formato redondo e acabamento esmaltado oferecem um design limpo e sofisticado, perfeito para compor ambientes contemporâneos, comerciais ou residenciais.",
+    "Fabricada em cerâmica de alta qualidade, a Cuba Aura combina resistência, durabilidade e praticidade. A superfície lisa facilita a limpeza e mantém o brilho por muito mais tempo, garantindo uma peça sempre bonita e funcional no dia a dia.",
+    "Com dimensões equilibradas de 36 cm de largura e apenas 11 cm de altura, essa cuba é ideal para bancadas compactas, proporcionando um visual leve sem perder espaço ou conforto no uso.",
+    "A instalação do tipo apoio torna o processo prático e versátil, permitindo que a cuba se torne o destaque do ambiente sem exigir grandes intervenções."
+  ],
+  "caracteristicas": [
+    {
+      "titulo": "Moderna para a sua casa",
+      "texto": "design contemporâneo e arrojado, perfeito para banheiros sofisticados."
+    },
+    {
+      "titulo": "Acabamento premium",
+      "texto": "superfície esmaltada que garante brilho, proteção e fácil higienização."
+    },
+    {
+      "titulo": "Compacta e funcional",
+      "texto": "formato redondo ideal para bancadas pequenas sem comprometer o conforto."
+    },
+    {
+      "titulo": "Durabilidade garantida",
+      "texto": "cerâmica resistente, projetada para uso diário residencial ou comercial."
+    },
+    {
+      "titulo": "Instalação prática",
+      "texto": "modelo de apoio que valoriza a bancada e facilita a montagem."
+    }
+  ],
+  "especificacoes": [
+    {
+      "nome": "Código",
+      "valor": "PCC3620A-BR"
+    },
+    {
+      "nome": "Material",
+      "valor": "Cerâmica"
+    },
+    {
+      "nome": "Acabamento",
+      "valor": "Esmaltado"
+    },
+    {
+      "nome": "Cor",
+      "valor": "Branco"
+    },
+    {
+      "nome": "Forma",
+      "valor": "Redonda"
+    },
+    {
+      "nome": "Válvula indicada",
+      "valor": "1 1/4 polegadas"
+    },
+    {
+      "nome": "Inclui torneira",
+      "valor": "Não"
+    },
+    {
+      "nome": "Inclui válvula",
+      "valor": "Não"
+    },
+    {
+      "nome": "Indicação de Uso",
+      "valor": "Comercial; Residencial"
+    },
+    {
+      "nome": "Aplicação",
+      "valor": "Sobrepor"
+    },
+    {
+      "nome": "Instruções de Limpeza",
+      "valor": "Pano macio, água e sabão neutro"
+    },
+    {
+      "nome": "Peso Bruto",
+      "valor": "10 kg"
+    },
+    {
+      "nome": "Peso Líquido",
+      "valor": "9 kg"
+    },
+    {
+      "nome": "Dimensões do Produto (C × A × L)",
+      "valor": "36 × 11 × 36 cm"
+    },
+    {
+      "nome": "Dimensões da Embalagem (C × A × L)",
+      "valor": "38 × 13 × 38 cm"
+    },
+    {
+      "nome": "Itens Inclusos",
+      "valor": "1 Cuba Porcelana"
+    },
+    {
+      "nome": "Garantia",
+      "valor": "12 meses contra defeito de fabricação"
+    }
+  ],
+  "perguntas": [
+    {
+      "pergunta": "É fácil de limpar?",
+      "resposta": "Sim. Basta usar pano macio, água e sabão neutro."
+    },
+    {
+      "pergunta": "Posso instalar em banheiro pequeno?",
+      "resposta": "Sim! Suas dimensões compactas a tornam ideal para espaços reduzidos."
+    },
+    {
+      "pergunta": "Pode ser usada em ambientes comerciais?",
+      "resposta": "Sim. Ela é indicada tanto para uso residencial quanto comercial."
+    },
+    {
+      "pergunta": "A cuba acompanha torneira?",
+      "resposta": "Não. A torneira deve ser adquirida separadamente."
+    },
+    {
+      "pergunta": "A cuba vem com válvula ou kit de instalação?",
+      "resposta": "Não. É necessário adquirir a válvula (1 1/4”) e demais acessórios à parte. <div id=\""
+    }
+  ],
+  "webcontinentalUrl": "",
+  "marketplaces": [],
+  "provisorio": false,
+  "ordem": 10
+}

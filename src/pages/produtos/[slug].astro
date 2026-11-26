@@ -1,0 +1,54 @@
+---
+import Base from '../../layouts/Base.astro';
+import Ficha from '../../components/Ficha.astro';
+import { produtos, getLinha, getAmbiente, type Produto } from '../../lib/dados';
+import { getPosts, postsDaPeca } from '../../lib/blog';
+import { produtoSchema, faqSchema, breadcrumbSchema } from '../../lib/seo';
+import { urlLinha, urlProduto } from '../../lib/links';
+import { imagem } from '../../lib/imagem';
+
+export function getStaticPaths() {
+  return produtos.map((p) => ({ params: { slug: p.slug }, props: { p } }));
+}
+
+const { p } = Astro.props as { p: Produto };
+const linha = getLinha(p.linha)!;
+const amb = getAmbiente(p.ambiente)!;
+const posts = postsDaPeca(await getPosts(), p);
+const img0 = imagem(p.imagem);
+const descricao = (p.descricao[0] || `${linha.categoria} da linha ${linha.nome}, Porcê.`).slice(0, 158);
+---
+<Base
+  title={p.nomeCompleto}
+  description={descricao}
+  image={p.imagem}
+  type="product"
+  pageType="produto"
+  preloadImage={{ href: p.imagem, imagesrcset: img0.webp }}
+  jsonLd={[
+    produtoSchema(p, linha),
+    faqSchema(p.perguntas),
+    breadcrumbSchema([{ nome: 'Porcê', url: '/' }, { nome: amb.nome, url: `/${amb.slug}/` }, { nome: linha.nome, url: urlLinha(linha.slug) }, { nome: p.nome, url: urlProduto(p.slug) }]),
+  ]}
+>
+  <div class="pagina-ficha">
+    <Ficha p={p} posts={posts} />
+  </div>
+</Base>
+
+<style>
+  .pagina-ficha { background: #FFFFFF; }
+</style>
+
+<script>
+  import { iniciarFicha, atalhosFicha } from '../../scripts/ficha';
+  const ficha = document.querySelector<HTMLElement>('[data-ficha-conteudo]');
+  if (ficha) {
+    iniciarFicha(ficha);
+    atalhosFicha(() => ficha, {
+      fechar: () => (location.href = ficha.dataset.linhaUrl || '/'),
+      anterior: () => ficha.querySelector<HTMLAnchorElement>('[data-ficha-anterior]')?.click(),
+      proxima: () => ficha.querySelector<HTMLAnchorElement>('[data-ficha-proxima]')?.click(),
+    });
+  }
+</script>

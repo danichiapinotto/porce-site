@@ -1,0 +1,100 @@
+---
+/**
+ * Banners em carrossel: <picture> com versão mobile (1080×1350) abaixo de 760 px e desktop (1852×849) acima.
+ * Troca a cada 6 s, pausa com o mouse em cima ou com foco dentro, pontos para navegar. Sem animação se o
+ * visitante pediu menos movimento.
+ */
+import { imagem } from '../lib/imagem';
+
+const banners = [
+  {
+    href: '/banheiro/',
+    rotulo: 'Ver louças para banheiro',
+    desktop: '/img/marca/banner-banheiro.webp',
+    mobile: '/img/marca/banner-banheiro-mobile.webp',
+    alt: 'Conforto e sofisticação para o seu banheiro. Louças para banheiro Porcê.',
+  },
+  {
+    href: '/cozinha/',
+    rotulo: 'Ver metais para cozinha',
+    desktop: '/img/marca/banner-cozinha.webp',
+    mobile: '/img/marca/banner-cozinha-mobile.webp',
+    alt: 'Design e funcionalidade para sua cozinha. Metais para cozinha Porcê.',
+  },
+];
+---
+<section class="banners" aria-roledescription="carrossel" aria-label="Destaques" data-banners>
+  <div class="palco">
+    {banners.map((b, i) => {
+      const d = imagem(b.desktop);
+      const m = imagem(b.mobile);
+      return (
+        <a
+          href={b.href}
+          class="slide"
+          aria-label={b.rotulo}
+          aria-roledescription="slide"
+          data-slide={i}
+          aria-hidden={i === 0 ? undefined : 'true'}
+          tabindex={i === 0 ? undefined : -1}
+          data-evento="select_promotion"
+          data-promocao={b.href.replaceAll('/', '')}
+        >
+          <picture>
+            <source media="(max-width: 759px)" type="image/avif" srcset={m.avif} sizes="100vw" />
+            <source media="(max-width: 759px)" type="image/webp" srcset={m.webp} sizes="100vw" />
+            <source type="image/avif" srcset={d.avif} sizes="(max-width: 1852px) 100vw, 1852px" />
+            <source type="image/webp" srcset={d.webp} sizes="(max-width: 1852px) 100vw, 1852px" />
+            <img src={b.desktop} alt={b.alt} width={d.width} height={d.height} loading={i === 0 ? 'eager' : 'lazy'} decoding="async" />
+          </picture>
+        </a>
+      );
+    })}
+    <div class="pontos">
+      {banners.map((b, i) => (
+        <button type="button" class="ponto-nav" aria-label={`Banner ${i + 1} de ${banners.length}`} aria-current={i === 0 ? 'true' : undefined} data-ir={i}></button>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .banners { background: var(--azul-banner); }
+  .palco { position: relative; max-width: 1852px; margin: 0 auto; aspect-ratio: 1852 / 849; overflow: hidden; }
+  .slide { position: absolute; inset: 0; display: block; opacity: 0; pointer-events: none; transition: opacity .9s var(--ease-out); }
+  .slide:not([aria-hidden]) { opacity: 1; pointer-events: auto; }
+  .slide img { width: 100%; height: 100%; object-fit: cover; }
+  .slide:focus-visible { outline-offset: -4px; }
+  .pontos { position: absolute; left: 0; right: 0; bottom: clamp(10px, 2vw, 24px); display: flex; justify-content: center; gap: 4px; }
+  .ponto-nav { all: unset; cursor: pointer; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; }
+  .ponto-nav::before { content: ''; width: 8px; height: 8px; border-radius: 999px; background: rgba(255,255,255,.45); transition: width .3s, background .3s; }
+  .ponto-nav[aria-current='true']::before { width: 28px; background: #FFFFFF; }
+  .ponto-nav:focus-visible { outline: 3px solid #FFFFFF; outline-offset: -6px; border-radius: 999px; }
+  @media (max-width: 759px) { .palco { aspect-ratio: 1080 / 1350; } }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-banners]').forEach((raiz) => {
+    const slides = [...raiz.querySelectorAll<HTMLElement>('[data-slide]')];
+    const pontos = [...raiz.querySelectorAll<HTMLButtonElement>('[data-ir]')];
+    let atual = 0;
+    let pausado = false;
+    const ir = (i: number) => {
+      atual = (i + slides.length) % slides.length;
+      slides.forEach((s, k) => {
+        const on = k === atual;
+        if (on) { s.removeAttribute('aria-hidden'); s.removeAttribute('tabindex'); }
+        else { s.setAttribute('aria-hidden', 'true'); s.tabIndex = -1; }
+      });
+      pontos.forEach((p, k) => (k === atual ? p.setAttribute('aria-current', 'true') : p.removeAttribute('aria-current')));
+    };
+    pontos.forEach((p, k) => p.addEventListener('click', () => ir(k)));
+    raiz.addEventListener('mouseenter', () => (pausado = true));
+    raiz.addEventListener('mouseleave', () => (pausado = false));
+    raiz.addEventListener('focusin', () => (pausado = true));
+    raiz.addEventListener('focusout', () => (pausado = false));
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setInterval(() => { if (!pausado && !document.hidden) ir(atual + 1); }, 6000);
+    }
+  });
+</script>

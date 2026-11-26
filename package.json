@@ -5,12 +5,16 @@
   "private": true,
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
-    "build:staging": "PUBLIC_SITE_ENV=staging astro build",
-    "build:production": "PUBLIC_SITE_ENV=production CLOUDFLARE_ENV=production astro build",
+    "predev": "node scripts/imagens.mjs",
+    "build": "node scripts/build.mjs staging",
+    "build:staging": "node scripts/build.mjs staging",
+    "build:production": "node scripts/build.mjs production",
+    "sync:precos": "node --experimental-strip-types scripts/sync-vtex.ts",
+    "imagens": "node scripts/imagens.mjs",
     "preview": "npm run build:staging && wrangler dev",
     "deploy:staging": "npm run build:staging && wrangler deploy",
-    "deploy:production": "npm run build:production && wrangler deploy"
+    "deploy:production": "npm run build:production && wrangler deploy --env production",
+    "build:lambda": "esbuild functions/aws/lambda.ts --bundle --platform=node --target=node22 --format=esm --external:@aws-sdk/* --outfile=dist-lambda/index.mjs"
   },
   "dependencies": {
     "@astrojs/cloudflare": "^14.4.6",
@@ -25,6 +29,8 @@
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^5.20261110.1",
+    "esbuild": "^0.25.12",
+    "sharp": "^0.35.5",
     "typescript": "^7.0.2",
     "wrangler": "^4.160.0"
   },

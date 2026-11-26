@@ -1,0 +1,43 @@
+---
+/**
+ * Aviso de cookies (LGPD): Aceitar, Rejeitar e Personalizar (necessários, estatísticas, publicidade).
+ * A escolha fica salva (cookie porce_consent, 12 meses) e reabre pelo link "Gerenciar cookies".
+ * Texto provisório: revisar com o jurídico junto com a Política de Privacidade.
+ */
+---
+<div class="consent" role="dialog" aria-modal="false" aria-labelledby="consent-titulo" hidden data-consent>
+  <div class="caixa">
+    <div class="texto">
+      <h2 id="consent-titulo">Cookies<span class="ponto">.</span></h2>
+      <p>Usamos cookies necessários para o site funcionar. Com a sua permissão, também usamos cookies de estatísticas, para entender o uso do site, e de publicidade, para medir e personalizar anúncios. Saiba mais na <a href="/politica-de-privacidade/">Política de Privacidade</a>.</p>
+    </div>
+    <form class="opcoes" hidden data-consent-opcoes>
+      <label class="opcao"><input type="checkbox" checked disabled /> <span><strong>Necessários</strong> Sempre ativos. Guardam a sua escolha e mantêm o site funcionando.</span></label>
+      <label class="opcao"><input type="checkbox" name="estatisticas" /> <span><strong>Estatísticas</strong> Google Analytics: páginas vistas e interações, de forma agregada.</span></label>
+      <label class="opcao"><input type="checkbox" name="publicidade" /> <span><strong>Publicidade</strong> Meta e Google Ads: medir os resultados dos anúncios e mostrar anúncios relevantes.</span></label>
+    </form>
+    <div class="botoes">
+      <button type="button" class="btn btn-branco" data-consent-acao="aceitar">Aceitar</button>
+      <button type="button" class="btn btn-vazado" data-consent-acao="rejeitar">Rejeitar</button>
+      <button type="button" class="btn btn-vazado" data-consent-acao="personalizar" aria-expanded="false">Personalizar</button>
+      <button type="button" class="btn btn-branco" data-consent-acao="salvar" hidden>Salvar escolhas</button>
+    </div>
+  </div>
+</div>
+
+<style>
+  .consent { position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 60; display: flex; justify-content: center; pointer-events: none; }
+  .caixa { pointer-events: auto; width: min(100%, 880px); max-height: calc(100vh - 24px); overflow-y: auto; background: var(--azul-escuro); color: #FFFFFF; border: 1px solid rgba(255,255,255,.2); border-radius: var(--raio-3xl); box-shadow: 0 24px 60px rgba(0,20,50,.45); padding: 22px 24px; display: flex; flex-direction: column; gap: 16px; }
+  .texto { display: flex; flex-direction: column; gap: 8px; }
+  h2 { font-size: 20px; font-weight: 800; letter-spacing: -.02em; }
+  p { font-size: 14px; line-height: 1.55; color: var(--texto-sobre-azul); }
+  p a { color: #FFFFFF; text-decoration: underline; }
+  .opcoes { display: flex; flex-direction: column; gap: 10px; }
+  .opcoes[hidden] { display: none; }
+  .opcao { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 10px; align-items: start; font-size: 14px; line-height: 1.5; color: var(--texto-sobre-azul); cursor: pointer; padding: 6px 0; }
+  .opcao strong { color: #FFFFFF; margin-right: 6px; }
+  .opcao input { width: 20px; height: 20px; margin: 2px 0 0; accent-color: #FFFFFF; }
+  .botoes { display: flex; flex-wrap: wrap; gap: 10px; }
+  .botoes [hidden] { display: none; }
+  @media (max-width: 759px) { .botoes .btn { flex: 1 1 calc(50% - 10px); } .consent { left: 8px; right: 8px; bottom: 8px; } }
+</style>

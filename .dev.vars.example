@@ -1,3 +1,5 @@
-# Copie para .dev.vars para testar a senha localmente com "npm run preview".
+# Copie para .dev.vars para testar localmente com "npm run preview".
 BASIC_AUTH_USER=porce
 BASIC_AUTH_PASS=troque-esta-senha
+EVENTOS_ORIGEM=http://localhost:8799
+EVENTOS_PROXY_KEY=chave-local

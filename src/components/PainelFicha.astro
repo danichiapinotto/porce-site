@@ -1,0 +1,144 @@
+---
+/**
+ * Painel da ficha sobre a página da linha. Ao abrir, o endereço muda para /produtos/<slug>/
+ * (o botão "voltar" fecha o painel) e a ficha é a mesma da página do produto, buscada por fetch.
+ * Desktop: tela cheia. Celular: abre de baixo para cima e fecha arrastando para baixo.
+ * Sem JavaScript, os links levam à página do produto normalmente.
+ */
+import '../styles/ficha.css';
+---
+<div class="painel" role="dialog" aria-modal="true" aria-label="Ficha do produto" hidden data-painel>
+  <div class="painel-fundo" data-painel-fundo></div>
+  <div class="painel-folha" data-painel-folha tabindex="-1"></div>
+</div>
+
+<style>
+  .painel { position: fixed; inset: 0; z-index: 50; }
+  .painel-fundo { position: absolute; inset: 0; background: rgba(0, 20, 50, .45); opacity: 0; transition: opacity .3s; }
+  .painel-folha { position: absolute; inset: 0; background: #FFFFFF; color: var(--texto); overflow-y: auto; overscroll-behavior: contain; outline: none; }
+  .painel.aberto .painel-fundo { opacity: 1; }
+  @media (max-width: 759px) {
+    .painel-folha { top: 4svh; border-radius: 20px 20px 0 0; transform: translateY(100%); transition: transform .35s var(--ease-out); box-shadow: 0 -12px 40px rgba(0,20,50,.25); }
+    .painel.aberto .painel-folha { transform: translateY(0); }
+    .painel.arrastando .painel-folha { transition: none; }
+  }
+</style>
+
+<script>
+  import { iniciarFicha, atalhosFicha } from '../scripts/ficha';
+
+  const painel = document.querySelector<HTMLElement>('[data-painel]')!;
+  const folha = painel.querySelector<HTMLElement>('[data-painel-folha]')!;
+  const cache = new Map<string, Promise<{ html: string; titulo: string }>>();
+  const urlLinha = location.pathname + location.search;
+  const tituloLinha = document.title;
+  let empilhado = false;
+  let ultimoFoco: HTMLElement | null = null;
+
+  const buscar = (url: string) => {
+    if (!cache.has(url)) {
+      cache.set(url, fetch(url, { headers: { Accept: 'text/html' } }).then(async (r) => {
+        if (!r.ok) throw new Error(String(r.status));
+        const doc = new DOMParser().parseFromString(await r.text(), 'text/html');
+        const ficha = doc.querySelector('[data-ficha-conteudo]');
+        if (!ficha) throw new Error('sem ficha');
+        return { html: ficha.outerHTML, titulo: doc.title };
+      }));
+    }
+    return cache.get(url)!;
+  };
+
+  async function abrir(url: string, empilhar: boolean) {
+    let dados;
+    try { dados = await buscar(url); } catch { location.href = url; return; }
+    folha.innerHTML = dados.html;
+    folha.scrollTop = 0;
+    const ficha = folha.querySelector<HTMLElement>('[data-ficha-conteudo]')!;
+    iniciarFicha(ficha);
+    document.title = dados.titulo;
+    if (empilhar) { history.pushState({ ficha: true }, '', url); empilhado = true; }
+    if (painel.hidden) {
+      painel.hidden = false;
+      document.body.style.overflow = 'hidden';
+      requestAnimationFrame(() => painel.classList.add('aberto'));
+    }
+    folha.focus({ preventScroll: true });
+    // Evento de visualização da ficha (lido por src/scripts/rastreamento.ts)
+    document.dispatchEvent(new CustomEvent('porce:ficha', { detail: JSON.parse(ficha.dataset.item || '{}') }));
+  }
+
+  function esconder() {
+    painel.classList.remove('aberto');
+    const fim = () => { painel.hidden = true; folha.innerHTML = ''; };
+    matchMedia('(max-width: 759px)').matches ? setTimeout(fim, 350) : fim();
+    document.body.style.overflow = '';
+    document.title = tituloLinha;
+    ultimoFoco?.focus({ preventScroll: true });
+  }
+
+  function fechar() {
+    if (painel.hidden) return;
+    if (empilhado) history.back();
+    else { history.replaceState(null, '', urlLinha); esconder(); }
+  }
+
+  window.addEventListener('popstate', () => {
+    if (location.pathname.startsWith('/produtos/')) abrir(location.pathname, false);
+    else { empilhado = false; esconder(); }
+  });
+
+  document.addEventListener('click', (e) => {
+    const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[data-ficha], a[data-ficha-fechar]');
+    if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (a.hasAttribute('data-ficha-fechar')) {
+      if (!painel.contains(a)) return;
+      e.preventDefault();
+      fechar();
+      return;
+    }
+    e.preventDefault();
+    if (painel.hidden) ultimoFoco = a;
+    const dentro = !painel.hidden;
+    // Dentro do painel, trocar de peça substitui o endereço (o "voltar" fecha a ficha).
+    if (dentro) { history.replaceState({ ficha: true }, '', a.pathname); abrir(a.pathname, false); }
+    else abrir(a.pathname, true);
+  });
+  painel.querySelector('[data-painel-fundo]')!.addEventListener('click', fechar);
+
+  atalhosFicha(() => (painel.hidden ? null : folha), {
+    fechar,
+    anterior: () => folha.querySelector<HTMLAnchorElement>('[data-ficha-anterior]')?.click(),
+    proxima: () => folha.querySelector<HTMLAnchorElement>('[data-ficha-proxima]')?.click(),
+  });
+
+  // Foco preso no painel
+  painel.addEventListener('keydown', (e) => {
+    if (e.key !== 'Tab') return;
+    const focaveis = [...folha.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), summary, [tabindex="0"]')].filter((el) => el.offsetParent !== null);
+    if (!focaveis.length) return;
+    const [primeiro, ultimo] = [focaveis[0], focaveis[focaveis.length - 1]];
+    if (e.shiftKey && document.activeElement === primeiro) { e.preventDefault(); ultimo.focus(); }
+    else if (!e.shiftKey && document.activeElement === ultimo) { e.preventDefault(); primeiro.focus(); }
+  });
+
+  // Celular: arrastar o topo da ficha para baixo fecha.
+  let y0 = 0, dy = 0, arrastando = false;
+  folha.addEventListener('pointerdown', (e) => {
+    if (!matchMedia('(max-width: 759px)').matches) return;
+    if (!(e.target as HTMLElement).closest('[data-ficha-arrastar]') && folha.scrollTop > 0) return;
+    if ((e.target as HTMLElement).closest('a, button')) return;
+    y0 = e.clientY; dy = 0; arrastando = true;
+  });
+  window.addEventListener('pointermove', (e) => {
+    if (!arrastando) return;
+    dy = Math.max(0, e.clientY - y0);
+    if (dy > 4) { painel.classList.add('arrastando'); folha.style.transform = `translateY(${dy}px)`; }
+  });
+  window.addEventListener('pointerup', () => {
+    if (!arrastando) return;
+    arrastando = false;
+    painel.classList.remove('arrastando');
+    folha.style.transform = '';
+    if (dy > 120) fechar();
+  });
+</script>

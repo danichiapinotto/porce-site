@@ -1,0 +1,35 @@
+---
+/**
+ * <picture> com avif + webp responsivos (variantes de scripts/imagens.mjs) e dimensões definidas.
+ * Abaixo da primeira tela: loading="lazy" (padrão). Na primeira tela: prioridade={true}.
+ */
+import { imagem } from '../lib/imagem';
+
+interface Props {
+  src: string;
+  alt: string;
+  sizes?: string;
+  class?: string;
+  prioridade?: boolean;
+  style?: string;
+}
+const { src, alt, sizes = '100vw', class: classe, prioridade = false, style } = Astro.props;
+const i = imagem(src);
+---
+{src && (
+  <picture>
+    {i.avif && <source type="image/avif" srcset={i.avif} sizes={sizes} />}
+    {i.webp && <source type="image/webp" srcset={i.webp} sizes={sizes} />}
+    <img
+      src={src}
+      alt={alt}
+      width={i.width}
+      height={i.height}
+      class={classe}
+      style={style}
+      loading={prioridade ? 'eager' : 'lazy'}
+      decoding={prioridade ? 'sync' : 'async'}
+      fetchpriority={prioridade ? 'high' : undefined}
+    />
+  </picture>
+)}

@@ -1,0 +1,100 @@
+/* Estilos da ficha do produto (página do produto e painel sobre a linha). */
+.ficha { display: flex; flex-direction: column; min-height: 100%; }
+  .ficha .ficha-topo { height: 60px; flex-shrink: 0; padding: 0 var(--gutter); display: flex; align-items: center; justify-content: space-between; gap: 16px; border-bottom: 1px solid var(--borda); letter-spacing: .1em; font-size: 12px; position: relative; }
+  .ficha .alca { display: none; }
+  .ficha .topo-linha { color: var(--azul); font-weight: 600; white-space: nowrap; }
+  .ficha .fechar { min-height: 44px; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+  .ficha .fechar:hover { color: var(--magenta-texto); text-decoration: none; }
+
+  .ficha .ficha-corpo { flex: 1; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); }
+  .ficha .galeria { position: sticky; top: 0; align-self: start; height: min(100vh - 108px, 100%); min-height: 420px; display: flex; flex-direction: column; }
+  .ficha .vista { flex: 1; min-height: 340px; position: relative; }
+  .ficha .slide { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 24px; }
+  .ficha .slide:not(.ativo) { display: none; }
+  .ficha .slide .img-peca { max-height: 60vh; }
+  .ficha .slide .img-cena { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; max-height: 60vh; }
+  .ficha .miniaturas { display: flex; gap: 8px; padding: 0 20px 20px; overflow-x: auto; scrollbar-width: none; }
+  .ficha .mini { flex-shrink: 0; cursor: pointer; width: 64px; height: 64px; padding: 0; border-radius: 10px; overflow: hidden; border: 2px solid var(--borda); background: var(--fundo-peca); }
+  .ficha .mini[aria-selected='true'] { border-color: var(--azul); }
+  .ficha .mini img { width: 100%; height: 100%; object-fit: cover; mix-blend-mode: multiply; }
+
+  .ficha .info { padding: clamp(28px, 4vw, 56px); display: flex; flex-direction: column; gap: 22px; max-width: 640px; min-width: 0; position: relative; background: #FFFFFF; }
+  .ficha .sobre { color: var(--texto-suave); font-size: 12px; text-transform: none; letter-spacing: .12em; }
+  .ficha .titulo { font-size: clamp(32px, 3.6vw, 52px); font-weight: 800; letter-spacing: -.035em; line-height: 1.02; color: var(--azul); text-wrap: balance; }
+  .ficha .dados { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 10px 24px; font-size: 14px; border-top: 1px solid var(--borda); padding-top: 20px; }
+  .ficha .dados dt { color: var(--texto-suave); padding-top: 2px; letter-spacing: .1em; }
+  .ficha .dados dd { margin: 0; }
+  .ficha .mono { font-family: var(--fonte-mono); }
+  .ficha .compra { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+  .ficha .precos { display: flex; flex-wrap: wrap; gap: 12px; align-items: baseline; }
+  .ficha .preco { white-space: nowrap; font-size: 34px; font-weight: 800; letter-spacing: -.02em; }
+  .ficha .de { font-size: 15px; color: var(--texto-suave); }
+  .ficha .tambem { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; font-size: 14px; }
+  .ficha .tambem .rotulo-sm { color: var(--texto-suave); }
+  .ficha .link-mkt { color: var(--azul); font-weight: 600; min-height: 44px; display: inline-flex; align-items: center; }
+  .ficha .irmaos { display: flex; flex-direction: column; gap: 10px; }
+  .ficha .irmaos .rotulo-sm { color: var(--texto-suave); letter-spacing: .1em; }
+  .ficha .pilulas { display: flex; flex-wrap: wrap; gap: 8px; }
+  .ficha .pilulas .pilula { min-height: 44px; }
+  .ficha .pilulas .pilula:hover { text-decoration: none; border-color: var(--azul); }
+
+  .ficha .secao { border-top: 1px solid var(--borda); padding-top: 20px; }
+  .ficha summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 12px; color: var(--azul); font-weight: 600; min-height: 32px; }
+  .ficha summary::-webkit-details-marker { display: none; }
+  .ficha summary span { color: var(--texto-suave); font-weight: 400; }
+  .ficha .descricao { margin-top: 16px; display: flex; flex-direction: column; gap: 12px; font-size: 15px; line-height: 1.65; color: var(--texto-2); text-wrap: pretty; }
+  .ficha .carac { margin: 16px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; font-size: 14px; line-height: 1.55; color: var(--texto-2); }
+  .ficha .carac li { display: grid; grid-template-columns: 14px minmax(0, 1fr); gap: 10px; }
+  .ficha .carac strong { display: block; color: var(--texto); }
+  .ficha .bola { width: 6px; height: 6px; border-radius: 50%; background: var(--magenta); margin-top: 8px; }
+  .ficha .specs { margin: 16px 0 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); font-size: 14px; line-height: 1.45; }
+  .ficha .specs dt { padding: 10px 16px 10px 0; border-bottom: 1px solid var(--borda-leve); color: var(--texto-suave); }
+  .ficha .specs dd { margin: 0; padding: 10px 0; border-bottom: 1px solid var(--borda-leve); font-weight: 500; }
+  .ficha .fonte { margin-top: 14px; font-size: 12px; line-height: 1.5; color: var(--texto-suave); }
+  .ficha .faq { display: flex; flex-direction: column; }
+  .ficha .faq-titulo { color: var(--azul); font-weight: 600; margin-bottom: 6px; }
+  .ficha .pergunta { border-bottom: 1px solid var(--borda-leve); }
+  .ficha .pergunta summary { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; padding: 14px 0; font-size: 15px; line-height: 1.4; color: var(--texto); text-transform: none; letter-spacing: 0; font-family: var(--fonte); }
+  .ficha .pergunta summary:hover { color: var(--azul); }
+  .ficha .pergunta summary span { color: var(--magenta-texto); }
+  .ficha .pergunta[open] summary span { transform: rotate(45deg); }
+  .ficha .pergunta p { margin: 0 0 16px; font-size: 14px; line-height: 1.65; color: var(--texto-2); }
+  .ficha .blog { display: flex; flex-direction: column; gap: 6px; }
+  .ficha .posts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 10px; }
+  .ficha .post { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 14px; align-items: center; padding: 10px; border-radius: var(--raio-lg); background: var(--fundo-claro); transition: background .25s; }
+  .ficha .post:hover { background: var(--fundo-peca); text-decoration: none; }
+  .ficha .post-img { width: 72px; height: 72px; border-radius: 10px; overflow: hidden; display: flex; padding: 6px; }
+  .ficha .post-txt { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .ficha .post-cat { color: var(--magenta-texto); font-size: 10px; letter-spacing: .1em; }
+  .ficha .post-titulo { font-size: 15px; font-weight: 700; line-height: 1.3; text-wrap: pretty; }
+
+  .ficha .ficha-base { height: 48px; flex-shrink: 0; padding: 0 var(--gutter); display: flex; align-items: center; justify-content: space-between; gap: 16px; border-top: 1px solid var(--borda); color: var(--texto-suave); letter-spacing: .1em; }
+  .ficha .ficha-base a { white-space: nowrap; min-height: 44px; display: inline-flex; align-items: center; }
+  .ficha .ficha-base a:hover { color: var(--azul); text-decoration: none; }
+  .ficha .dica { flex: 1; min-width: 0; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  /* Celular: fotos em carrossel, barra fixa com preço e compra, sem dicas de teclado */
+  @media (max-width: 759px) {
+    .ficha .ficha-topo { justify-content: space-between; }
+    .ficha .alca { display: block; position: absolute; top: 6px; left: 50%; width: 40px; height: 4px; margin-left: -20px; border-radius: 999px; background: var(--borda-forte); }
+    .ficha .galeria { position: relative; height: auto; min-height: 0; }
+    .ficha .vista { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; min-height: 0; aspect-ratio: 1; overscroll-behavior-x: contain; }
+    .ficha .slide, .ficha .slide:not(.ativo) { position: relative; inset: auto; flex: 0 0 100%; display: flex; scroll-snap-align: center; }
+    .ficha .miniaturas { justify-content: center; padding-bottom: 14px; }
+    .ficha .mini { width: 10px; height: 10px; border-radius: 999px; border: 0; background: var(--borda-forte); position: relative; }
+    .ficha .mini::after { content: ''; position: absolute; inset: -17px; }
+    .ficha .mini[aria-selected='true'] { background: var(--azul); }
+    .ficha .mini picture, .ficha .mini img { display: none; }
+    .ficha .info { padding: 24px var(--gutter) 32px; }
+    .ficha .titulo { font-size: 28px; }
+    .ficha .compra { position: sticky; bottom: 0; z-index: 3; order: 99; margin: 0 calc(var(--gutter) * -1) -32px; padding: 12px var(--gutter) calc(12px + env(safe-area-inset-bottom)); background: #FFFFFF; border-top: 1px solid var(--borda); flex-direction: row; align-items: center; justify-content: space-between; box-shadow: 0 -8px 24px rgba(14,27,44,.08); }
+    .ficha .compra .precos { flex-direction: column; gap: 0; align-items: flex-start; }
+    .ficha .compra .preco { font-size: 22px; }
+    .ficha .compra .de, .ficha .compra .selo { display: none; }
+    .ficha .compra .cta { min-height: 48px; padding: 0 16px; font-size: 14px; white-space: normal; text-align: center; flex: 1; max-width: 230px; }
+    .ficha .dica { display: none; }
+  }
+
+/* Na página própria do produto, a galeria fixa fica abaixo do cabeçalho do site. */
+.pagina-ficha .ficha .galeria { top: var(--header); height: calc(100vh - var(--header) - 60px); }
+@media (max-width: 759px) { .pagina-ficha .ficha .galeria { height: auto; } .pagina-ficha .ficha .alca { display: none; } }

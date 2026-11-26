@@ -1,0 +1,136 @@
+{
+  "nome": "Plenus",
+  "nomeCompleto": "Vaso Sanitário e Caixa Acoplada Porcê Plenus",
+  "linha": "plenus",
+  "acabamento": "",
+  "modelo": "PVS34DPWDA-BR",
+  "codigoWebcontinental": "VA2240060302002111",
+  "imagem": "/img/produtos/plenus/principal.webp",
+  "cenas": [
+    "/img/produtos/plenus/cena-1.webp",
+    "/img/produtos/plenus/cena-2.webp",
+    "/img/produtos/plenus/cena-3.webp",
+    "/img/produtos/plenus/cena-4.webp"
+  ],
+  "descricao": [
+    "O Vaso Sanitário com Caixa Acoplada Porcê Plenus foi desenvolvido para quem busca um conjunto moderno, eficiente e com excelente desempenho hidráulico para o dia a dia. Seu design contemporâneo e funcional combina perfeitamente com diferentes estilos de banheiro, enquanto a tecnologia de duplo acionamento garante economia de água sem abrir mão de uma descarga potente. Com estrutura bipartida, acabamento em cerâmica esmaltada e sistema de descarga direta, o modelo Plenus oferece praticidade na instalação, durabilidade e facilidade na limpeza. O sistema soft close da tampa evita ruídos e impactos, proporcionando mais conforto ao usuário. Além disso, o jato duplo amplia a eficiência da remoção de resíduos, tornando o uso mais higiênico e eficaz. Ideal para banheiros residenciais que exigem um vaso confortável e econômico, o Porcê Plenus é uma solução completa, combina qualidade, estética e funcionalidade em um único produto."
+  ],
+  "caracteristicas": [
+    {
+      "titulo": "Design moderno e estrutura bipartida",
+      "texto": "vaso e caixa acoplada em duas peças"
+    },
+    {
+      "titulo": "Volume de descarga de 2 volumes",
+      "texto": "3L e 6L, com botão duplo para economia"
+    },
+    {
+      "titulo": "Método de descarga",
+      "texto": "direta, com jato duplo para maior eficiência"
+    },
+    {
+      "titulo": "Saída de esgoto vertical",
+      "texto": "Compatível com instalações padrão"
+    },
+    {
+      "titulo": "Cerâmica esmaltada",
+      "texto": "Fácil de limpar e altamente resistente"
+    },
+    {
+      "titulo": "Tampa inclusa",
+      "texto": "Com sistema anti-ruído (soft close)"
+    }
+  ],
+  "especificacoes": [
+    {
+      "nome": "Código",
+      "valor": "PVS34DPWDA-BR"
+    },
+    {
+      "nome": "Cor",
+      "valor": "Branco"
+    },
+    {
+      "nome": "Estrutura",
+      "valor": "Bipartido (duas peças)"
+    },
+    {
+      "nome": "Tipo de Vaso Sanitário",
+      "valor": "Washdown"
+    },
+    {
+      "nome": "Acompanha tampa",
+      "valor": "Sim, com sistema anti-ruído"
+    },
+    {
+      "nome": "Volume de descarga",
+      "valor": "3/6 L"
+    },
+    {
+      "nome": "Método de descarga",
+      "valor": "Direta com jato duplo"
+    },
+    {
+      "nome": "Tipo de botão",
+      "valor": "Duplo acionamento"
+    },
+    {
+      "nome": "Saída de esgoto",
+      "valor": "Vertical"
+    },
+    {
+      "nome": "Distância do esgoto",
+      "valor": "S-trap 300 mm"
+    },
+    {
+      "nome": "Material",
+      "valor": "Cerâmica esmaltada"
+    },
+    {
+      "nome": "Dimensões do produto (PxAxL)",
+      "valor": "45 x 73 x 35 cm"
+    },
+    {
+      "nome": "Dimensões da Embalagem (PxAxL)",
+      "valor": "69 x 81 x 39 cm"
+    },
+    {
+      "nome": "Peso líquido",
+      "valor": "33 kg"
+    },
+    {
+      "nome": "Peso bruto",
+      "valor": "35 kg"
+    },
+    {
+      "nome": "Garantia",
+      "valor": "1 ano para a porcelana / 3 meses para o assento / 3 meses para o sistema de descarga"
+    }
+  ],
+  "perguntas": [
+    {
+      "pergunta": "Esse modelo economiza água?",
+      "resposta": "Sim! Ele possui sistema de descarga dupla com 3L e 6L, permitindo escolher o volume ideal para cada uso."
+    },
+    {
+      "pergunta": "A instalação é compatível com qualquer banheiro?",
+      "resposta": "O modelo utiliza saída de esgoto vertical com S-trap de 300 mm. Basta que o seu banheiro siga esse padrão para instalação correta."
+    },
+    {
+      "pergunta": "A tampa realmente não faz barulho?",
+      "resposta": "Sim. A tampa acompanha sistema anti-ruído (soft close), que evita quedas bruscas e prolonga a durabilidade do assento."
+    },
+    {
+      "pergunta": "A limpeza interna é eficiente?",
+      "resposta": "Sim. O jato duplo do modelo Plenus aumenta a força de remoção de resíduos, garantindo melhor desempenho e higiene."
+    },
+    {
+      "pergunta": "É para uso comercial?",
+      "resposta": "Não. O modelo Plenus é recomendado somente para uso residencial... <div id=\""
+    }
+  ],
+  "webcontinentalUrl": "",
+  "marketplaces": [],
+  "provisorio": false,
+  "ordem": 21
+}

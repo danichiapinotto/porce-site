@@ -1,79 +1,70 @@
 ---
-import Cabecalho from './Cabecalho.astro';
-import PostCard from './PostCard.astro';
-import Newsletter from './Newsletter.astro';
+import Img from './Img.astro';
 import { categorias } from '../lib/dados';
-import { nomeCategoria, urlPost, type Post } from '../lib/blog';
-import { BLOG_LABEL } from '../lib/site';
+import { urlPost, urlCategoria, nomeCategoria, type Post } from '../lib/blog';
 
-interface Props { posts: Post[]; categoriaAtiva?: string }
-const { posts, categoriaAtiva } = Astro.props;
+interface Props { posts: Post[]; total: number; categoriaAtual?: string }
+const { posts, total, categoriaAtual } = Astro.props;
 const [destaque, ...resto] = posts;
-const titulo = categoriaAtiva ? nomeCategoria(categoriaAtiva) : 'Design para banheiros e cozinhas';
-const chips = [{ nome: 'Todos', href: '/blog/', ativo: !categoriaAtiva }, ...categorias.map((c) => ({ nome: c.nome, href: `/blog/categoria/${c.slug}/`, ativo: c.slug === categoriaAtiva }))];
 ---
-<div class="container blog">
-  <Cabecalho
-    eyebrow={`${BLOG_LABEL} Porcê`}
-    titulo={titulo}
-    texto="Tendências, guias de escolha, acabamentos, instalação e os bastidores de criação das linhas Porcê."
-  />
-
-  <nav aria-label="Categorias do blog">
-    <ul class="blog__cats">
-      {chips.map((c) => <li><a class="chip" href={c.href} aria-current={c.ativo ? 'page' : undefined}>{c.nome}</a></li>)}
-    </ul>
+<section class="container abertura">
+  <span class="rotulo">Blog Porcê · {total} {total === 1 ? 'artigo' : 'artigos'}</span>
+  <h1 class="titulo-pagina">{categoriaAtual ? nomeCategoria(categoriaAtual) : 'Blog'}<span class="ponto">.</span></h1>
+  <p class="subtitulo-pagina">Tendências, guias de escolha, acabamentos, instalação e bastidores das linhas.</p>
+  <nav class="filtros" aria-label="Editorias">
+    <a href="/blog/" class="pilula" aria-current={!categoriaAtual ? 'true' : undefined}>Todos</a>
+    {categorias.map((c) => <a href={urlCategoria(c.slug)} class="pilula" aria-current={categoriaAtual === c.slug ? 'true' : undefined}>{c.nome}</a>)}
   </nav>
+</section>
 
-  {destaque && (
-    <article class="destaque secao-azul">
-      <div class="destaque__img">
-        <img src={destaque.data.capa} alt="" width="620" height="426" fetchpriority="high" decoding="async" />
+<section class="claro">
+  <div class="container lista">
+    {destaque ? (
+      <a href={urlPost(destaque)} class="destaque">
+        <span class="destaque-img fundo-peca zoom"><Img src={destaque.data.capa} alt={destaque.data.capaAlt} sizes="(max-width: 900px) 100vw, 50vw" class="img-peca" /></span>
+        <span class="destaque-txt">
+          <span class="rotulo-sm magenta">DESTAQUE · {nomeCategoria(destaque.data.categoria).toUpperCase()}</span>
+          <span class="destaque-titulo">{destaque.data.titulo}</span>
+          <span class="resumo">{destaque.data.linhaFina}</span>
+          <span class="rotulo-sm azul">{destaque.data.leitura.toUpperCase()} DE LEITURA · LER ARTIGO →</span>
+        </span>
+      </a>
+    ) : (
+      <p class="vazio">Nenhum artigo nesta editoria ainda.</p>
+    )}
+    {resto.length > 0 && (
+      <div class="grade">
+        {resto.map((p) => (
+          <a href={urlPost(p)} class="card">
+            <span class="card-img fundo-peca zoom"><Img src={p.data.capa} alt={p.data.capaAlt} sizes="(max-width: 759px) 100vw, 33vw" class="img-peca" /></span>
+            <span class="rotulo-sm suave">{nomeCategoria(p.data.categoria).toUpperCase()} · {p.data.leitura.toUpperCase()}</span>
+            <span class="card-titulo">{p.data.titulo}</span>
+          </a>
+        ))}
       </div>
-      <div class="destaque__texto">
-        <div class="destaque__selos">
-          <span class="selo">Destaque</span>
-          <span class="selo selo--contorno">{nomeCategoria(destaque.data.categoria)}</span>
-        </div>
-        <h2 class="destaque__titulo"><a href={urlPost(destaque)}>{destaque.data.titulo}</a></h2>
-        <p class="destaque__resumo">{destaque.data.linhaFina}</p>
-        <span class="destaque__ler" aria-hidden="true">Ler artigo · {destaque.data.leitura}</span>
-      </div>
-    </article>
-  )}
-
-  {resto.length > 0 && (
-    <div class="blog__grid">
-      {resto.map((p) => <PostCard post={p} resumo nivel="h2" />)}
-    </div>
-  )}
-  {posts.length === 0 && <p class="blog__vazio">Nenhum artigo nesta categoria ainda.</p>}
-
-  <Newsletter />
-</div>
+    )}
+  </div>
+</section>
 
 <style>
-  .blog { padding-top: 64px; padding-bottom: 96px; display: flex; flex-direction: column; gap: 44px; }
-  .blog__cats { display: flex; flex-wrap: wrap; gap: 8px; }
-  .blog__cats .chip { padding: 9px 16px; }
-
-  .destaque {
-    position: relative; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
-    border-radius: var(--raio-3xl); overflow: hidden;
-  }
-  .destaque__img { aspect-ratio: 16 / 11; overflow: hidden; background: var(--placeholder); }
-  .destaque__img img { width: 100%; height: 100%; object-fit: cover; }
-  .destaque__texto { padding: 40px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 16px; }
-  .destaque__selos { display: flex; gap: 8px; flex-wrap: wrap; }
-  .destaque__titulo { font-size: clamp(26px, 3vw, 34px); font-weight: 800; line-height: 1.15; letter-spacing: -.025em; text-wrap: balance; }
-  .destaque__titulo a::after { content: ''; position: absolute; inset: 0; }
-  .destaque__titulo a:focus-visible { outline: none; }
-  .destaque:has(a:focus-visible) { outline: 3px solid var(--azul); outline-offset: 3px; }
-  .destaque:hover .destaque__titulo a { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; }
-  .destaque__resumo { font-size: 15px; line-height: 1.6; color: var(--texto-suave-sobre-azul); text-wrap: pretty; }
-  .destaque__ler { font-size: 13px; font-weight: 600; }
-  @media (max-width: 480px) { .destaque__texto { padding: 28px 20px; } }
-
-  .blog__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 40px 24px; }
-  .blog__vazio { color: var(--texto-suave); font-size: 15px; }
+  .filtros { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .filtros .pilula { min-height: 44px; }
+  .filtros .pilula:hover { text-decoration: none; border-color: #FFFFFF; }
+  .lista { padding-top: 64px; padding-bottom: 88px; display: flex; flex-direction: column; gap: 48px; }
+  .destaque { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 32px; align-items: center; color: var(--texto); }
+  .destaque:hover { text-decoration: none; }
+  .destaque-img { aspect-ratio: 4 / 3; border-radius: var(--raio-3xl); overflow: hidden; display: flex; padding: 10%; }
+  .destaque-txt { display: flex; flex-direction: column; gap: 16px; }
+  .magenta { color: var(--magenta-texto); font-size: 12px; }
+  .azul { color: var(--azul); letter-spacing: .1em; }
+  .suave { color: var(--texto-suave); letter-spacing: .1em; }
+  .destaque-titulo { font-size: clamp(28px, 3.4vw, 46px); font-weight: 800; letter-spacing: -.03em; line-height: 1.05; color: var(--azul); text-wrap: balance; }
+  .resumo { font-size: 17px; line-height: 1.6; color: var(--texto-suave); text-wrap: pretty; }
+  .grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 40px 24px; }
+  .card { display: flex; flex-direction: column; gap: 12px; color: var(--texto); }
+  .card:hover { text-decoration: none; }
+  .card:hover .card-titulo { color: var(--azul); }
+  .card-img { aspect-ratio: 16 / 11; border-radius: var(--raio-2xl); overflow: hidden; display: flex; padding: 10%; }
+  .card-titulo { font-size: 20px; font-weight: 700; letter-spacing: -.015em; line-height: 1.25; text-wrap: pretty; }
+  .vazio { font-size: 16px; color: var(--texto-suave); }
 </style>

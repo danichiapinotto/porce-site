@@ -1,0 +1,139 @@
+{
+  "nome": "Serena",
+  "nomeCompleto": "Cuba de Sobrepor Porcê Serena",
+  "linha": "serena",
+  "acabamento": "",
+  "modelo": "PCC4025A-BR",
+  "codigoWebcontinental": "CC2240100200120301",
+  "imagem": "/img/produtos/serena/principal.webp",
+  "cenas": [
+    "/img/produtos/serena/cena-1.webp",
+    "/img/produtos/serena/cena-2.webp",
+    "/img/produtos/serena/cena-3.webp",
+    "/img/produtos/serena/cena-4.webp"
+  ],
+  "descricao": [
+    "A Cuba de Sobrepor Porcê Serena foi desenvolvida para quem busca unir sofisticação, durabilidade e um design moderno no banheiro ou lavabo. Com formato oval e acabamento esmaltado brilhante, ela entrega um visual elegante que se destaca em bancadas de diversos estilos, desde ambientes clássicos até projetos mais contemporâneos.",
+    "Produzida em cerâmica de alta qualidade, a Cuba Serena oferece resistência, fácil higienização e longa vida útil. Seu formato ergonômico e proporções equilibradas garantem conforto no uso diário, além de otimizar o espaço da bancada. Por ser uma cuba de apoio, a instalação é simples e prática, valorizando o ambiente e proporcionando um toque premium ao décor.",
+    "Com 40,5 cm de comprimento e apenas 14,5 cm de altura, ela se adapta perfeitamente a banheiros residenciais e comerciais. A superfície esmaltada facilita a limpeza e evita manchas, permitindo que a cuba permaneça com aparência de nova por muito mais tempo.",
+    "A Cuba Serena é uma escolha ideal para quem deseja renovar o banheiro com estilo, eficiência e um acabamento impecável."
+  ],
+  "caracteristicas": [
+    {
+      "titulo": "Ideal para o seu banheiro",
+      "texto": "possui design oval moderno e elegante."
+    },
+    {
+      "titulo": "Resistente e de alta qualidade",
+      "texto": "material em cerâmica com acabamento esmaltado de alta durabilidade."
+    },
+    {
+      "titulo": "Instalação de apoio",
+      "texto": "prática e compatível com diversos estilos de banheiro."
+    },
+    {
+      "titulo": "Fácil limpeza",
+      "texto": "superfície lisa que evita acúmulo de resíduos."
+    },
+    {
+      "titulo": "Prática para o dia a dia",
+      "texto": "ideal para ambientes residenciais e comerciais."
+    }
+  ],
+  "especificacoes": [
+    {
+      "nome": "Código",
+      "valor": "PCC4025A-BR"
+    },
+    {
+      "nome": "Material",
+      "valor": "Cerâmica"
+    },
+    {
+      "nome": "Acabamento",
+      "valor": "Esmaltado"
+    },
+    {
+      "nome": "Cor",
+      "valor": "Branco"
+    },
+    {
+      "nome": "Forma",
+      "valor": "Oval"
+    },
+    {
+      "nome": "Válvula indicada",
+      "valor": "1 1/4 polegadas"
+    },
+    {
+      "nome": "Inclui torneira",
+      "valor": "Não"
+    },
+    {
+      "nome": "Inclui válvula",
+      "valor": "Não"
+    },
+    {
+      "nome": "Indicação de Uso",
+      "valor": "Comercial; Residencial"
+    },
+    {
+      "nome": "Aplicação",
+      "valor": "Sobrepor"
+    },
+    {
+      "nome": "Instruções de Limpeza",
+      "valor": "Pano macio, água e sabão neutro."
+    },
+    {
+      "nome": "Peso Bruto",
+      "valor": "12 kg"
+    },
+    {
+      "nome": "Peso Líquido",
+      "valor": "11 kg"
+    },
+    {
+      "nome": "Dimensões do Produto (C × A × L)",
+      "valor": "40,5 × 14,5 × 33 cm"
+    },
+    {
+      "nome": "Dimensões da Embalagem (C × A × L)",
+      "valor": "42,5 × 16,5 × 35 cm"
+    },
+    {
+      "nome": "Itens Inclusos",
+      "valor": "1 Cuba de Porcelana"
+    },
+    {
+      "nome": "Garantia",
+      "valor": "12 meses contra defeito de fabricação"
+    }
+  ],
+  "perguntas": [
+    {
+      "pergunta": "Qual tipo de válvula é indicado?",
+      "resposta": "A recomendação é utilizar uma válvula de 1 1/4 polegadas."
+    },
+    {
+      "pergunta": "A limpeza é fácil?",
+      "resposta": "Sim. Basta utilizar pano macio, água e sabão neutro, Itens abrasivos não são recomendados."
+    },
+    {
+      "pergunta": "Pode ser instalada em banheiro comercial?",
+      "resposta": "Sim. O modelo é indicado tanto para uso residencial quanto comercial."
+    },
+    {
+      "pergunta": "A cuba acompanha torneira?",
+      "resposta": "Não. A cuba não acompanha torneira."
+    },
+    {
+      "pergunta": "A cuba vem com kit de instalação ou válvula?",
+      "resposta": "Não. A válvula e demais itens devem ser adquiridos separadamente. <div id=\""
+    }
+  ],
+  "webcontinentalUrl": "",
+  "marketplaces": [],
+  "provisorio": false,
+  "ordem": 12
+}

@@ -8,7 +8,7 @@ import cloudflare from '@astrojs/cloudflare';
 
 const isProduction = process.env.PUBLIC_SITE_ENV === 'production';
 // No `astro dev` o servidor roda em Node: o admin (Keystatic) grava direto nos arquivos do projeto.
-// No build, o adaptador da Cloudflare gera o Worker (worker/index.ts + admin).
+// No build, o adaptador da Cloudflare gera o Worker (functions/cloudflare/worker.ts + admin).
 const isDev = process.argv.includes('dev');
 
 export default defineConfig({

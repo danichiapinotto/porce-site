@@ -1,122 +1,236 @@
 ---
 import Base from '../../layouts/Base.astro';
-import ProdutoCard from '../../components/ProdutoCard.astro';
-import SeloProvisorio from '../../components/SeloProvisorio.astro';
-import OutrasLinhas from '../../components/OutrasLinhas.astro';
-import { linhas, produtos, acabamentos as todosAcabamentos, type Linha } from '../../lib/dados';
-import { produtoSchema, breadcrumbSchema } from '../../lib/seo';
+import Img from '../../components/Img.astro';
+import CardPeca from '../../components/CardPeca.astro';
+import PainelFicha from '../../components/PainelFicha.astro';
+import { linhas, getAmbiente, vizinhas, pecas, amostra, itemDe, type Linha } from '../../lib/dados';
+import { resolverCompra, urlLinhaWc, urlLinha } from '../../lib/links';
+import { breadcrumbSchema } from '../../lib/seo';
+import { imagem } from '../../lib/imagem';
 
 export function getStaticPaths() {
-  return linhas.map((linha) => ({ params: { slug: linha.slug }, props: { linha } }));
+  return linhas.map((l) => ({ params: { slug: l.slug }, props: { linha: l } }));
 }
 
 const { linha } = Astro.props as { linha: Linha };
-const pecas = produtos.filter((p) => p.linha === linha.slug);
-const acabamentos = linha.acabamentos.map((s) => todosAcabamentos.find((a) => a.slug === s)!).filter(Boolean);
-const inicial = acabamentos[0];
-const imagens: Record<string, string> = { ...(linha.imagens ?? {}) };
+const amb = getAmbiente(linha.ambiente)!;
+const { anterior, proxima } = vizinhas(linha.slug);
+const n = linha.produtos.length;
 const pagina = `linha-${linha.slug}`;
-const schemas = [
-  breadcrumbSchema([{ nome: 'Início', url: '/' }, { nome: 'Linhas', url: '/#linhas' }, { nome: linha.nome, url: `/linhas/${linha.slug}/` }]),
-  ...pecas.map(produtoSchema),
-];
+const hero0 = imagem(linha.produtos[0].imagem);
+const descricao = `${linha.categoria} da linha ${linha.nome}, Porcê. ${pecas(n)} para ${amb.nome.toLowerCase()}.`;
 ---
-<Base title={`Linha ${linha.nome}`} description={linha.descricao} image={linha.imagem} jsonLd={schemas}>
-  <section class="secao-azul">
-    <div class="container hero-linha">
-      <nav class="breadcrumb" aria-label="Você está em">
-        <ol>
-          <li><a href="/">Início</a></li>
-          <li><a href="/#linhas">Linhas</a></li>
-          <li aria-current="page">{linha.nome}</li>
-        </ol>
-      </nav>
-      <div class="hero-linha__grid">
-        <div class="hero-linha__texto">
-          <SeloProvisorio ativo={linha.provisorio} />
-          <h1 class="hero-linha__titulo">{linha.nome}</h1>
-          <p class="hero-linha__desc">{linha.descricao}</p>
-          {inicial && (
-            <fieldset class="acabamentos" data-seletor-acabamento data-imagens-linha={JSON.stringify(imagens)} data-imagem-padrao={linha.imagem}>
-              <legend class="rotulo">Acabamento · <span data-acabamento-nome>{inicial.nome}</span></legend>
-              <div class="acabamentos__opcoes">
-                {acabamentos.map((a, i) => (
-                  <label class="amostra" title={a.nome}>
-                    <input type="radio" name="acabamento" value={a.slug} data-nome={a.nome} checked={i === 0} class="sr-only" />
-                    <span class="amostra__cor" style={`background:${a.amostra}`}></span>
-                    <span class="sr-only">{a.nome}</span>
-                  </label>
-                ))}
-              </div>
-            </fieldset>
-          )}
+<Base
+  title={`Linha ${linha.nome} · ${linha.categoria}`}
+  description={descricao}
+  image={linha.imagem}
+  pageType="linha"
+  preloadImage={{ href: linha.produtos[0].imagem, imagesrcset: hero0.webp }}
+  jsonLd={[breadcrumbSchema([{ nome: 'Porcê', url: '/' }, { nome: amb.nome, url: `/${amb.slug}/` }, { nome: linha.nome, url: urlLinha(linha.slug) }])]}
+>
+  <div data-lista={JSON.stringify({ item_list_id: linha.slug, item_list_name: `Linha ${linha.nome}`, item_category: linha.ambiente })}>
+    <section class="topo" data-hero>
+      <div class="vitrine fundo-peca">
+        <div class="vitrine-img">
+          <span class="sombra" aria-hidden="true"></span>
+          {linha.produtos.map((p, j) => (
+            <div class="hero-img" data-hero-item={j} hidden={j > 0 ? true : undefined}>
+              <Img src={p.imagem} alt={p.nomeCompleto} prioridade={j === 0} sizes="(max-width: 759px) 100vw, 60vw" class="img-peca" />
+            </div>
+          ))}
         </div>
-        <div class="midia r-3xl hero-linha__img">
-          <img src={(inicial && imagens[inicial.slug]) || linha.imagem} alt={`Linha ${linha.nome}`} width="600" height="450" fetchpriority="high" data-linha-img />
+        <div class="vitrine-info rotulo-sm">
+          <div class="vi-esq">
+            {linha.produtos.map((p, j) => (
+              <div data-hero-item={j} hidden={j > 0 ? true : undefined}>
+                <div class="vi-nome">{p.nome.toUpperCase()}</div>
+                <div class="vi-sku">{p.modelo}</div>
+              </div>
+            ))}
+          </div>
+          {linha.produtos.map((p, j) => (
+            <span class="vi-pos" data-hero-item={j} hidden={j > 0 ? true : undefined}>{String(j + 1).padStart(2, '0')} / {String(n).padStart(2, '0')}</span>
+          ))}
         </div>
       </div>
-    </div>
-  </section>
 
-  <section class="container pecas">
-    <div class="pecas__topo">
-      <h2 class="titulo-2">Peças da linha</h2>
-      {linha.fichaTecnica && (
-        <a class="btn btn--ghost btn--sm" href={linha.fichaTecnica} download>Baixar ficha técnica (PDF)</a>
-      )}
-    </div>
-    <div class="pecas__grid">
-      {pecas.map((p) => <ProdutoCard produto={p} pagina={pagina} acabamento={inicial?.slug} />)}
-    </div>
-  </section>
+      <div class="texto">
+        <div class="meta rotulo">
+          <span>{linha.num} · <a href={`/${amb.slug}/`}>{amb.nome.toUpperCase()}</a></span>
+          <a href="/#linhas" class="todas">← TODAS AS LINHAS</a>
+        </div>
+        <div class="bloco">
+          <div class="titulos">
+            <h1 class="nome-linha">/{linha.nome.toUpperCase()}</h1>
+            <p class="cat">{linha.categoria} · <span class="nw">{pecas(n)}</span></p>
+          </div>
+          {n > 1 && (
+            <div class="acabamentos">
+              {linha.produtos.map((p, j) => (
+                <span class="rotulo-sm acab-rotulo" data-hero-item={j} hidden={j > 0 ? true : undefined}>ACABAMENTO · {p.acabamentoRotulo.toUpperCase()}</span>
+              ))}
+              <div class="amostras" role="radiogroup" aria-label="Acabamento">
+                {linha.produtos.map((p, j) => (
+                  <button type="button" role="radio" class="amostra" aria-checked={j === 0 ? 'true' : 'false'} aria-label={p.acabamentoRotulo} title={p.acabamentoRotulo} data-amostra={j} tabindex={j === 0 ? 0 : -1}>
+                    <span style={`background:${amostra(p.acabamento)}`}></span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+          <div class="botoes">
+            {linha.produtos.map((p, j) => {
+              const c = resolverCompra(p, pagina);
+              return (
+                <a href={c.principal.url} target="_blank" rel="noopener" class="btn btn-branco" data-hero-item={j} hidden={j > 0 ? true : undefined} data-evento="clique_comprar" data-produto={p.slug} data-item={itemDe(p)}>
+                  {c.principal.rotulo}
+                </a>
+              );
+            })}
+            <a href="#pecas" class="btn btn-vazado">Ver as peças ↓</a>
+          </div>
+        </div>
+      </div>
+    </section>
 
-  <OutrasLinhas atual={linha.slug} />
+    <section id="pecas" class="pecas claro">
+      <div class="container pecas-conteudo">
+        <div class="pecas-topo">
+          <div class="pecas-titulos">
+            <span class="rotulo">Peças da linha /{linha.nome.toUpperCase()}</span>
+            <h2>{pecas(n).replace(/^./, (c) => c.toUpperCase())}</h2>
+          </div>
+          <span class="rotulo-sm dica">CLIQUE PARA ABRIR A FICHA →</span>
+        </div>
+        <div class="grade">
+          {linha.produtos.map((p, j) => <CardPeca p={p} indice={j} lista={`Linha ${linha.nome}`} />)}
+        </div>
+        <div>
+          <a href={urlLinhaWc(linha)} target="_blank" rel="noopener" class="btn btn-contorno" data-evento="clique_comprar" data-linha={linha.slug}>Ver linha na Webcontinental ↗</a>
+        </div>
+      </div>
+    </section>
+
+    {linha.cenas.length > 0 && (
+      <section class="cenas" aria-label={`Em cena: linha ${linha.nome}`}>
+        <span class="rotulo cenas-rotulo">Em cena · /{linha.nome.toUpperCase()}</span>
+        <div class="cenas-lista" tabindex="0" role="region" aria-label="Fotos ambientadas (role para o lado)">
+          {linha.cenas.map((c) => (
+            <div class="cena zoom">
+              <Img src={c} alt="" sizes="(max-width: 759px) 78vw, 380px" />
+            </div>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <nav class="vizinhas" aria-label="Outras linhas">
+      <a href={urlLinha(anterior.slug)} class="viz" rel="prev">
+        <span class="rotulo">← {anterior.num}</span>
+        <span class="viz-nome">/{anterior.nome.toUpperCase()}</span>
+      </a>
+      <a href={urlLinha(proxima.slug)} class="viz viz-dir" rel="next">
+        <span class="rotulo">{proxima.num} →</span>
+        <span class="viz-nome">/{proxima.nome.toUpperCase()}</span>
+      </a>
+    </nav>
+  </div>
+  <PainelFicha />
 </Base>
 
 <style>
-  .hero-linha { padding-top: 40px; padding-bottom: 72px; display: flex; flex-direction: column; gap: 32px; }
-  .hero-linha .breadcrumb li[aria-current] { color: var(--texto-suave-sobre-azul); }
-  .hero-linha__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 48px; align-items: center; }
-  .hero-linha__texto { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
-  .hero-linha__titulo { font-size: clamp(48px, 7vw, 88px); font-weight: 800; letter-spacing: -.04em; line-height: 1; }
-  .hero-linha__desc { font-size: 19px; line-height: 1.6; color: var(--texto-suave-sobre-azul); max-width: 480px; text-wrap: pretty; }
-  .hero-linha__img { aspect-ratio: 4 / 3; }
+  .topo { display: flex; flex-wrap: wrap; flex-direction: row-reverse; min-height: calc(100vh - var(--header)); }
+  .vitrine { flex: 1.55 1 460px; min-width: 0; position: relative; min-height: min(70vh, 640px); overflow: hidden; }
+  .vitrine-img { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: clamp(40px, 7vw, 96px); transition: transform 1.4s var(--ease-out); }
+  .vitrine:hover .vitrine-img { transform: scale(1.04); }
+  .hero-img { position: relative; width: 100%; height: 100%; display: flex; }
+  .hero-img[hidden] { display: none; }
+  .sombra { position: absolute; left: 18%; right: 18%; bottom: 9%; height: 7%; border-radius: 50%; background: radial-gradient(closest-side, rgba(14,27,44,.16), rgba(14,27,44,0)); }
+  .vitrine-info { position: absolute; top: 20px; left: 24px; right: 24px; display: flex; justify-content: space-between; gap: 16px; pointer-events: none; color: var(--texto-2); }
+  .vi-esq { flex: 1; min-width: 0; }
+  .vi-nome { color: var(--azul); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .vi-sku, .vi-pos { color: var(--texto-suave); white-space: nowrap; margin-top: 4px; }
+  .vi-pos { margin-top: 0; }
 
-  .acabamentos { border: 0; margin: 0; padding: 0; min-width: 0; }
-  .acabamentos .rotulo { padding: 0; margin-bottom: 10px; color: var(--texto-suave-sobre-azul); }
-  .acabamentos__opcoes { display: flex; gap: 10px; flex-wrap: wrap; }
-  .amostra { cursor: pointer; display: inline-flex; border-radius: 999px; }
-  .amostra__cor {
-    width: 44px; height: 44px; border-radius: 999px; border: 2px solid transparent;
-    outline: 2px solid var(--azul); outline-offset: -4px; transition: border-color .2s var(--ease-out);
+  .texto { flex: 1 1 360px; min-width: 0; padding: clamp(28px, 4vw, 56px) var(--gutter) clamp(28px, 4vw, 48px); display: flex; flex-direction: column; justify-content: space-between; gap: 40px; }
+  .meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; letter-spacing: .12em; }
+  .meta a:hover { color: #FFFFFF; }
+  .todas { white-space: nowrap; min-height: 32px; }
+  .bloco { display: flex; flex-direction: column; gap: 28px; }
+  .titulos { display: flex; flex-direction: column; gap: 14px; }
+  .nome-linha { font-size: clamp(48px, 5.6vw, 104px); font-weight: 800; letter-spacing: -.05em; line-height: .92; }
+  .cat { font-size: 18px; line-height: 1.5; color: var(--texto-sobre-azul); text-wrap: pretty; }
+  .nw { white-space: nowrap; }
+  .acabamentos { display: flex; flex-direction: column; gap: 12px; padding-top: 24px; border-top: 1px solid var(--linha-sobre-azul); }
+  .acab-rotulo { color: var(--texto-sobre-azul); letter-spacing: .14em; }
+  .amostras { display: flex; flex-wrap: wrap; gap: 10px; }
+  .amostra { all: unset; cursor: pointer; width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: inset 0 0 0 2px transparent; transition: box-shadow .25s; }
+  .amostra[aria-checked='true'] { box-shadow: inset 0 0 0 2px #FFFFFF; }
+  .amostra span { width: 30px; height: 30px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(255,255,255,.35); }
+  .amostra:focus-visible { outline: 3px solid #FFFFFF; outline-offset: 2px; }
+  .botoes { display: flex; flex-wrap: wrap; gap: 12px; }
+  .botoes [hidden] { display: none; }
+
+  .pecas { scroll-margin-top: var(--header); }
+  .pecas-conteudo { padding-top: 64px; padding-bottom: 80px; display: flex; flex-direction: column; gap: 32px; }
+  .pecas-topo { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 16px; }
+  .pecas-titulos { display: flex; flex-direction: column; gap: 8px; }
+  .pecas h2 { font-size: clamp(28px, 3.4vw, 44px); font-weight: 800; letter-spacing: -.03em; color: var(--azul); }
+  .dica { color: var(--texto-suave); }
+  .grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 24px; }
+
+  .cenas { padding: 56px 0 64px; display: flex; flex-direction: column; gap: 20px; }
+  .cenas-rotulo { padding: 0 var(--gutter); }
+  .cenas-lista { display: flex; gap: 16px; overflow-x: auto; padding: 0 var(--gutter); scrollbar-width: none; scroll-snap-type: x proximity; overscroll-behavior-x: contain; }
+  .cenas-lista:focus-visible { outline-offset: -3px; }
+  .cena { flex-shrink: 0; width: min(78vw, 380px); aspect-ratio: 1; border-radius: var(--raio-2xl); overflow: hidden; background: var(--azul-hover); scroll-snap-align: start; }
+  .cena :global(img) { width: 100%; height: 100%; object-fit: cover; }
+
+  .vizinhas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--linha-sobre-azul); }
+  .viz { padding: 36px var(--gutter); display: flex; flex-direction: column; gap: 8px; border-right: 1px solid var(--linha-sobre-azul); }
+  .viz:hover { background: var(--azul-hover); text-decoration: none; }
+  .viz-dir { align-items: flex-end; text-align: right; border-right: 0; }
+  .viz-nome { font-size: clamp(24px, 3.4vw, 44px); font-weight: 800; letter-spacing: -.03em; }
+
+  /* Celular: foto grande no topo, nome inteiro abaixo (sem quebrar a palavra), ~70% da tela */
+  @media (max-width: 759px) {
+    .topo { flex-direction: column; min-height: 0; }
+    .vitrine { flex: none; height: 56svh; min-height: 320px; }
+    .vitrine-img { padding: 48px 24px 24px; }
+    .texto { flex: none; padding-top: 20px; gap: 24px; }
+    .meta { order: 2; }
+    .nome-linha { font-size: min(13vw, 64px); white-space: nowrap; letter-spacing: -.04em; }
+    .cat { font-size: 16px; }
+    .bloco { gap: 20px; }
+    .botoes .btn { flex: 1 1 100%; }
+    .pecas-conteudo { padding-top: 40px; padding-bottom: 56px; gap: 24px; }
+    .dica { display: none; }
+    .grade { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 12px; }
+    .viz { padding: 28px 16px; min-height: 120px; justify-content: center; }
+    .viz-nome { font-size: clamp(20px, 6.4vw, 28px); }
   }
-  .amostra:hover .amostra__cor { border-color: var(--texto-suave-sobre-azul); }
-  .amostra input:checked + .amostra__cor { border-color: #FFFFFF; }
-  .amostra input:focus-visible + .amostra__cor { box-shadow: 0 0 0 3px var(--azul), 0 0 0 5px #FFFFFF; }
-
-  .pecas { padding-top: 72px; padding-bottom: 72px; display: flex; flex-direction: column; gap: 32px; }
-  .pecas__topo { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 16px; }
-  .pecas__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 20px; }
 </style>
 
 <script>
-  // Seletor de acabamento: troca rótulos e, quando houver foto do acabamento, a imagem.
-  const seletor = document.querySelector<HTMLFieldSetElement>('[data-seletor-acabamento]');
-  if (seletor) {
-    const imagensLinha: Record<string, string> = JSON.parse(seletor.dataset.imagensLinha || '{}');
-    const padrao = seletor.dataset.imagemPadrao || '';
-    const imgLinha = document.querySelector<HTMLImageElement>('[data-linha-img]');
-    seletor.addEventListener('change', (e) => {
-      const input = e.target as HTMLInputElement;
-      const slug = input.value;
-      const nome = input.dataset.nome || '';
-      document.querySelectorAll('[data-acabamento-nome]').forEach((el) => (el.textContent = nome));
-      if (imgLinha) imgLinha.src = imagensLinha[slug] || padrao;
-      document.querySelectorAll<HTMLElement>('[data-produto]').forEach((card) => {
-        const imgs: Record<string, string> = JSON.parse(card.dataset.imagens || '{}');
-        const img = card.querySelector<HTMLImageElement>('[data-produto-img]');
-        const src = imgs[slug] || Object.values(imgs)[0];
-        if (img && src) img.src = src;
+  // Seletor de acabamento do topo: troca foto, nome, código e botão de compra.
+  const hero = document.querySelector<HTMLElement>('[data-hero]');
+  if (hero) {
+    const amostras = [...hero.querySelectorAll<HTMLButtonElement>('[data-amostra]')];
+    const escolher = (j: number, focar = false) => {
+      amostras.forEach((a, k) => {
+        a.setAttribute('aria-checked', String(k === j));
+        a.tabIndex = k === j ? 0 : -1;
+        if (k === j && focar) a.focus();
+      });
+      hero.querySelectorAll<HTMLElement>('[data-hero-item]').forEach((el) => (el.hidden = el.dataset.heroItem !== String(j)));
+    };
+    amostras.forEach((a, k) => {
+      a.addEventListener('click', () => escolher(k));
+      a.addEventListener('keydown', (e) => {
+        const d = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 0;
+        if (!d) return;
+        e.preventDefault();
+        escolher((k + d + amostras.length) % amostras.length, true);
       });
     });
   }

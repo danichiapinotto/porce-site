@@ -1,34 +1,36 @@
 ---
-// Uso no MDX: <ProdutoCitado id="imp-misturador-bica-alta" />
-import CtaCompra from './CtaCompra.astro';
-import { getProduto, getLinha, imagemProduto } from '../lib/dados';
+/** Card de produto dentro de um post: <ProdutoCitado id="hestia-preta" /> */
+import Img from './Img.astro';
+import { getProduto, getLinha, brl, itemDe } from '../lib/dados';
+import { resolverCompra, urlLinha, urlProduto } from '../lib/links';
 
 interface Props { id: string; pagina?: string }
-const { id, pagina } = Astro.props;
-const produto = getProduto(id);
-if (!produto) throw new Error(`<ProdutoCitado>: produto "${id}" não existe em src/data/produtos/`);
-const linha = getLinha(produto.linha);
-const campanha = pagina ?? `blog-${Astro.url.pathname.split('/').filter(Boolean).pop()}`;
+const { id, pagina = 'blog' } = Astro.props;
+const p = getProduto(id);
+const l = p ? getLinha(p.linha) : undefined;
+const compra = p ? resolverCompra(p, pagina) : undefined;
 ---
-<aside class="citado" aria-label="Produto citado">
-  <img src={imagemProduto(produto)} alt={produto.nome} width="88" height="88" loading="lazy" decoding="async" />
-  <div class="citado__corpo">
-    <span class="categoria">Produto citado</span>
-    <span class="citado__nome">
-      {produto.nome} · <a href={`/linhas/${produto.linha}/`}>Linha {linha?.nome}</a>
+{p && l && compra && (
+  <aside class="citado" aria-label={`Produto citado: ${p.nomeCompleto}`}>
+    <a href={urlProduto(p.slug)} class="foto fundo-peca" tabindex="-1" aria-hidden="true"><Img src={p.imagem} alt="" sizes="104px" class="img-peca" /></a>
+    <span class="txt">
+      <span class="rotulo-sm magenta">PRODUTO CITADO · /{l.nome.toUpperCase()}</span>
+      <a href={urlProduto(p.slug)} class="nome">{p.nomeCompleto}</a>
+      {p.preco != null && <span class="preco">{brl(p.preco)}</span>}
+      <span class="botoes">
+        <a href={compra.principal.url} target="_blank" rel="noopener" class="btn btn-azul btn-sm" data-evento="clique_comprar" data-produto={p.slug} data-item={itemDe(p)}>{compra.principal.rotulo}</a>
+        <a href={urlLinha(l.slug)} class="btn btn-contorno btn-sm">Ver linha /{l.nome.toUpperCase()}</a>
+      </span>
     </span>
-    <CtaCompra produto={produto} pagina={campanha} variante="citado" />
-  </div>
-</aside>
+  </aside>
+)}
 
 <style>
-  .citado {
-    border-radius: var(--raio-2xl); border: 1px solid var(--borda-forte); background: var(--superficie);
-    padding: 20px; display: flex; gap: 18px; align-items: center; flex-wrap: wrap; line-height: 1.4;
-  }
-  .citado img { width: 88px; height: 88px; object-fit: cover; border-radius: var(--raio-lg); background: var(--placeholder); }
-  .citado__corpo { flex: 1; min-width: 200px; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
-  .citado__nome { font-size: 17px; font-weight: 700; color: var(--texto); line-height: 1.3; }
-  .citado__nome a { color: var(--texto); }
-  .citado__nome a:hover { color: var(--azul); }
+  .citado { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; padding: 18px; border-radius: var(--raio-2xl); border: 1px solid var(--borda-forte); }
+  .foto { width: 104px; height: 104px; flex-shrink: 0; border-radius: var(--raio-lg); overflow: hidden; display: flex; padding: 6px; }
+  .txt { flex: 1 1 220px; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; line-height: 1.3; }
+  .magenta { color: var(--magenta-texto); }
+  .nome { font-size: 17px; font-weight: 700; color: var(--texto); }
+  .preco { font-size: 15px; font-weight: 700; color: var(--azul); }
+  .botoes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
 </style>

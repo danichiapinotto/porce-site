@@ -1,0 +1,9 @@
+antiga;nova;status;nota
+/pagina-exemplo/;/;301;Página de exemplo criada pela instalação do WordPress (sem conteúdo da Porcê). Única página institucional era a home.
+/ola-mundo/;/blog/;301;Post de exemplo do WordPress ("Olá, mundo!"). O mais próximo é o blog.
+/feed/;/blog/;301;Feed RSS do WordPress.
+/comments/feed/;/blog/;301;Feed de comentários do WordPress.
+/category/sem-categoria/;/blog/;301;Categoria padrão do WordPress.
+/home/;/;301;Slug da página inicial no WordPress (id 12).
+/?page_id=2;/;301;Endereço curto da página de exemplo (tratado na CloudFront Function; o _redirects não casa query).
+/?p=1;/blog/;301;Endereço curto do post de exemplo (idem).

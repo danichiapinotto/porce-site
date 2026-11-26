@@ -1,0 +1,90 @@
+---
+/**
+ * Capa da Home: duas fotos ambientadas clicáveis (Banheiro → /banheiro/, Cozinha → /cozinha/).
+ * No desktop, ao passar o mouse numa linha da lista, a capa mostra a peça daquela linha.
+ * No celular, as fotos viram um carrossel arrastável, abaixo do título.
+ */
+import Img from './Img.astro';
+import { imagem } from '../lib/imagem';
+import type { Linha } from '../lib/dados';
+
+interface Props { linhas: Linha[] }
+const { linhas } = Astro.props;
+const fotos = [
+  { href: '/banheiro/', src: '/img/marca/ambiente-banheiro.webp', alt: 'Cuba de sobrepor Porcê em bancada de madeira', rotulo: 'BANHEIRO', aria: 'Ver produtos para banheiro', pos: '50% 40%' },
+  { href: '/cozinha/', src: '/img/marca/ambiente-cozinha.webp', alt: 'Torneira gourmet Porcê preta em cozinha', rotulo: 'COZINHA', aria: 'Ver produtos para cozinha', pos: '50% 30%' },
+];
+---
+<div class="capa" data-capa-raiz>
+  <div class="colagem" data-colagem>
+    {fotos.map((f, i) => (
+      <a href={f.href} class={`foto foto-${i}`} aria-label={f.aria}>
+        <Img src={f.src} alt={f.alt} prioridade sizes="(max-width: 759px) 80vw, 50vw" style={`object-position:${f.pos}`} />
+        <span class="etiqueta">{f.rotulo} →</span>
+      </a>
+    ))}
+  </div>
+  <div class="produtos fundo-peca" aria-hidden="true" data-capas>
+    {linhas.map((l) => {
+      const i = imagem(l.imagem);
+      return (
+        <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-capa-de={l.slug} data-src={l.imagem} data-srcset={i.webp} sizes="40vw" width={i.width} height={i.height} alt="" class="img-peca" />
+      );
+    })}
+    <span class="nome-capa" data-capa-nome></span>
+  </div>
+</div>
+
+<style>
+  .capa { position: sticky; top: 84px; height: min(calc(100vh - 108px), max(min(125vw, 560px), (100vw - 955px) * 100)); min-height: 420px; }
+  .colagem { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; transition: opacity .6s var(--ease-out); }
+  .foto { position: relative; border-radius: var(--raio-3xl); overflow: hidden; background: var(--fundo-peca); }
+  .foto-0 { grid-column: 1 / 4; }
+  .foto-1 { grid-column: 4 / 6; background: #6E6E70; }
+  .foto :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease-out); }
+  .foto:hover :global(img) { transform: scale(1.05); }
+  .foto:focus-visible { outline-offset: 3px; }
+  .etiqueta { position: absolute; left: 14px; bottom: 14px; padding: 7px 12px; border-radius: 999px; background: var(--magenta-texto); color: #FFFFFF; font-family: var(--fonte-mono); font-size: 12px; font-weight: 600; letter-spacing: .12em; }
+  .produtos { position: absolute; inset: 0; border-radius: var(--raio-3xl); overflow: hidden; opacity: 0; transition: opacity .6s var(--ease-out); pointer-events: none; }
+  .produtos img { position: absolute; inset: 0; padding: 8%; opacity: 0; transform: scale(1); transition: opacity .6s var(--ease-out), transform 7s linear; }
+  .produtos img.on { opacity: 1; transform: scale(1.06); }
+  .nome-capa { position: absolute; left: 20px; bottom: 18px; font-family: var(--fonte-mono); font-size: 12px; letter-spacing: .12em; color: var(--azul); font-weight: 600; }
+  .capa.com-produto .colagem { opacity: 0; }
+  .capa.com-produto .produtos { opacity: 1; }
+
+  @media (max-width: 759px) {
+    .capa { position: static; height: auto; min-height: 0; }
+    .colagem { position: static; display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 calc(var(--gutter) * -1); padding: 0 var(--gutter); scrollbar-width: none; overscroll-behavior-x: contain; }
+    .foto { flex: 0 0 80%; aspect-ratio: 4 / 5; scroll-snap-align: center; }
+    .produtos { display: none; }
+  }
+</style>
+
+<script>
+  // Só no desktop (com mouse): a capa mostra a peça da linha em foco. As imagens carregam no primeiro hover.
+  const raiz = document.querySelector<HTMLElement>('[data-capa-raiz]');
+  if (raiz && matchMedia('(hover: hover) and (min-width: 760px)').matches) {
+    const capas = [...raiz.querySelectorAll<HTMLImageElement>('[data-capa-de]')];
+    const nome = raiz.querySelector<HTMLElement>('[data-capa-nome]')!;
+    let carregado = false;
+    const carregar = () => {
+      if (carregado) return;
+      carregado = true;
+      capas.forEach((img) => { img.srcset = img.dataset.srcset || ''; img.src = img.dataset.src || ''; });
+    };
+    const mostrar = (slug: string | null, rotulo = '') => {
+      raiz.classList.toggle('com-produto', !!slug);
+      capas.forEach((img) => img.classList.toggle('on', img.dataset.capaDe === slug));
+      nome.textContent = rotulo;
+    };
+    document.querySelectorAll<HTMLAnchorElement>('[data-capa]').forEach((a) => {
+      const ativar = () => { carregar(); mostrar(a.dataset.capa!, a.querySelector('.nome')?.textContent || ''); };
+      a.addEventListener('mouseenter', ativar);
+      a.addEventListener('focus', ativar);
+    });
+    document.querySelectorAll<HTMLElement>('[data-lista-linhas]').forEach((l) => {
+      l.addEventListener('mouseleave', () => mostrar(null));
+      l.addEventListener('focusout', (e) => { if (!l.contains(e.relatedTarget as Node)) mostrar(null); });
+    });
+  }
+</script>
