@@ -4,7 +4,7 @@ Novo site da Porcê (porce.com.br), marca de louças e metais para banheiro e co
 
 - **Referência aprovada (fonte de verdade de layout e textos):** `../Porce Redesign com Blog/Porce Colecao v2.dc.html`.
 - **Briefing completo:** `../Porce Redesign com Blog/Prompt Claude Code.md`.
-- **Branch:** `colecao-v2`. A `main` tem a versão anterior, feita a partir da "Porce Redesign v2".
+- **Branch:** `colecao-v2`, publicada no `porce-staging` em 26/11/2026 com Basic Auth (usuário `porce`; a senha fica com o cliente). A `main` tem a versão anterior, feita a partir da "Porce Redesign v2".
 
 ## Regras do cliente
 
@@ -63,10 +63,10 @@ Novo site da Porcê (porce.com.br), marca de louças e metais para banheiro e co
 ## Pendências
 
 1. Keystatic Cloud: criar o projeto, preencher `KEYSTATIC_CLOUD_PROJECT` e convidar os editores.
-2. Publicar o `traqueamento-api-porce`:
-   - criar o D1 `porce-tracking` e aplicar as migrações;
-   - criar o projeto Pages e configurar as variáveis;
-   - preencher `EVENTOS_ORIGEM` e `EVENTOS_PROXY_KEY` no site.
+2. `traqueamento-api-porce` publicado em https://traqueamento-api-porce.pages.dev (26/11), com `PROXY_KEY`, `ALLOWED_ORIGINS` e `DASH_USER`/`DASH_PASS`. O site já tem `EVENTOS_ORIGEM` e `EVENTOS_PROXY_KEY`.
+   - **Sem D1:** a conta atingiu o limite de 10 bancos do plano gratuito. A CAPI funciona, mas o painel e o histórico ficam vazios.
+   - Quando houver espaço: `wrangler d1 create porce-tracking`, `npm run migrar`, binding `DB` no projeto e novo deploy.
+   - Faltam `META_PIXEL_ID` e `META_ACCESS_TOKEN`.
 3. `CONTACT_TO`: definir um e-mail que funcione. O domínio não tem MX.
 4. IDs de GA4, Meta e Google Ads, quando as contas existirem.
 5. AWS: escolher entre CloudFormation e Terraform antes de escrever o template.
