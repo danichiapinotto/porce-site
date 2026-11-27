@@ -26,6 +26,8 @@ Novo site da Porcê (www.porce.com.br): louças e metais para banheiro e cozinha
 | `npm run deploy:staging` | Publica no Worker `porce-staging`. Precisa de `npx wrangler login` |
 | `npm run build:lambda` | Empacota `/api/*` para a AWS Lambda em `dist-lambda/index.mjs` |
 
+**Publicação automática:** o Workers Builds está ligado ao repositório. Cada commit na `main` (inclusive os feitos pelo admin) roda `npm run build:staging` e `npx wrangler deploy`. Acompanhe em Cloudflare → Workers → porce-staging → Deployments.
+
 **Build diário:** os preços só mudam no build. Agende um build por dia. Na fase 1, use um Cron Trigger ou um GitHub Action que rode `npm run deploy:staging`; na fase 2, o pipeline da TI.
 
 ## Estrutura
