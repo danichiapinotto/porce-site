@@ -1,0 +1,42 @@
+{
+  "nome": "Teste",
+  "nomeCompleto": "Teste",
+  "linha": "aura",
+  "acabamento": "teste",
+  "modelo": "teste",
+  "codigoWebcontinental": "teste",
+  "imagem": "/img/produtos/teste/imagem.png",
+  "cenas": [
+    "/img/produtos/teste/cenas/0.png"
+  ],
+  "descricao": [
+    "teste, teste, teste, teste"
+  ],
+  "caracteristicas": [
+    {
+      "titulo": "testeteste ",
+      "texto": "testeteste "
+    }
+  ],
+  "especificacoes": [
+    {
+      "nome": "teste",
+      "valor": "teste"
+    }
+  ],
+  "perguntas": [
+    {
+      "pergunta": "teste",
+      "resposta": "teste"
+    }
+  ],
+  "webcontinentalUrl": "https://www.webcontinental.com.br/porce/porc%C3%AA?_q=porc%C3%AA&fuzzy=0&initialMap=ft&initialQuery=porc%C3%AA&map=brand,ft&operator=andhttps://www.webcontinental.com.br/porce/porc%C3%AA?_q=porc%C3%AA&fuzzy=0&initialMap=ft&initialQuery=porc%C3%AA&map=brand,ft&operator=and",
+  "marketplaces": [
+    {
+      "loja": "webcontinental",
+      "url": "https://www.webcontinental.com.br/porce/porc%C3%AA?_q=porc%C3%AA&fuzzy=0&initialMap=ft&initialQuery=porc%C3%AA&map=brand,ft&operator=and"
+    }
+  ],
+  "provisorio": false,
+  "ordem": 100
+}
