@@ -1,15 +1,15 @@
 {
-  "nome": "Abstratus Branco",
+  "nome": "Abstratus Branco 2",
   "nomeCompleto": "Vaso Sanitário Monobloco Porcê Abstratus com Assento Branco",
   "linha": "abstratus",
   "acabamento": "Branco",
   "modelo": "PVS42MBSFA-BR",
   "codigoWebcontinental": "VA2240020202002112",
-  "imagem": "/img/produtos/abstratus-branco/principal.webp",
+  "imagem": "/img/produtos/abstratus-branco/imagem.webp",
   "cenas": [
-    "/img/produtos/abstratus-branco/cena-1.webp",
-    "/img/produtos/abstratus-branco/cena-2.webp",
-    "/img/produtos/abstratus-branco/cena-3.webp"
+    "/img/produtos/abstratus-branco/cenas/0.webp",
+    "/img/produtos/abstratus-branco/cenas/1.webp",
+    "/img/produtos/abstratus-branco/cenas/2.webp"
   ],
   "descricao": [
     "Transforme o seu banheiro em um espaço sofisticado e funcional com o Vaso Sanitário Monobloco Porcê Abstratus. Este modelo monobloco combina elegância, eficiência e praticidade, oferecendo não apenas um design moderno, mas também um desempenho superior. Ideal para quem busca aliar estética e funcionalidade, ele garante uma experiência única no seu dia a dia. Com sua construção compacta e sistema de descarga avançado, ele proporciona mais higiene, conforto e muita economia de água."
@@ -107,7 +107,6 @@
     }
   ],
   "perguntas": [],
-  "webcontinentalUrl": "",
   "marketplaces": [],
   "provisorio": false,
   "ordem": 20
