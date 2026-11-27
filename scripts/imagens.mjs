@@ -43,7 +43,7 @@ await Promise.all(
         const destino = `${base}@${w}.${fmt}`;
         if (fs.existsSync(destino) && fs.statSync(destino).mtimeMs >= mtime) continue;
         const img = sharp(f).resize({ width: w });
-        await (fmt === 'webp' ? img.webp({ quality: 78 }) : img.avif({ quality: 55, effort: 4 })).toFile(destino);
+        await (fmt === 'webp' ? img.webp({ quality: 78 }) : img.avif({ quality: 55, effort: 1 })).toFile(destino);
         geradas++;
       }
     }
