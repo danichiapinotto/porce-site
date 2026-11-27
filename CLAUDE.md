@@ -39,7 +39,7 @@ Novo site da Porcê (porce.com.br), marca de louças e metais para banheiro e co
 - **Dados:** um JSON por item em `src/data/*`, lidos em `src/lib/dados.ts`.
   - `precos.json` é gerado pelo `scripts/sync-vtex.ts`, que lê a API VTEX da Webcontinental e indexa pelo `RefId`, ou seja, o código Webcontinental.
   - Se a API falhar, ficam os preços anteriores.
-- **Imagens:** `scripts/imagens.mjs` gera variantes `@<largura>.webp/.avif` (fora do git) e `src/generated/imagens.json`. Use o componente `Img.astro`.
+- **Imagens:** `scripts/imagens.mjs` gera variantes `@<largura>.webp/.avif` **versionadas no git** (para o build na nuvem não refazer tudo), com o controle em `public/img/variantes.json` (SHA-1 de cada original), e `src/generated/imagens.json`. Use o componente `Img.astro`.
 - **Ficha:** `Ficha.astro` é o mesmo componente na página `/produtos/[slug]/` e no painel (`PainelFicha.astro`).
   - O painel busca a página por fetch e muda o endereço com `pushState`.
   - O CSS fica em `src/styles/ficha.css` (global, com escopo `.ficha`), porque o painel injeta o HTML.

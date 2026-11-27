@@ -1,0 +1,582 @@
+{
+ "/img/blog/banheiro-pequeno-decisoes-de-layout-que-fazem/capa.webp": {
+  "hash": "c82377d43de6670f83d8a6efc65fb9a628b4f354",
+  "w": 800,
+  "h": 800
+ },
+ "/img/blog/como-limpar-metais-sem-manchar-o-acabamento/capa.webp": {
+  "hash": "2230bc4435d6bda79491ed59ea1d9a62db7cb683",
+  "w": 800,
+  "h": 800
+ },
+ "/img/blog/cromado-escovado-dourado-ou-preto-fosco-como/capa.webp": {
+  "hash": "2f4a744bffcc26391a5b824f180c5f0f4a9cfbe0",
+  "w": 800,
+  "h": 800
+ },
+ "/img/blog/cuba-de-apoio-ou-de-embutir-pros/capa.webp": {
+  "hash": "e0d0697d8b75cffc9bdb7383b99083cdefc74c4c",
+  "w": 800,
+  "h": 800
+ },
+ "/img/blog/do-esboco-a-peca-como-nasce-uma/capa.webp": {
+  "hash": "f7954881717017cb7cc056e550f7c06d7acca78b",
+  "w": 800,
+  "h": 800
+ },
+ "/img/blog/metais-coloridos-na-cozinha-como-usar-sem/capa.webp": {
+  "hash": "9d072363dfac99acf043d900bc7b14ce1a333ddf",
+  "w": 800,
+  "h": 800
+ },
+ "/img/blog/monocomando-ou-duas-alavancas-como-escolher-o/capa.webp": {
+  "hash": "c12e7b54aca1a13a1944a25e73c2399ca6619b51",
+  "w": 800,
+  "h": 800
+ },
+ "/img/marca/ambiente-banheiro.webp": {
+  "hash": "b2b7ebd5b10f269ac4dd17e5cbdb2cf99500fe84",
+  "w": 1000,
+  "h": 1180
+ },
+ "/img/marca/ambiente-cozinha.webp": {
+  "hash": "977bc78e3e26b53b8083c0162aa483804f31f8f9",
+  "w": 1100,
+  "h": 1400
+ },
+ "/img/marca/banner-banheiro-mobile.webp": {
+  "hash": "466c14b0110295f5c0fe585facf7b9816519defe",
+  "w": 1080,
+  "h": 1350
+ },
+ "/img/marca/banner-banheiro.webp": {
+  "hash": "18c673edebf9bfc90d2c052216ec096a8d5f2519",
+  "w": 1852,
+  "h": 849
+ },
+ "/img/marca/banner-cozinha-mobile.webp": {
+  "hash": "6c87c04a3849c90ca93fdecc9414c2d6d6a47288",
+  "w": 1080,
+  "h": 1350
+ },
+ "/img/marca/banner-cozinha.webp": {
+  "hash": "b03d99c99053bd20abe4845789ba5b292522ffa6",
+  "w": 1852,
+  "h": 849
+ },
+ "/img/marca/og-porce.png": {
+  "hash": "be56800d93f4c9ecf3a8507c33340bd4afa29ccc",
+  "w": 1200,
+  "h": 630
+ },
+ "/img/produtos/abstratus-branco/cenas/0.webp": {
+  "hash": "60dd6a927374f9ee5686ef314cd319b8ccb4c537",
+  "w": 900,
+  "h": 900
+ },
+ "/img/produtos/abstratus-branco/cenas/1.webp": {
+  "hash": "feb2a3a27320ab9e7468870de1e27ec74b9ea590",
+  "w": 900,
+  "h": 900
+ },
+ "/img/produtos/abstratus-branco/cenas/2.webp": {
+  "hash": "e68240a4a67fa01c6b04b66b622d8d742010ef86",
+  "w": 900,
+  "h": 900
+ },
+ "/img/produtos/abstratus-branco/cenas/3.jpg": {
+  "hash": "6709b5615622f6ce4cc559e161c70fb2989325a3",
+  "w": 280,
+  "h": 280
+ },
+ "/img/produtos/abstratus-branco/imagem.webp": {
+  "hash": "3a32ddd72d3a5209684b0ec4b9bd9ec5d9933754",
+  "w": 800,
+  "h": 800
+ },
+ "/img/produtos/aura/cena-1.webp": {
+  "hash": "5f64d4ed44a39468b7c64de3dc142456911546a0",
+  "w": 900,
+  "h": 900
+ },
+ "/img/produtos/aura/cena-2.webp": {
+  "hash": "3a0ee5f812552765d3daa9e40f50eef466400eee",
+  "w": 900,
+  "h": 900
+ },
+ "/img/produtos/aura/principal.webp": {
+  "hash": "2305bd7d21e5144fb154a73e7f7f4cf600650f22",
+  "w": 800,
+  "h": 800
+ },
+ "/img/produtos/essenza/cena-1.webp": {
+  "hash": "01614d58da47e77cbe9d6120627400d5af2ea2eb",
+  "w": 900,
+  "h": 900
+ },
+ "/img/produtos/essenza/cena-2.webp": {
+  "hash": "c633f6b4de5869cd8fb1bc83fc3904e6923cbadc",
+  "w": 900,
+  "h": 900
+ },
+ "/img/produtos/essenza/cena-3.webp": {
+  "hash": "bebd83460cf1e4acdb6604ce585d37ecd22bed24",
+  "w": 900,
+  "h": 900
+ },
+ "/img/produtos/essenza/principal.webp": {
+  "hash": "609a720027f56c7a478fb6b76aeb2e5b0412c072",
+  "w": 800,
+  "h": 800
+ },
+ "/img/produtos/hestia-aco-inox-escovado/cena-1.webp": {
+  "hash": "45740b1c08ed5549658b95d81db4ffa266b00488",
+  "w": 900,
+  "h": 900
+ },
+ "/img/produtos/hestia-aco-inox-escovado/cena-2.webp": {
+  "hash": "a49e91c8a9f0bb838fc14fd615e9d7114a8f927a",
+  "w": 900,
+  "h": 900
+ },
+ "/img/produtos/hestia-aco-inox-escovado/cena-3.webp": {
+  "hash": "0634dcfd912b28ae075e85a3bada0b128c56e67a",
+  "w": 900,
+  "h": 900
+ },
+ "/img/produtos/hestia-aco-inox-escovado/principal.webp": {
+  "hash": "2230bc4435d6bda79491ed59ea1d9a62db7cb683",
+  "w": 800,
+  "h": 800
+ },
+ "/img/produtos/hestia-cinza/cena-1.webp": {
+  "hash": "12ef2a21f6d924ce3671c8b55e0f1748a5c9a96d",
+  "w": 900,
+  "h": 900
+ },
+ "/img/produtos/hestia-cinza/cena-2.webp": {
+  "hash": "2b3b30106cc3092c9be468301da07c28a233d482",
+  "w": 900,
+  "h": 900
+ },
+ "/img/produtos/hestia-cinza/cena-3.webp": {
+  "hash": "e4d707d944cf0e249ba42769ff7746013f28dece",
+  "w": 900,
+  "h": 900
+ },
+ "/img/produtos/hestia-cinza/cena-4.webp": {
+  "hash": "df89746b973b52ed13d1407b4198a51ee56f24a3",
+  "w": 900,
+  "h": 900
+ },
+ "/img/produtos/hestia-cinza/principal.webp": {
+  "hash": "df8580503a27c6c83668f14af57b68aede7e354f",
+  "w": 800,
+  "h": 800
+ },
+ "/img/produtos/hestia-preta/cena-1.webp": {
+  "hash": "36d1257d5b5a1f64446edf17ca598a6846e0d28c",
+  "w": 900,
+  "h": 900
+ },
+ "/img/produtos/hestia-preta/cena-2.webp": {
+  "hash": "a82dee5663069f5db6220e6645f85b49e56ae971",
+  "w": 900,
+  "h": 900
+ },
+ "/img/produtos/hestia-preta/cena-3.webp": {
+  "hash": "60da19b05f231cf5887613e8439f003d66cacad3",
+  "w": 900,
+  "h": 900
+ },
+ "/img/produtos/hestia-preta/cena-4.webp": {
+  "hash": "5133b442ac06b5d688e625bfafa22642e59c0f4c",
+  "w": 900,
+  "h": 900
+ },
+ "/img/produtos/hestia-preta/cena-5.webp": {
+  "hash": "1a3fc639465bf4b54cef424ea0c9eeb40f5406a2",
+  "w": 900,
+  "h": 900
+ },
+ "/img/produtos/hestia-preta/principal.webp": {
+  "hash": "2f4a744bffcc26391a5b824f180c5f0f4a9cfbe0",
+  "w": 800,
+  "h": 800
+ },
+ "/img/produtos/laguna/cena-1.webp": {
+  "hash": "bf2c23412bec38076e8d9a0835bfe349ee4796a4",
+  "w": 900,
+  "h": 900
+ },
+ "/img/produtos/laguna/cena-2.webp": {
+  "hash": "547192574aa4418559cffef66fada8feb8ecf9ed",
+  "w": 900,
+  "h": 900
+ },
+ "/img/produtos/laguna/cena-3.webp": {
+  "hash": "d3f0226ac405e53eb4189b79011d6ebab0d22580",
+  "w": 900,
+  "h": 900
+ },
+ "/img/produtos/laguna/principal.webp": {
+  "hash": "e0d0697d8b75cffc9bdb7383b99083cdefc74c4c",
+  "w": 800,
+  "h": 800
+ },
+ "/img/produtos/larus-aco-escovado/cena-1.webp": {
+  "hash": "ec65f295be2fc48722b469f30a5735b2fd29a254",
+  "w": 900,
+  "h": 900
+ },
+ "/img/produtos/larus-aco-escovado/cena-2.webp": {
+  "hash": "9ea41d77ad2b4a774fc3c78791a3d7d76e217794",
+  "w": 900,
+  "h": 900
+ },
+ "/img/produtos/larus-aco-escovado/cena-3.webp": {
+  "hash": "7e02e8c71f2dacaaeca697efcb8f476c9959cd38",
+  "w": 900,
+  "h": 900
+ },
+ "/img/produtos/larus-aco-escovado/principal.webp": {
+  "hash": "f7954881717017cb7cc056e550f7c06d7acca78b",
+  "w": 800,
+  "h": 800
+ },
+ "/img/produtos/luminus-cinza-brilhante/cena-1.webp": {
+  "hash": "f768d5a4f09818f3b238d5d570312a9c0ba6b80b",
+  "w": 900,
+  "h": 900
+ },
+ "/img/produtos/luminus-cinza-brilhante/cena-2.webp": {
+  "hash": "1643b277d180321030cd20280157a9b198598bbb",
+  "w": 900,
+  "h": 900
+ },
+ "/img/produtos/luminus-cinza-brilhante/cena-3.webp": {
+  "hash": "1643b277d180321030cd20280157a9b198598bbb",
+  "w": 900,
+  "h": 900
+ },
+ "/img/produtos/luminus-cinza-brilhante/cena-4.webp": {
+  "hash": "ddd1d4f48d8c01c8da2c7930587c40d5dd00b94f",
+  "w": 900,
+  "h": 900
+ },
+ "/img/produtos/luminus-cinza-brilhante/cena-5.webp": {
+  "hash": "b62480a15d46f52083857d090815f8a7d977f972",
+  "w": 900,
+  "h": 900
+ },
+ "/img/produtos/luminus-cinza-brilhante/principal.webp": {
+  "hash": "5edcac15314a9956911b0df11dbea7fcb986b7a1",
+  "w": 800,
+  "h": 800
+ },
+ "/img/produtos/luminus-cinza-fosco/cena-1.webp": {
+  "hash": "0d2622b0fc695098cab0e73026fad471c0d75567",
+  "w": 900,
+  "h": 900
+ },
+ "/img/produtos/luminus-cinza-fosco/cena-2.webp": {
+  "hash": "623984d4f70be15b716e7db3a9fd198023797a37",
+  "w": 900,
+  "h": 900
+ },
+ "/img/produtos/luminus-cinza-fosco/cena-3.webp": {
+  "hash": "986aec615659a00300c93071598cd5862ceb6cde",
+  "w": 900,
+  "h": 900
+ },
+ "/img/produtos/luminus-cinza-fosco/cena-4.webp": {
+  "hash": "a36accd94ed185b1c9bcd751fe2dac00da35f00d",
+  "w": 900,
+  "h": 900
+ },
+ "/img/produtos/luminus-cinza-fosco/principal.webp": {
+  "hash": "d5770f3ab4fcf36d4e2ab3c61a5fa8754eb89787",
+  "w": 800,
+  "h": 800
+ },
+ "/img/produtos/luminus-preto-fosco/cena-1.webp": {
+  "hash": "59deba5bf440b161eb9fe409eb90b08feb42d0b6",
+  "w": 900,
+  "h": 900
+ },
+ "/img/produtos/luminus-preto-fosco/cena-2.webp": {
+  "hash": "fa0b3a5d42758de74761aafc676402f72e1fb821",
+  "w": 900,
+  "h": 900
+ },
+ "/img/produtos/luminus-preto-fosco/cena-3.webp": {
+  "hash": "621057b7f4f91b7918749c6f840630880045cf21",
+  "w": 900,
+  "h": 900
+ },
+ "/img/produtos/luminus-preto-fosco/cena-4.webp": {
+  "hash": "9eea74ff47c8dd54f90cc45134d54055448a2e66",
+  "w": 900,
+  "h": 900
+ },
+ "/img/produtos/luminus-preto-fosco/cena-5.webp": {
+  "hash": "bc63051eed2a35584babd71c9191cd4bb2f8c811",
+  "w": 900,
+  "h": 900
+ },
+ "/img/produtos/luminus-preto-fosco/principal.webp": {
+  "hash": "976a4c7ab8a034b3c7df636a119aa0fa344eece4",
+  "w": 800,
+  "h": 800
+ },
+ "/img/produtos/maximus-branco/cena-1.webp": {
+  "hash": "ecbb8e0c1a262873485414986de1460a423e96a3",
+  "w": 900,
+  "h": 900
+ },
+ "/img/produtos/maximus-branco/cena-2.webp": {
+  "hash": "3eeed7ee9c4acd5996c7ce521df44b99daff4b66",
+  "w": 900,
+  "h": 900
+ },
+ "/img/produtos/maximus-branco/cena-3.webp": {
+  "hash": "eaf15b517c8478184431e28800670a1d862eb886",
+  "w": 900,
+  "h": 900
+ },
+ "/img/produtos/maximus-branco/cena-4.webp": {
+  "hash": "95d8479e658d44c7fe3e52573136d32a285e2293",
+  "w": 900,
+  "h": 900
+ },
+ "/img/produtos/maximus-branco/principal.webp": {
+  "hash": "fb67767c67fd1d56a3c2affa822f3bc4e543dce1",
+  "w": 800,
+  "h": 800
+ },
+ "/img/produtos/munise-cromada/cena-1.webp": {
+  "hash": "9bbbcdbd8e127b91b09fe89f1c8f7c1e9f17743c",
+  "w": 900,
+  "h": 900
+ },
+ "/img/produtos/munise-cromada/cena-2.webp": {
+  "hash": "f2831b611dd3ad91c84e20274654651c734fee5e",
+  "w": 900,
+  "h": 900
+ },
+ "/img/produtos/munise-cromada/cena-3.webp": {
+  "hash": "feb4be145bddee46910794be85df7ad5e96d143b",
+  "w": 900,
+  "h": 900
+ },
+ "/img/produtos/munise-cromada/principal.webp": {
+  "hash": "409cb55d166dfcf9ff75b0e7af6f4f74b5440024",
+  "w": 800,
+  "h": 800
+ },
+ "/img/produtos/munise-preta/cena-1.webp": {
+  "hash": "901742f9428e170dc9b71f8a91fd72149be67ec0",
+  "w": 900,
+  "h": 900
+ },
+ "/img/produtos/munise-preta/cena-2.webp": {
+  "hash": "7306eb5c784989cfc7d00fa04ed2b3f29aad10fd",
+  "w": 900,
+  "h": 900
+ },
+ "/img/produtos/munise-preta/cena-3.webp": {
+  "hash": "693588dc11bb85e0af1e62098d0bf229a86538b4",
+  "w": 900,
+  "h": 900
+ },
+ "/img/produtos/munise-preta/cena-4.webp": {
+  "hash": "6674720cf3ddd137fef50d9596ab6fa191e04cab",
+  "w": 900,
+  "h": 900
+ },
+ "/img/produtos/munise-preta/principal.webp": {
+  "hash": "9d072363dfac99acf043d900bc7b14ce1a333ddf",
+  "w": 800,
+  "h": 800
+ },
+ "/img/produtos/muscate-cromada/cena-1.webp": {
+  "hash": "b7ffe6ddbe489da185e8bbe614eb395ad7b89f57",
+  "w": 900,
+  "h": 900
+ },
+ "/img/produtos/muscate-cromada/cena-2.webp": {
+  "hash": "20bd26da322c3f4786908411d32a77258349f725",
+  "w": 900,
+  "h": 900
+ },
+ "/img/produtos/muscate-cromada/principal.webp": {
+  "hash": "90469c6050fb18a8b2df5434a678e0a6c68d2776",
+  "w": 800,
+  "h": 800
+ },
+ "/img/produtos/muscate-preta/cena-1.webp": {
+  "hash": "f747a14ab9f3ed00cf57f882341bc8ba0ea15500",
+  "w": 900,
+  "h": 900
+ },
+ "/img/produtos/muscate-preta/cena-2.webp": {
+  "hash": "114ccdce3e23bff82ffa060a138731ab15b6f532",
+  "w": 900,
+  "h": 900
+ },
+ "/img/produtos/muscate-preta/cena-3.webp": {
+  "hash": "227080708ffccc02db507802f142fadac523e01d",
+  "w": 900,
+  "h": 900
+ },
+ "/img/produtos/muscate-preta/principal.webp": {
+  "hash": "c12e7b54aca1a13a1944a25e73c2399ca6619b51",
+  "w": 800,
+  "h": 800
+ },
+ "/img/produtos/plenus/cena-1.webp": {
+  "hash": "125e8205b87f632d68542438a81cdd11a034d770",
+  "w": 900,
+  "h": 900
+ },
+ "/img/produtos/plenus/cena-2.webp": {
+  "hash": "c224168cc13c4b254127f7115f2336ed6065fb3a",
+  "w": 900,
+  "h": 900
+ },
+ "/img/produtos/plenus/cena-3.webp": {
+  "hash": "d3fd042a8ae35eff352630feef54d7914f9c0937",
+  "w": 900,
+  "h": 900
+ },
+ "/img/produtos/plenus/cena-4.webp": {
+  "hash": "db51f5676f58f73a8e8dfe94ec35a7b9c7840dff",
+  "w": 900,
+  "h": 900
+ },
+ "/img/produtos/plenus/principal.webp": {
+  "hash": "cb458af8c6e9ba843eabd175d13a19ae4134ff84",
+  "w": 800,
+  "h": 800
+ },
+ "/img/produtos/serena/cena-1.webp": {
+  "hash": "403b39d02c36b88a10e985ea09a51c1a88a605d1",
+  "w": 900,
+  "h": 900
+ },
+ "/img/produtos/serena/cena-2.webp": {
+  "hash": "f77b14e667a953b2e6b8ba79af5d9deabdc201f1",
+  "w": 900,
+  "h": 900
+ },
+ "/img/produtos/serena/cena-3.webp": {
+  "hash": "c3efb23fd91e03f8171f23a2ad28c430dcaf2f7c",
+  "w": 900,
+  "h": 900
+ },
+ "/img/produtos/serena/cena-4.webp": {
+  "hash": "42b67678e7ad52ecd85a03ba97e6709adfeb4c57",
+  "w": 900,
+  "h": 900
+ },
+ "/img/produtos/serena/principal.webp": {
+  "hash": "c82377d43de6670f83d8a6efc65fb9a628b4f354",
+  "w": 800,
+  "h": 800
+ },
+ "/img/produtos/supremus-branco/cena-1.webp": {
+  "hash": "4482316cbf55f666841cf4653dfbf984cf01e171",
+  "w": 900,
+  "h": 900
+ },
+ "/img/produtos/supremus-branco/cena-2.webp": {
+  "hash": "23b7aae1a122cb6656c28597ddaba5da133f220e",
+  "w": 900,
+  "h": 900
+ },
+ "/img/produtos/supremus-branco/cena-3.webp": {
+  "hash": "2d0f4bbbd79f12a0ca4deebc047b68cd680f08f0",
+  "w": 900,
+  "h": 900
+ },
+ "/img/produtos/supremus-branco/principal.webp": {
+  "hash": "21d652c07df6817ac5d9f252fd19360c0d542fd6",
+  "w": 800,
+  "h": 800
+ },
+ "/img/produtos/supremus-marmore/cena-1.webp": {
+  "hash": "b18146686371fc80f6961064327346dcbce40556",
+  "w": 900,
+  "h": 900
+ },
+ "/img/produtos/supremus-marmore/cena-2.webp": {
+  "hash": "a4d3985aa7738b76258eecd3638856656e0bcdcd",
+  "w": 900,
+  "h": 900
+ },
+ "/img/produtos/supremus-marmore/cena-3.webp": {
+  "hash": "766f4cc23f3cc56a7a781b6fdbc3e6c9db7a822c",
+  "w": 900,
+  "h": 900
+ },
+ "/img/produtos/supremus-marmore/cena-4.webp": {
+  "hash": "741dada5ad0e7445340e7cadbe88f8bae899a7ac",
+  "w": 900,
+  "h": 900
+ },
+ "/img/produtos/supremus-marmore/principal.webp": {
+  "hash": "3f97867e7e7d8359b691273156eb568e01e592d2",
+  "w": 800,
+  "h": 800
+ },
+ "/img/produtos/supremus-preto/cena-1.webp": {
+  "hash": "ace8c9b0670b2a4fa08e60abb4774545b5793c7b",
+  "w": 900,
+  "h": 900
+ },
+ "/img/produtos/supremus-preto/cena-2.webp": {
+  "hash": "5f2815d1129d7bfb04290400264eadb212d0e4c7",
+  "w": 900,
+  "h": 900
+ },
+ "/img/produtos/supremus-preto/cena-3.webp": {
+  "hash": "b339998cdc48b6826875a9edfeebd13c0d267cfe",
+  "w": 900,
+  "h": 900
+ },
+ "/img/produtos/supremus-preto/cena-4.webp": {
+  "hash": "c2e3a4ed97f39ae9cbd1ec87bfbcce5c96cd062f",
+  "w": 900,
+  "h": 900
+ },
+ "/img/produtos/supremus-preto/cena-5.webp": {
+  "hash": "74f698763d928f37ebd8bdb8dc1cf286b70501b5",
+  "w": 900,
+  "h": 900
+ },
+ "/img/produtos/supremus-preto/principal.webp": {
+  "hash": "b546e6f022494174ea164c8419c3c75915c7fb9d",
+  "w": 800,
+  "h": 800
+ },
+ "/img/produtos/virtus/cena-1.webp": {
+  "hash": "b4be333f2ef0cee66435844a4c40ee00fd273744",
+  "w": 900,
+  "h": 900
+ },
+ "/img/produtos/virtus/cena-2.webp": {
+  "hash": "3e3d31caa702b9d7167e64a1b507df23e9e4bad4",
+  "w": 900,
+  "h": 900
+ },
+ "/img/produtos/virtus/cena-3.webp": {
+  "hash": "8df4718cf8adab9d1727de1565cfa1fcfb4e61f6",
+  "w": 900,
+  "h": 900
+ },
+ "/img/produtos/virtus/principal.webp": {
+  "hash": "7131b21361746e98ed8b71de7d428db15c8e4def",
+  "w": 800,
+  "h": 800
+ }
+}
