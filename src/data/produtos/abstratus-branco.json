@@ -35,6 +35,9 @@
     {
       "titulo": "Sistema de Esgoto",
       "texto": "S-trap 300 mm (Verifique a compatibilidade com seu encanamento)."
+    },
+    {
+      "titulo": "teste"
     }
   ],
   "especificacoes": [
@@ -105,9 +108,16 @@
     {
       "nome": "Garantia para cada item",
       "valor": "1 ano para a porcelana, 3 meses para o assento, 3 meses para o sistema de descarga"
+    },
+    {
+      "nome": "teste"
     }
   ],
-  "perguntas": [],
+  "perguntas": [
+    {
+      "pergunta": "teste"
+    }
+  ],
   "marketplaces": [],
   "provisorio": false,
   "ordem": 20
