@@ -8,7 +8,7 @@ import { config, collection, singleton, fields } from '@keystatic/core';
 import { block } from '@keystatic/core/content-components';
 
 /** Projeto no Keystatic Cloud (equipe/projeto). Preencha depois de criar em https://keystatic.cloud */
-export const KEYSTATIC_CLOUD_PROJECT = '';
+export const KEYSTATIC_CLOUD_PROJECT = 'porce/porce-site';
 
 const usarCloud = import.meta.env.PROD && KEYSTATIC_CLOUD_PROJECT !== '';
 
