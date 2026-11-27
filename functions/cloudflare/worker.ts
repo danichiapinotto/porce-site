@@ -1,6 +1,7 @@
 /**
  * Worker do site Porcê na Cloudflare (fase 1: aprovação em porce-staging).
- * - Senha (Basic Auth) quando os secrets BASIC_AUTH_USER e BASIC_AUTH_PASS existem.
+ * - Senha (Basic Auth) só no admin (/keystatic e /api/keystatic), quando os secrets BASIC_AUTH_USER e
+ *   BASIC_AUTH_PASS existem. O site em si fica aberto (fora do Google pelo noindex).
  * - X-Robots-Tag: noindex fora de produção e sempre no admin.
  * - Redirecionamentos 301 do site antigo (public/_redirects é lido pelo próprio Static Assets).
  * - /api/contato e /api/eventos: lógica em functions/core (a mesma da Lambda na fase 2).
@@ -64,10 +65,11 @@ export default {
     const regra = REDIRECIONAMENTOS[caminho || '/'];
     if (regra) return new Response(null, { status: regra.status, headers: { Location: new URL(regra.destino, url.origin).toString(), 'Cache-Control': 'max-age=3600' } });
 
-    if (!(await autorizado(req, env))) {
-      return new Response('Acesso restrito: site em aprovação.', {
+    const admin = url.pathname.startsWith('/keystatic') || url.pathname.startsWith('/api/keystatic');
+    if (admin && !(await autorizado(req, env))) {
+      return new Response('Acesso restrito: admin do site Porcê.', {
         status: 401,
-        headers: { 'WWW-Authenticate': 'Basic realm="Porce - aprovacao", charset="UTF-8"', 'X-Robots-Tag': 'noindex, nofollow', 'Cache-Control': 'no-store' },
+        headers: { 'WWW-Authenticate': 'Basic realm="Porce - admin", charset="UTF-8"', 'X-Robots-Tag': 'noindex, nofollow', 'Cache-Control': 'no-store' },
       });
     }
 
@@ -79,9 +81,8 @@ export default {
     resp = new Response(resp.body, resp);
     resp.headers.set('X-Content-Type-Options', 'nosniff');
     resp.headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
-    const admin = url.pathname.startsWith('/keystatic') || url.pathname.startsWith('/api/keystatic');
     if (!producao || admin) resp.headers.set('X-Robots-Tag', 'noindex, nofollow');
-    if (env.BASIC_AUTH_USER && !url.pathname.startsWith('/_astro/')) resp.headers.set('Cache-Control', 'private, no-store');
+    if (admin) resp.headers.set('Cache-Control', 'private, no-store');
     return resp;
   },
 } satisfies ExportedHandler<Env>;

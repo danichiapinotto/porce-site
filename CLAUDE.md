@@ -4,7 +4,7 @@ Novo site da Porcê (porce.com.br), marca de louças e metais para banheiro e co
 
 - **Referência aprovada (fonte de verdade de layout e textos):** `../Porce Redesign com Blog/Porce Colecao v2.dc.html`.
 - **Briefing completo:** `../Porce Redesign com Blog/Prompt Claude Code.md`.
-- **Branch:** `main` (desde 27/11/2026 é o site novo; a versão anterior está no commit cb587e0). Publicado no `porce-staging` com Basic Auth (usuário `porce`). O admin Keystatic Cloud (`porce/porce-site`) grava na `main`.
+- **Branch:** `main` (desde 27/11/2026 é o site novo; a versão anterior está no commit cb587e0). Publicado no `porce-staging`: site aberto (noindex) e senha (Basic Auth, usuário `porce`) só no admin `/keystatic`. O admin Keystatic Cloud (`porce/porce-site`) grava na `main`.
 
 ## Regras do cliente
 
