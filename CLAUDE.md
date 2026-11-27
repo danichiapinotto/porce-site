@@ -4,7 +4,7 @@ Novo site da Porcê (porce.com.br), marca de louças e metais para banheiro e co
 
 - **Referência aprovada (fonte de verdade de layout e textos):** `../Porce Redesign com Blog/Porce Colecao v2.dc.html`.
 - **Briefing completo:** `../Porce Redesign com Blog/Prompt Claude Code.md`.
-- **Branch:** `colecao-v2`, publicada no `porce-staging` em 26/11/2026 com Basic Auth (usuário `porce`; a senha fica com o cliente). A `main` tem a versão anterior, feita a partir da "Porce Redesign v2".
+- **Branch:** `main` (desde 27/11/2026 é o site novo; a versão anterior está no commit cb587e0). Publicado no `porce-staging` com Basic Auth (usuário `porce`). O admin Keystatic Cloud (`porce/porce-site`) grava na `main`.
 
 ## Regras do cliente
 
@@ -62,7 +62,7 @@ Novo site da Porcê (porce.com.br), marca de louças e metais para banheiro e co
 
 ## Pendências
 
-1. Keystatic Cloud: criar o projeto, preencher `KEYSTATIC_CLOUD_PROJECT` e convidar os editores.
+1. Keystatic Cloud ligado (`porce/porce-site`). Falta convidar os editores e ligar o Workers Builds (publicar a cada commit na `main`).
 2. `traqueamento-api-porce` publicado em https://traqueamento-api-porce.pages.dev (26/11), com `PROXY_KEY`, `ALLOWED_ORIGINS` e `DASH_USER`/`DASH_PASS`. O site já tem `EVENTOS_ORIGEM` e `EVENTOS_PROXY_KEY`.
    - **Sem D1:** a conta atingiu o limite de 10 bancos do plano gratuito. A CAPI funciona, mas o painel e o histórico ficam vazios.
    - Quando houver espaço: `wrangler d1 create porce-tracking`, `npm run migrar`, binding `DB` no projeto e novo deploy.
