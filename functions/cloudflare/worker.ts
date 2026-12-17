@@ -1,7 +1,7 @@
 /**
  * Worker do site Porcê na Cloudflare (fase 1: aprovação em porce-staging).
- * - Senha (Basic Auth) só no admin (/keystatic e /api/keystatic), quando os secrets BASIC_AUTH_USER e
- *   BASIC_AUTH_PASS existem. O site em si fica aberto (fora do Google pelo noindex).
+ * - Senha (Basic Auth) só no admin (/keystatic e /api/keystatic). Sem os secrets BASIC_AUTH_USER e
+ *   BASIC_AUTH_PASS, o admin fica bloqueado. O site em si fica aberto (fora do Google pelo noindex).
  * - X-Robots-Tag: noindex fora de produção e sempre no admin.
  * - Redirecionamentos 301 do site antigo (public/_redirects é lido pelo próprio Static Assets).
  * - /api/contato e /api/eventos: lógica em functions/core (a mesma da Lambda na fase 2).
@@ -26,8 +26,22 @@ async function iguais(a: string, b: string): Promise<boolean> {
   return crypto.subtle.timingSafeEqual(ha, hb);
 }
 
+/**
+ * O caminho é do admin? Normaliza antes de comparar: "//keystatic" e "/%6Beystatic" chegam à mesma
+ * página que "/keystatic" e não podem escapar da senha. Caminho que não decodifica conta como admin.
+ */
+function ehAdmin(pathname: string): boolean {
+  let p = pathname;
+  try {
+    for (let i = 0; i < 5 && p.includes('%'); i++) p = decodeURIComponent(p);
+  } catch { return true; }
+  p = new URL(p.replace(/[\\/]+/g, '/'), 'http://x').pathname.toLowerCase();
+  return /^\/(api\/)?keystatic/.test(p);
+}
+
 async function autorizado(req: Request, env: Env): Promise<boolean> {
-  if (!env.BASIC_AUTH_USER || !env.BASIC_AUTH_PASS) return true;
+  // Sem senha configurada, o admin fica bloqueado (nunca aberto).
+  if (!env.BASIC_AUTH_USER || !env.BASIC_AUTH_PASS) return false;
   const [esquema, valor] = (req.headers.get('Authorization') || '').split(' ');
   if (esquema !== 'Basic' || !valor) return false;
   let par = '';
@@ -65,7 +79,7 @@ export default {
     const regra = REDIRECIONAMENTOS[caminho || '/'];
     if (regra) return new Response(null, { status: regra.status, headers: { Location: new URL(regra.destino, url.origin).toString(), 'Cache-Control': 'max-age=3600' } });
 
-    const admin = url.pathname.startsWith('/keystatic') || url.pathname.startsWith('/api/keystatic');
+    const admin = ehAdmin(url.pathname);
     if (admin && !(await autorizado(req, env))) {
       return new Response('Acesso restrito: admin do site Porcê.', {
         status: 401,
